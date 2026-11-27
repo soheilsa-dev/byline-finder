@@ -3,7 +3,7 @@
 Save a webpage or drop in a PDF as usual. Byline Finder fills in the **author** and **publication date** that Zotero left blank, plus the site name and language, and shows where each value came from.
 
 - Plugin ID: `byline-finder@zotero-plugins` · Version 0.1.0 · Zotero 8 to 10 (tested on 10.0.8)
-- One XPI for Windows, macOS and Linux: `build/byline-finder-0.1.0.xpi` (SHA-256 in `build/byline-finder-0.1.0.xpi.sha256`)
+- **Download:** [byline-finder-0.1.0.xpi](https://github.com/SoheilSaadatisdf/byline-finder/raw/main/build/byline-finder-0.1.0.xpi), one file for Windows, macOS and Linux. SHA-256 `fa577b35869bd20d95500fb6f97ee3ec2ce361216959e442c4a5e0b29c57b0a4` (also in `build/byline-finder-0.1.0.xpi.sha256`). This is the exact file the tests in the report ran on.
 - Test results: [docs/TEST-REPORT.md](docs/TEST-REPORT.md)
 
 ## What it does

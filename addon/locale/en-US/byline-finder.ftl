@@ -1,0 +1,11 @@
+bylinefinder-section-header = Byline Finder
+bylinefinder-section-sidenav =
+    .tooltiptext = Byline Finder: where values came from
+bylinefinder-menu =
+    .label = Byline Finder
+bylinefinder-menu-run =
+    .label = Find Missing Author and Date
+bylinefinder-menu-undo =
+    .label = Undo Byline Finder Changes
+bylinefinder-menu-pdf =
+    .label = Open Publish Date Finder (URL copied)

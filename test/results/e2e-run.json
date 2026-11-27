@@ -1,0 +1,768 @@
+{
+ "at": "2026-11-27T15:33:16.230Z",
+ "zotero": [
+  "10.0.8",
+  null,
+  "x86_64-msvc",
+  "10.0"
+ ],
+ "results": [
+  {
+   "name": "1. GOV.UK page missing author gains corporate author; existing date untouched",
+   "ok": true,
+   "detail": {
+    "key": "HKM9FH6R",
+    "type": "webpage",
+    "title": "The Eatwell Guide",
+    "date": "2016",
+    "creators": [
+     {
+      "name": "Office for Health Improvement and Disparities",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "GOV.UK",
+    "synced": false,
+    "attachments": [
+     {
+      "key": "UZLZA3N2",
+      "type": "text/html",
+      "file": "the-eatwell-guide.html"
+     }
+    ],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "name": "Office for Health Improvement and Disparities"
+        }
+       ],
+       "source": "saved snapshot: JSON-LD author (organisation)",
+       "evidence": "Office for Health Improvement and Disparities",
+       "at": "2026-11-27T15:30:48.684Z"
+      },
+      {
+       "field": "websiteTitle",
+       "value": "GOV.UK",
+       "source": "saved snapshot: site name",
+       "at": "2026-11-27T15:30:48.684Z"
+      },
+      {
+       "field": "language",
+       "value": "en",
+       "source": "saved snapshot: page language",
+       "at": "2026-11-27T15:30:48.684Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [],
+     "knownExistedBy": null,
+     "updated": "2026-11-27T15:30:48.762Z"
+    }
+   }
+  },
+  {
+   "name": "2. NHS page with later review/modified dates gets the original publication date",
+   "ok": true,
+   "detail": {
+    "key": "QX3SPG38",
+    "type": "webpage",
+    "title": "Asthma - NHS",
+    "date": "2017-10-20",
+    "creators": [
+     {
+      "name": "NHS website",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "nhs.uk",
+    "synced": false,
+    "attachments": [
+     {
+      "key": "9JGGTUNV",
+      "type": "text/html",
+      "file": "asthma.html"
+     }
+    ],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "name": "NHS website"
+        }
+       ],
+       "source": "saved snapshot: JSON-LD author (organisation)",
+       "evidence": "NHS website",
+       "at": "2026-11-27T15:30:58.340Z"
+      },
+      {
+       "field": "date",
+       "value": "2017-10-20",
+       "source": "saved snapshot: article:published_time meta tag",
+       "evidence": "20 Oct 2017, 10:33 a.m.",
+       "at": "2026-11-27T15:30:58.340Z"
+      },
+      {
+       "field": "websiteTitle",
+       "value": "nhs.uk",
+       "source": "saved snapshot: site name",
+       "at": "2026-11-27T15:30:58.340Z"
+      },
+      {
+       "field": "language",
+       "value": "en",
+       "source": "saved snapshot: page language",
+       "at": "2026-11-27T15:30:58.340Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [],
+     "knownExistedBy": null,
+     "updated": "2026-11-27T15:30:58.435Z"
+    }
+   }
+  },
+  {
+   "name": "3a. Wayback copy of a removed page supplies byline and explicit date",
+   "ok": true,
+   "detail": {
+    "key": "ISM7TAW9",
+    "type": "webpage",
+    "title": "Artificial mouse 'embryos' created",
+    "date": "2017-03-03",
+    "creators": [
+     {
+      "name": "Bazian",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "",
+    "synced": false,
+    "attachments": [],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "name": "Bazian"
+        }
+       ],
+       "source": "Wayback Machine: Wayback capture 2017-03-03: authorship statement",
+       "evidence": "Analysis by Bazian. Edited by NHS Choices. Follow NHS Choices on Twitter. Join the Healthy Evidence forum.",
+       "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
+       "at": "2026-11-27T15:31:12.035Z"
+      },
+      {
+       "field": "date",
+       "value": "2017-03-03",
+       "source": "Wayback Machine: Wayback capture 2017-03-03: dc.date.issued meta tag",
+       "evidence": "2017-03-03",
+       "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
+       "at": "2026-11-27T15:31:12.035Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [
+      "live page not reachable (410)"
+     ],
+     "knownExistedBy": "2017-03-03",
+     "updated": "2026-11-27T15:31:12.095Z"
+    }
+   }
+  },
+  {
+   "name": "3b. Capture timestamp alone leaves Date empty and records known existence",
+   "ok": true,
+   "detail": {
+    "key": "3MSTVLRC",
+    "type": "webpage",
+    "title": "Asthma - NHS Choices",
+    "date": "",
+    "creators": [
+     {
+      "name": "NHS Choices",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "",
+    "synced": false,
+    "attachments": [],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "name": "NHS Choices"
+        }
+       ],
+       "source": "Wayback Machine: Wayback capture 2009-04-10: dc.creator meta tag",
+       "evidence": "NHS Choices",
+       "capture": "https://web.archive.org/web/20090410065535id_/http://www.nhs.uk/conditions/asthma/Pages/Introduction.aspx",
+       "at": "2026-11-27T15:31:31.483Z"
+      }
+     ],
+     "status": "partial",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [
+      "live page not reachable (404)",
+      "Archived date 2011-01-06 (Wayback capture 2011-06-02: dc.date.issued meta tag) is later than the earliest capture of the same page (2009-04-10), so it cannot be the original publication date; not used",
+      "No publication date in archived copies; the page is known to have existed by 2009-04-10 (earliest matching capture). Capture dates are not publication dates, so Date was left empty."
+     ],
+     "knownExistedBy": "2009-04-10",
+     "updated": "2026-11-27T15:31:31.525Z"
+    }
+   }
+  },
+  {
+   "name": "4. Report PDF gets exactly one typed parent with author/date from the document; file stays attached",
+   "ok": true,
+   "detail": {
+    "attachment": {
+     "key": "SSKLGD4T",
+     "type": "attachment",
+     "title": "eatwell_model_guide_report",
+     "date": "",
+     "creators": [],
+     "synced": false,
+     "attachments": [],
+     "collections": [],
+     "parentKey": "AKT5JUTC",
+     "state": null
+    },
+    "parent": {
+     "key": "AKT5JUTC",
+     "type": "report",
+     "title": "From Plate to Guide: What, why and how for the eatwell model",
+     "date": "2016-11",
+     "creators": [
+      {
+       "name": "Public Health England",
+       "creatorType": "author"
+      }
+     ],
+     "synced": false,
+     "attachments": [
+      {
+       "key": "SSKLGD4T",
+       "type": "application/pdf",
+       "file": "eatwell_model_guide_report.pdf"
+      }
+     ],
+     "collections": [
+      "E2E reading list"
+     ],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "parentItem",
+        "value": "AKT5JUTC",
+        "attachmentKey": "SSKLGD4T",
+        "collections": [
+         4
+        ],
+        "source": "created from PDF contents",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "title",
+        "value": "From Plate to Guide: What, why and how for the eatwell model",
+        "source": "largest text on first page",
+        "evidence": "From Plate to Guide: What, why and how for the eatwell model",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "reportNumber",
+        "value": "2016451",
+        "source": "report/publication reference printed in document",
+        "evidence": "PHE publications gateway number: 2016451",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "date",
+        "value": "2016-11",
+        "source": "\"published\" date in document",
+        "evidence": "Published November 2016",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "institution",
+        "value": "Public Health England",
+        "source": "issuing organisation named in document",
+        "evidence": "About Public Health England",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Public Health England"
+         }
+        ],
+        "source": "issuing organisation named in document (no individual author credited)",
+        "evidence": "About Public Health England",
+        "at": "2026-11-27T15:31:47.022Z"
+       }
+      ],
+      "status": "done",
+      "reasons": [],
+      "notes": [
+       "Ignored document-properties author \"Karen Watts\" (not found in document text)",
+       "File CreationDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "File ModDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication"
+      ],
+      "createdFrom": "SSKLGD4T",
+      "updated": "2026-11-27T15:31:47.022Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "4b. Second GOV.UK report PDF: parent created or a visible reason recorded",
+   "ok": true,
+   "detail": {
+    "attachment": {
+     "key": "CAYIS8HL",
+     "type": "attachment",
+     "title": "government_dietary_recommendations",
+     "date": "",
+     "creators": [],
+     "synced": false,
+     "attachments": [],
+     "collections": [],
+     "parentKey": "ASHBRSEW",
+     "state": {
+      "changes": [],
+      "status": "done",
+      "note": "Parent item ASHBRSEW created",
+      "updated": "2026-11-27T15:32:03.562Z"
+     }
+    },
+    "parent": {
+     "key": "ASHBRSEW",
+     "type": "report",
+     "title": "Government Dietary Recommendations",
+     "date": "2016-08",
+     "creators": [
+      {
+       "name": "Nutrition Science Team, Public Health England",
+       "creatorType": "author"
+      }
+     ],
+     "synced": false,
+     "attachments": [
+      {
+       "key": "CAYIS8HL",
+       "type": "application/pdf",
+       "file": "government_dietary_recommendations.pdf"
+      }
+     ],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "parentItem",
+        "value": "ASHBRSEW",
+        "attachmentKey": "CAYIS8HL",
+        "collections": [],
+        "source": "created from PDF contents",
+        "at": "2026-11-27T15:32:03.500Z"
+       },
+       {
+        "field": "title",
+        "value": "Government Dietary Recommendations",
+        "source": "largest text on first page",
+        "evidence": "Government Dietary Recommendations",
+        "at": "2026-11-27T15:32:03.500Z"
+       },
+       {
+        "field": "reportNumber",
+        "value": "2016202",
+        "source": "report/publication reference printed in document",
+        "evidence": "PHE publications gateway number: 2016202",
+        "at": "2026-11-27T15:32:03.500Z"
+       },
+       {
+        "field": "date",
+        "value": "2016-08",
+        "source": "\"published\" date in document",
+        "evidence": "Published August, 2016",
+        "at": "2026-11-27T15:32:03.500Z"
+       },
+       {
+        "field": "institution",
+        "value": "Public Health England",
+        "source": "issuing organisation named in document",
+        "evidence": "About Public Health England",
+        "at": "2026-11-27T15:32:03.500Z"
+       },
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Nutrition Science Team, Public Health England"
+         }
+        ],
+        "source": "authorship statement in document (organisation)",
+        "evidence": "Prepared by: Nutrition Science Team, Public Health England",
+        "at": "2026-11-27T15:32:03.500Z"
+       }
+      ],
+      "status": "done",
+      "reasons": [],
+      "notes": [
+       "Ignored document-properties author \"Philip Hemmings\" (not found in document text)",
+       "File CreationDate 20170602 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "File ModDate 20170602 ignored: file timestamps record when the PDF was made or scanned, not publication"
+      ],
+      "createdFrom": "CAYIS8HL",
+      "updated": "2026-11-27T15:32:03.500Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "5. Item arriving via sync is enriched and marked for upload (synced=false)",
+   "ok": true,
+   "detail": {
+    "key": "QVZZG5BY",
+    "type": "webpage",
+    "title": "NHS entitlements: migrant health guide",
+    "date": "2014-07-31",
+    "creators": [
+     {
+      "name": "Office for Health Improvement and Disparities",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "GOV.UK",
+    "synced": false,
+    "attachments": [],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "name": "Office for Health Improvement and Disparities"
+        }
+       ],
+       "source": "live page: JSON-LD author (organisation)",
+       "evidence": "Office for Health Improvement and Disparities",
+       "at": "2026-11-27T15:32:09.592Z"
+      },
+      {
+       "field": "date",
+       "value": "2014-07-31",
+       "source": "live page: govuk:first-published-at meta tag",
+       "evidence": "2014-07-31T00:00:00+01:00",
+       "at": "2026-11-27T15:32:09.592Z"
+      },
+      {
+       "field": "websiteTitle",
+       "value": "GOV.UK",
+       "source": "live page: site name",
+       "at": "2026-11-27T15:32:09.592Z"
+      },
+      {
+       "field": "language",
+       "value": "en",
+       "source": "live page: page language",
+       "at": "2026-11-27T15:32:09.592Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [],
+     "knownExistedBy": null,
+     "updated": "2026-11-27T15:32:09.617Z"
+    }
+   }
+  },
+  {
+   "name": "6. Repeated add/modify/sync notifications do not duplicate creators",
+   "ok": true,
+   "detail": [
+    {
+     "name": "Office for Health Improvement and Disparities",
+     "creatorType": "author"
+    }
+   ]
+  },
+  {
+   "name": "7. A date typed by the user right after saving is preserved (author still filled)",
+   "ok": true,
+   "detail": {
+    "key": "AP2VFLEM",
+    "type": "webpage",
+    "title": "We are living fewer years in good health",
+    "date": "2026-07-01",
+    "creators": [
+     {
+      "firstName": "Eleanor",
+      "lastName": "Lawrie",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "BBC News",
+    "synced": false,
+    "attachments": [],
+    "collections": [
+     "E2E reading list"
+    ],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "firstName": "Eleanor",
+         "lastName": "Lawrie"
+        }
+       ],
+       "source": "live page: JSON-LD author",
+       "evidence": "Eleanor Lawrie",
+       "at": "2026-11-27T15:32:40.185Z"
+      },
+      {
+       "field": "websiteTitle",
+       "value": "BBC News",
+       "source": "live page: site name",
+       "at": "2026-11-27T15:32:40.185Z"
+      },
+      {
+       "field": "language",
+       "value": "en-GB",
+       "source": "live page: page language",
+       "at": "2026-11-27T15:32:40.185Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [],
+     "knownExistedBy": null,
+     "updated": "2026-11-27T15:32:40.230Z"
+    }
+   }
+  },
+  {
+   "name": "8. Undo restores the empty fields",
+   "ok": true,
+   "detail": {
+    "n": 4,
+    "date": "",
+    "creators": 0
+   }
+  },
+  {
+   "name": "9. Image-only PDF: local OCR yields parent with title, both authors and date",
+   "ok": true,
+   "detail": {
+    "attachment": {
+     "key": "VXZZVNDU",
+     "type": "attachment",
+     "title": "scanned_community_gardens",
+     "date": "",
+     "creators": [],
+     "synced": false,
+     "attachments": [],
+     "collections": [],
+     "parentKey": "EELSRXVS",
+     "state": {
+      "changes": [],
+      "status": "done",
+      "note": "Parent item EELSRXVS created",
+      "updated": "2026-11-27T15:32:57.941Z"
+     }
+    },
+    "parent": {
+     "key": "EELSRXVS",
+     "type": "document",
+     "title": "Annual Survey of Community Gardens",
+     "date": "2019-04",
+     "creators": [
+      {
+       "firstName": "Fiona",
+       "lastName": "Gallagher",
+       "creatorType": "author"
+      },
+      {
+       "firstName": "Tomasz",
+       "lastName": "Nowak",
+       "creatorType": "author"
+      }
+     ],
+     "synced": false,
+     "attachments": [
+      {
+       "key": "VXZZVNDU",
+       "type": "application/pdf",
+       "file": "scanned_community_gardens.pdf"
+      }
+     ],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "parentItem",
+        "value": "EELSRXVS",
+        "attachmentKey": "VXZZVNDU",
+        "collections": [],
+        "source": "created from PDF contents",
+        "at": "2026-11-27T15:32:57.883Z"
+       },
+       {
+        "field": "title",
+        "value": "Annual Survey of Community Gardens",
+        "source": "largest text on first page",
+        "evidence": "Annual Survey of Community Gardens",
+        "at": "2026-11-27T15:32:57.883Z"
+       },
+       {
+        "field": "date",
+        "value": "2019-04",
+        "source": "\"published\" date in document",
+        "evidence": "Published: April 2019",
+        "at": "2026-11-27T15:32:57.883Z"
+       },
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "firstName": "Fiona",
+          "lastName": "Gallagher"
+         },
+         {
+          "creatorType": "author",
+          "firstName": "Tomasz",
+          "lastName": "Nowak"
+         }
+        ],
+        "source": "authorship statement in document",
+        "evidence": "Prepared by: Fiona Gallagher and Tomasz Nowak",
+        "at": "2026-11-27T15:32:57.883Z"
+       }
+      ],
+      "status": "done",
+      "reasons": [],
+      "notes": [
+       "File CreationDate 20261127 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "File ModDate 20261127 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "Text read with local OCR (no text layer in the PDF)"
+      ],
+      "createdFrom": "VXZZVNDU",
+      "updated": "2026-11-27T15:32:57.883Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "10. Old item is not auto-processed, but \"Find Missing Author and Date\" on the selection fills it",
+   "ok": true,
+   "detail": {
+    "key": "F378VEMA",
+    "type": "webpage",
+    "title": "Why moving about is key for children's health - and happiness",
+    "date": "2026-05-25",
+    "creators": [
+     {
+      "firstName": "Melissa",
+      "lastName": "Hogenboom",
+      "creatorType": "author"
+     }
+    ],
+    "websiteTitle": "BBC",
+    "synced": false,
+    "attachments": [],
+    "collections": [],
+    "parentKey": null,
+    "state": {
+     "changes": [
+      {
+       "field": "creators",
+       "value": [
+        {
+         "creatorType": "author",
+         "firstName": "Melissa",
+         "lastName": "Hogenboom"
+        }
+       ],
+       "source": "live page: JSON-LD author",
+       "evidence": "Melissa Hogenboom",
+       "at": "2026-11-27T15:33:13.533Z"
+      },
+      {
+       "field": "date",
+       "value": "2026-05-25",
+       "source": "live page: JSON-LD datePublished",
+       "evidence": "2026-05-25T10:00:00Z",
+       "at": "2026-11-27T15:33:13.533Z"
+      },
+      {
+       "field": "websiteTitle",
+       "value": "BBC",
+       "source": "live page: site name",
+       "at": "2026-11-27T15:33:13.533Z"
+      },
+      {
+       "field": "language",
+       "value": "en",
+       "source": "live page: page language",
+       "at": "2026-11-27T15:33:13.533Z"
+      }
+     ],
+     "status": "done",
+     "attempts": 1,
+     "nextTry": null,
+     "reasons": [],
+     "notes": [],
+     "knownExistedBy": null,
+     "updated": "2026-11-27T15:33:13.599Z"
+    }
+   }
+  }
+ ]
+}

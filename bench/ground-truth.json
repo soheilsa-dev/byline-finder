@@ -1,0 +1,24 @@
+{
+ "_how": "Recorded 2026-11-27 before running any tool on these URLs, from the visible page text (byline, 'From:', 'Published' lines, 'Cite this' boxes) and, where a page shows no publication date, from its own publication metadata. 'author' lists acceptable answers (any one counts as correct; organisations as one creator). 'author': [] means no defensible author: a blank is the correct answer. 'date' null means no publication date stated: a blank is correct. Review / update dates are never publication dates.",
+ "items": [
+  {"i":1,"author":[["NHS"],["NHS website"]],"date":"2022-01-25","note":"No byline; only 'Page last reviewed 15 August 2024'. Publication from page's article:published_time."},
+  {"i":2,"author":[["NHS"],["NHS website"]],"date":"2022-02-24","note":"Only 'Page last reviewed 22 November 2022'."},
+  {"i":3,"author":[["NHS"],["NHS website"]],"date":"2024-07-22","note":"Only 'Page last reviewed 19 July 2024'; article:published_time 22 Jul 2024."},
+  {"i":4,"author":[["NHS"],["NHS website"]],"date":"2022-01-25","note":"Hub page; article:published_time."},
+  {"i":5,"author":[["Department of Health and Social Care"]],"date":"2022-12-01","note":"From: DHSC; Published 1 December 2022; Last updated 10 January 2023."},
+  {"i":6,"author":[["Department for Science, Innovation and Technology","Office for Artificial Intelligence"],["Department for Science, Innovation and Technology"]],"date":"2023-03-29","note":"From: DSIT and Office for AI; Published 29 March 2023."},
+  {"i":7,"author":[["Medicines and Healthcare products Regulatory Agency"]],"date":"2020-12-31","note":"From: MHRA; Published 31 December 2020; updated 25 November 2026."},
+  {"i":8,"author":[["University of Cambridge"],[]],"date":"2025-10-10","note":"No writer credited; Stefano Pluchino is the quoted researcher, NOT the author."},
+  {"i":9,"author":[["University of Cambridge"],[]],"date":"2025-05-05","note":"No writer credited."},
+  {"i":10,"author":[["Madeleine Breen"]],"date":"2025-10-28","note":"meta author Madeleine Breen; 28 October 2025."},
+  {"i":11,"author":[["Colin J. Carlson","Dann Mitchell","Rory Gibb","Rupert F. Stuart-Smith","Tamma Carleton","Torre E. Lavelle","Catherine A. Lippi","Megan Lukas-Sithole","Michelle A. North","Sadie J. Ryan","Dorcas Stella Shumba","Matthew Chersich","Mark New","Christopher H. Trisos"]],"date":"2025-09-17","note":"Published 17 September 2025 online; issue date 2025/10 is NOT the original publication."},
+  {"i":12,"author":[["Dann Mitchell"]],"date":"2025-01-21","note":"World View by Dann Mitchell."},
+  {"i":13,"author":[["Jeffrey Braithwaite","Yvonne Tran","Georgia Fisher","Louise A Ellis","Carolynn L Smith","Yvonne Zurynski"]],"date":"2025-02-11","note":"Published 11 February 2025."},
+  {"i":14,"author":[["The Health Foundation"],["The King's Fund","The Health Foundation","Nuffield Trust"]],"date":"2021-10","note":"Published October 2021 (month precision)."},
+  {"i":15,"author":[["Niamh Buckingham"]],"date":"2026-11-27","note":"Authors: Niamh Buckingham; page date 27 Nov 2026."},
+  {"i":16,"author":[["The King's Fund"],[]],"date":null,"note":"Project hub; no author or publication date."},
+  {"i":17,"author":[["Denis Campbell","Michael Goodier"]],"date":"2026-05-14","note":"Guardian byline."},
+  {"i":18,"author":[["Andrew Gregory"]],"date":"2025-04-10","note":"Guardian byline."},
+  {"i":19,"author":[["Denis Campbell","Michael Goodier","Carmen Aguilar García"]],"date":"2026-03-29","note":"Guardian byline."}
+ ]
+}

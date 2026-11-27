@@ -1,0 +1,720 @@
+[
+ {
+  "i": 1,
+  "url": "https://www.nhs.uk/live-well/exercise/exercise-health-benefits/",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": "25 Jan 2022, 3:48 p.m."
+  },
+  "key": "PNA266E3",
+  "plugin": {
+   "creators": [
+    {
+     "name": "NHS website",
+     "creatorType": "author"
+    }
+   ],
+   "date": "25 Jan 2022, 3:48 p.m.",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 2,
+  "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eight-tips-for-healthy-eating/",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": "24 Feb 2022, 9:09 p.m."
+  },
+  "key": "HCL4XYEA",
+  "plugin": {
+   "creators": [
+    {
+     "name": "NHS website",
+     "creatorType": "author"
+    }
+   ],
+   "date": "24 Feb 2022, 9:09 p.m.",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 3,
+  "url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": "22 Jul 2024, 4:12 p.m."
+  },
+  "key": "RTEW72TX",
+  "plugin": {
+   "creators": [
+    {
+     "name": "NHS website",
+     "creatorType": "author"
+    }
+   ],
+   "date": "22 Jul 2024, 4:12 p.m.",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 4,
+  "url": "https://www.nhs.uk/live-well/exercise/",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": "25 Jan 2022, 3:29 p.m."
+  },
+  "key": "U7FAFXJP",
+  "plugin": {
+   "creators": [
+    {
+     "name": "NHS website",
+     "creatorType": "author"
+    }
+   ],
+   "date": "25 Jan 2022, 3:29 p.m.",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 5,
+  "url": "https://www.gov.uk/government/publications/technical-report-on-the-covid-19-pandemic-in-the-uk",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": "2023-01-10"
+  },
+  "key": "FU8BJC5D",
+  "plugin": {
+   "creators": [
+    {
+     "name": "Department of Health and Social Care",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2023-01-10",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 6,
+  "url": "https://www.gov.uk/government/publications/artificial-intelligence-sector-study-2022",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": ""
+  },
+  "key": "6F5MUF9K",
+  "plugin": {
+   "creators": [
+    {
+     "name": "Department for Science, Innovation and Technology",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2023-03-29",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ],
+    [
+     "date",
+     "saved snapshot: govuk:first-published-at meta tag"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 7,
+  "url": "https://www.gov.uk/government/publications/guidance-on-pharmacovigilance-procedures/guidance-on-pharmacovigilance-procedures",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": ""
+  },
+  "key": "AMDCEPLA",
+  "plugin": {
+   "creators": [
+    {
+     "name": "Medicines and Healthcare products Regulatory Agency",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2020-12-31",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ],
+    [
+     "date",
+     "saved snapshot: govuk:first-published-at meta tag"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 8,
+  "url": "https://www.cam.ac.uk/research/news/disease-in-a-dish-study-of-progressive-ms-finds-critical-role-for-unusual-type-of-brain-cell",
+  "translator": "not run (harness could not render page)",
+  "stock": null,
+  "fallback": true,
+  "plugin": {
+   "creators": [],
+   "date": "2025-10-10",
+   "status": "partial",
+   "reasons": [
+    "saved snapshot: No defensible author attribution found"
+   ],
+   "changes": [
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ],
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ],
+    [
+     "language",
+     "saved snapshot: page language"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 9,
+  "url": "https://www.cam.ac.uk/research/news/adolescents-with-mental-health-conditions-use-social-media-differently-than-their-peers-study",
+  "translator": "not run (harness could not render page)",
+  "stock": null,
+  "fallback": true,
+  "plugin": {
+   "creators": [],
+   "date": "2025-05-05",
+   "status": "partial",
+   "reasons": [
+    "saved snapshot: No defensible author attribution found — rejected: \"young people with internalising conditions\": not a personal name (authorship statement)"
+   ],
+   "changes": [
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ],
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ],
+    [
+     "language",
+     "saved snapshot: page language"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 10,
+  "url": "https://www.ucl.ac.uk/engage/news/2025/oct/polarised-britain-universities-remain-source-local-and-national-pride",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [
+    {
+     "firstName": "Madeleine",
+     "lastName": "Breen",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-10-28T00:00:00+00:00"
+  },
+  "key": "AMV8S6RX",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Madeleine",
+     "lastName": "Breen",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-10-28T00:00:00+00:00",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 11,
+  "url": "https://www.nature.com/articles/s41558-025-02399-7",
+  "translator": "Nature Publishing Group (failed: HTTP GET https://citation-needed.springer.com/v2/references/10.1038/s41558-025-0)",
+  "stock": null,
+  "key": "2MHBE6CD",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Colin J",
+     "lastName": "Carlson",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Dann",
+     "lastName": "Mitchell",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Rory",
+     "lastName": "Gibb",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Rupert F",
+     "lastName": "Stuart-Smith",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Tamma",
+     "lastName": "Carleton",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Torre E",
+     "lastName": "Lavelle",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Catherine A",
+     "lastName": "Lippi",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Megan",
+     "lastName": "Lukas-Sithole",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Michelle A",
+     "lastName": "North",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Sadie J",
+     "lastName": "Ryan",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Dorcas Stella",
+     "lastName": "Shumba",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Matthew",
+     "lastName": "Chersich",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Mark",
+     "lastName": "New",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Christopher H",
+     "lastName": "Trisos",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-09-17",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: citation_author meta tag"
+    ],
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ],
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ],
+    [
+     "language",
+     "saved snapshot: page language"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 12,
+  "url": "https://www.nature.com/articles/d41586-025-00149-5",
+  "translator": "Nature Publishing Group",
+  "stock": {
+   "itemType": "journalArticle",
+   "creators": [
+    {
+     "firstName": "Dann",
+     "lastName": "Mitchell",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-01-21"
+  },
+  "key": "PAV7ATXZ",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Dann",
+     "lastName": "Mitchell",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-01-21",
+   "status": "done",
+   "changes": []
+  }
+ },
+ {
+  "i": 13,
+  "url": "https://www.nature.com/articles/s41598-025-89485-0",
+  "translator": "Nature Publishing Group (failed: HTTP GET https://citation-needed.springer.com/v2/references/10.1038/s41598-025-8)",
+  "stock": null,
+  "key": "2WXVSBH8",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Jeffrey",
+     "lastName": "Braithwaite",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Yvonne",
+     "lastName": "Tran",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Georgia",
+     "lastName": "Fisher",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Louise A",
+     "lastName": "Ellis",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Carolynn L",
+     "lastName": "Smith",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Yvonne",
+     "lastName": "Zurynski",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-02-11",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: citation_author meta tag"
+    ],
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ],
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ],
+    [
+     "language",
+     "saved snapshot: page language"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 14,
+  "url": "https://www.health.org.uk/reports-and-analysis/briefings/the-value-of-investing-in-social-care",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": ""
+  },
+  "key": "SRTBAKG2",
+  "plugin": {
+   "creators": [
+    {
+     "name": "The Health Foundation",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2021-10-21",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author (organisation)"
+    ],
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ],
+    [
+     "websiteTitle",
+     "saved snapshot: site name"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 15,
+  "url": "https://www.kingsfund.org.uk/insight-and-analysis/data-and-charts/nhs-workforce-nutshell",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": ""
+  },
+  "key": "B9VXMT9F",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Niamh",
+     "lastName": "Buckingham",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-11-27",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: JSON-LD author"
+    ],
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 16,
+  "url": "https://www.kingsfund.org.uk/insight-and-analysis/projects/governments-long-term-plan-health-and-care",
+  "translator": "Embedded Metadata",
+  "stock": {
+   "itemType": "webpage",
+   "creators": [],
+   "date": ""
+  },
+  "key": "8IEXRMXN",
+  "plugin": {
+   "creators": [
+    {
+     "name": "The King's Fund",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-07-08",
+   "status": "done",
+   "reasons": [],
+   "changes": [
+    [
+     "creators",
+     "saved snapshot: publisher (no individual author credited)"
+    ],
+    [
+     "date",
+     "saved snapshot: JSON-LD datePublished"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 17,
+  "url": "https://www.theguardian.com/society/2026/may/14/wes-streeting-nhs-hospitals-england-key-target-improved-waiting-times",
+  "translator": "The Guardian",
+  "stock": {
+   "itemType": "newspaperArticle",
+   "creators": [
+    {
+     "firstName": "Denis",
+     "lastName": "Campbell",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Michael",
+     "lastName": "Goodier",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-05-14T14:07:45.000Z"
+  },
+  "key": "UWE4X2MH",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Denis",
+     "lastName": "Campbell",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Michael",
+     "lastName": "Goodier",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-05-14T14:07:45.000Z",
+   "status": "done",
+   "changes": []
+  }
+ },
+ {
+  "i": 18,
+  "url": "https://www.theguardian.com/society/2025/apr/10/hospitals-in-england-to-get-unlimited-incentive-payments-for-patients-taken-off-waiting-lists",
+  "translator": "The Guardian",
+  "stock": {
+   "itemType": "newspaperArticle",
+   "creators": [
+    {
+     "firstName": "Andrew",
+     "lastName": "Gregory",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Andrew Gregory Health",
+     "lastName": "editor",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-04-10T15:00:43.000Z"
+  },
+  "key": "KDHPU99K",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Andrew",
+     "lastName": "Gregory",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Andrew Gregory Health",
+     "lastName": "editor",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2025-04-10T15:00:43.000Z",
+   "status": "done",
+   "changes": []
+  }
+ },
+ {
+  "i": 19,
+  "url": "https://www.theguardian.com/society/2026/mar/29/nhs-miss-targets-wait-times-performance-england-wes-streeting",
+  "translator": "The Guardian",
+  "stock": {
+   "itemType": "newspaperArticle",
+   "creators": [
+    {
+     "firstName": "Denis",
+     "lastName": "Campbell",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Michael",
+     "lastName": "Goodier",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Carmen Aguilar",
+     "lastName": "García",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-03-29T16:56:53.000Z"
+  },
+  "key": "ILK8QHBH",
+  "plugin": {
+   "creators": [
+    {
+     "firstName": "Denis",
+     "lastName": "Campbell",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Michael",
+     "lastName": "Goodier",
+     "creatorType": "author"
+    },
+    {
+     "firstName": "Carmen Aguilar",
+     "lastName": "García",
+     "creatorType": "author"
+    }
+   ],
+   "date": "2026-03-29T16:56:53.000Z",
+   "status": "done",
+   "changes": []
+  }
+ }
+]

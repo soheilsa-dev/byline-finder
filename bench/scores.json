@@ -1,0 +1,804 @@
+{
+ "summary": {
+  "stock": {
+   "author": {
+    "correct": 4,
+    "year only": 0,
+    "incorrect": 1,
+    "missed": 11,
+    "justified blank": 1
+   },
+   "date": {
+    "correct": 9,
+    "year only": 0,
+    "incorrect": 1,
+    "missed": 6,
+    "justified blank": 1
+   },
+   "errors": 2
+  },
+  "plugin": {
+   "author": {
+    "correct": 16,
+    "year only": 0,
+    "incorrect": 1,
+    "missed": 0,
+    "justified blank": 2
+   },
+   "date": {
+    "correct": 17,
+    "year only": 0,
+    "incorrect": 2,
+    "missed": 0,
+    "justified blank": 0
+   },
+   "errors": 0
+  },
+  "mybib": {
+   "author": {
+    "correct": 13,
+    "year only": 0,
+    "incorrect": 1,
+    "missed": 4,
+    "justified blank": 1
+   },
+   "date": {
+    "correct": 3,
+    "year only": 7,
+    "incorrect": 7,
+    "missed": 2,
+    "justified blank": 0
+   },
+   "errors": 0
+  }
+ },
+ "rows": [
+  {
+   "i": 1,
+   "url": "https://www.nhs.uk/live-well/exercise/exercise-health-benefits/",
+   "truth": {
+    "author": [
+     [
+      "NHS"
+     ],
+     [
+      "NHS website"
+     ]
+    ],
+    "date": "2022-01-25",
+    "note": "No byline; only 'Page last reviewed 15 August 2024'. Publication from page's article:published_time."
+   },
+   "stock": {
+    "author": [],
+    "date": "25 Jan 2022, 3:48 p.m.",
+    "authorScore": "missed",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "NHS website"
+    ],
+    "date": "25 Jan 2022, 3:48 p.m.",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "NHS"
+    ],
+    "date": "2024",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 2,
+   "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eight-tips-for-healthy-eating/",
+   "truth": {
+    "author": [
+     [
+      "NHS"
+     ],
+     [
+      "NHS website"
+     ]
+    ],
+    "date": "2022-02-24",
+    "note": "Only 'Page last reviewed 22 November 2022'."
+   },
+   "stock": {
+    "author": [],
+    "date": "24 Feb 2022, 9:09 p.m.",
+    "authorScore": "missed",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "NHS website"
+    ],
+    "date": "24 Feb 2022, 9:09 p.m.",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "NHS"
+    ],
+    "date": "22 Nov 2022",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 3,
+   "url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+   "truth": {
+    "author": [
+     [
+      "NHS"
+     ],
+     [
+      "NHS website"
+     ]
+    ],
+    "date": "2024-07-22",
+    "note": "Only 'Page last reviewed 19 July 2024'; article:published_time 22 Jul 2024."
+   },
+   "stock": {
+    "author": [],
+    "date": "22 Jul 2024, 4:12 p.m.",
+    "authorScore": "missed",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "NHS website"
+    ],
+    "date": "22 Jul 2024, 4:12 p.m.",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "NHS"
+    ],
+    "date": "19 July 2024",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 4,
+   "url": "https://www.nhs.uk/live-well/exercise/",
+   "truth": {
+    "author": [
+     [
+      "NHS"
+     ],
+     [
+      "NHS website"
+     ]
+    ],
+    "date": "2022-01-25",
+    "note": "Hub page; article:published_time."
+   },
+   "stock": {
+    "author": [],
+    "date": "25 Jan 2022, 3:29 p.m.",
+    "authorScore": "missed",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "NHS website"
+    ],
+    "date": "25 Jan 2022, 3:29 p.m.",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "NHS"
+    ],
+    "date": "2021",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 5,
+   "url": "https://www.gov.uk/government/publications/technical-report-on-the-covid-19-pandemic-in-the-uk",
+   "truth": {
+    "author": [
+     [
+      "Department of Health and Social Care"
+     ]
+    ],
+    "date": "2022-12-01",
+    "note": "From: DHSC; Published 1 December 2022; Last updated 10 January 2023."
+   },
+   "stock": {
+    "author": [],
+    "date": "2023-01-10",
+    "authorScore": "missed",
+    "dateScore": "incorrect"
+   },
+   "plugin": {
+    "author": [
+     "Department of Health and Social Care"
+    ],
+    "date": "2023-01-10",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   },
+   "mybib": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   }
+  },
+  {
+   "i": 6,
+   "url": "https://www.gov.uk/government/publications/artificial-intelligence-sector-study-2022",
+   "truth": {
+    "author": [
+     [
+      "Department for Science, Innovation and Technology",
+      "Office for Artificial Intelligence"
+     ],
+     [
+      "Department for Science, Innovation and Technology"
+     ]
+    ],
+    "date": "2023-03-29",
+    "note": "From: DSIT and Office for AI; Published 29 March 2023."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "Department for Science, Innovation and Technology"
+    ],
+    "date": "2023-03-29",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   }
+  },
+  {
+   "i": 7,
+   "url": "https://www.gov.uk/government/publications/guidance-on-pharmacovigilance-procedures/guidance-on-pharmacovigilance-procedures",
+   "truth": {
+    "author": [
+     [
+      "Medicines and Healthcare products Regulatory Agency"
+     ]
+    ],
+    "date": "2020-12-31",
+    "note": "From: MHRA; Published 31 December 2020; updated 25 November 2026."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "Medicines and Healthcare products Regulatory Agency"
+    ],
+    "date": "2020-12-31",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [],
+    "date": "8 Jan 2025",
+    "authorScore": "missed",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 8,
+   "url": "https://www.cam.ac.uk/research/news/disease-in-a-dish-study-of-progressive-ms-finds-critical-role-for-unusual-type-of-brain-cell",
+   "truth": {
+    "author": [
+     [
+      "University of Cambridge"
+     ],
+     []
+    ],
+    "date": "2025-10-10",
+    "note": "No writer credited; Stefano Pluchino is the quoted researcher, NOT the author."
+   },
+   "stock": {
+    "error": "not run"
+   },
+   "plugin": {
+    "author": [],
+    "date": "2025-10-10",
+    "authorScore": "justified blank",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [],
+    "date": "2025",
+    "authorScore": "justified blank",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 9,
+   "url": "https://www.cam.ac.uk/research/news/adolescents-with-mental-health-conditions-use-social-media-differently-than-their-peers-study",
+   "truth": {
+    "author": [
+     [
+      "University of Cambridge"
+     ],
+     []
+    ],
+    "date": "2025-05-05",
+    "note": "No writer credited."
+   },
+   "stock": {
+    "error": "not run"
+   },
+   "plugin": {
+    "author": [],
+    "date": "2025-05-05",
+    "authorScore": "justified blank",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "University of Cambridge"
+    ],
+    "date": "2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 10,
+   "url": "https://www.ucl.ac.uk/engage/news/2025/oct/polarised-britain-universities-remain-source-local-and-national-pride",
+   "truth": {
+    "author": [
+     [
+      "Madeleine Breen"
+     ]
+    ],
+    "date": "2025-10-28",
+    "note": "meta author Madeleine Breen; 28 October 2025."
+   },
+   "stock": {
+    "author": [
+     "Madeleine Breen"
+    ],
+    "date": "2025-10-28T00:00:00+00:00",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "Madeleine Breen"
+    ],
+    "date": "2025-10-28T00:00:00+00:00",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Madeleine Breen"
+    ],
+    "date": "2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 11,
+   "url": "https://www.nature.com/articles/s41558-025-02399-7",
+   "truth": {
+    "author": [
+     [
+      "Colin J. Carlson",
+      "Dann Mitchell",
+      "Rory Gibb",
+      "Rupert F. Stuart-Smith",
+      "Tamma Carleton",
+      "Torre E. Lavelle",
+      "Catherine A. Lippi",
+      "Megan Lukas-Sithole",
+      "Michelle A. North",
+      "Sadie J. Ryan",
+      "Dorcas Stella Shumba",
+      "Matthew Chersich",
+      "Mark New",
+      "Christopher H. Trisos"
+     ]
+    ],
+    "date": "2025-09-17",
+    "note": "Published 17 September 2025 online; issue date 2025/10 is NOT the original publication."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "Colin J Carlson",
+     "Dann Mitchell",
+     "Rory Gibb",
+     "Rupert F Stuart-Smith",
+     "Tamma Carleton",
+     "Torre E Lavelle",
+     "Catherine A Lippi",
+     "Megan Lukas-Sithole",
+     "Michelle A North",
+     "Sadie J Ryan",
+     "Dorcas Stella Shumba",
+     "Matthew Chersich",
+     "Mark New",
+     "Christopher H Trisos"
+    ],
+    "date": "2025-09-17",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Colin J. Carlson",
+     "Dann Mitchell",
+     "Rory Gibb",
+     "Rupert F. Stuart-Smith",
+     "Tamma Carleton",
+     "Torre E. Lavelle",
+     "Catherine A. Lippi",
+     "Megan Lukas-Sithole",
+     "Michelle A. North",
+     "Sadie J. Ryan",
+     "Dorcas Stella Shumba",
+     "Matthew Chersich",
+     "Mark New",
+     "Christopher H. Trisos"
+    ],
+    "date": "2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 12,
+   "url": "https://www.nature.com/articles/d41586-025-00149-5",
+   "truth": {
+    "author": [
+     [
+      "Dann Mitchell"
+     ]
+    ],
+    "date": "2025-01-21",
+    "note": "World View by Dann Mitchell."
+   },
+   "stock": {
+    "author": [
+     "Dann Mitchell"
+    ],
+    "date": "2025-01-21",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "Dann Mitchell"
+    ],
+    "date": "2025-01-21",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Dann Mitchell"
+    ],
+    "date": "Jan 2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 13,
+   "url": "https://www.nature.com/articles/s41598-025-89485-0",
+   "truth": {
+    "author": [
+     [
+      "Jeffrey Braithwaite",
+      "Yvonne Tran",
+      "Georgia Fisher",
+      "Louise A Ellis",
+      "Carolynn L Smith",
+      "Yvonne Zurynski"
+     ]
+    ],
+    "date": "2025-02-11",
+    "note": "Published 11 February 2025."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "Jeffrey Braithwaite",
+     "Yvonne Tran",
+     "Georgia Fisher",
+     "Louise A Ellis",
+     "Carolynn L Smith",
+     "Yvonne Zurynski"
+    ],
+    "date": "2025-02-11",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Jeffrey Braithwaite",
+     "Yvonne Tran",
+     "Georgia Fisher",
+     "Louise A Ellis",
+     "Carolynn L Smith",
+     "Yvonne Zurynski"
+    ],
+    "date": "2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 14,
+   "url": "https://www.health.org.uk/reports-and-analysis/briefings/the-value-of-investing-in-social-care",
+   "truth": {
+    "author": [
+     [
+      "The Health Foundation"
+     ],
+     [
+      "The King's Fund",
+      "The Health Foundation",
+      "Nuffield Trust"
+     ]
+    ],
+    "date": "2021-10",
+    "note": "Published October 2021 (month precision)."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "The Health Foundation"
+    ],
+    "date": "2021-10-21",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [],
+    "date": "21 Oct 2021",
+    "authorScore": "missed",
+    "dateScore": "correct"
+   }
+  },
+  {
+   "i": 15,
+   "url": "https://www.kingsfund.org.uk/insight-and-analysis/data-and-charts/nhs-workforce-nutshell",
+   "truth": {
+    "author": [
+     [
+      "Niamh Buckingham"
+     ]
+    ],
+    "date": "2026-11-27",
+    "note": "Authors: Niamh Buckingham; page date 27 Nov 2026."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "missed",
+    "dateScore": "missed"
+   },
+   "plugin": {
+    "author": [
+     "Niamh Buckingham"
+    ],
+    "date": "2026-11-27",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Saoirse Mallorie"
+    ],
+    "date": "10 May 2024",
+    "authorScore": "incorrect",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 16,
+   "url": "https://www.kingsfund.org.uk/insight-and-analysis/projects/governments-long-term-plan-health-and-care",
+   "truth": {
+    "author": [
+     [
+      "The King's Fund"
+     ],
+     []
+    ],
+    "date": null,
+    "note": "Project hub; no author or publication date."
+   },
+   "stock": {
+    "author": [],
+    "date": "",
+    "authorScore": "justified blank",
+    "dateScore": "justified blank"
+   },
+   "plugin": {
+    "author": [
+     "The King's Fund"
+    ],
+    "date": "2026-07-08",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   },
+   "mybib": {
+    "author": [
+     "The Kings Fund"
+    ],
+    "date": "2024",
+    "authorScore": "correct",
+    "dateScore": "incorrect"
+   }
+  },
+  {
+   "i": 17,
+   "url": "https://www.theguardian.com/society/2026/may/14/wes-streeting-nhs-hospitals-england-key-target-improved-waiting-times",
+   "truth": {
+    "author": [
+     [
+      "Denis Campbell",
+      "Michael Goodier"
+     ]
+    ],
+    "date": "2026-05-14",
+    "note": "Guardian byline."
+   },
+   "stock": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier"
+    ],
+    "date": "2026-05-14T14:07:45.000Z",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier"
+    ],
+    "date": "2026-05-14T14:07:45.000Z",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier"
+    ],
+    "date": "14 May 2026",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   }
+  },
+  {
+   "i": 18,
+   "url": "https://www.theguardian.com/society/2025/apr/10/hospitals-in-england-to-get-unlimited-incentive-payments-for-patients-taken-off-waiting-lists",
+   "truth": {
+    "author": [
+     [
+      "Andrew Gregory"
+     ]
+    ],
+    "date": "2025-04-10",
+    "note": "Guardian byline."
+   },
+   "stock": {
+    "author": [
+     "Andrew Gregory",
+     "Andrew Gregory Health editor"
+    ],
+    "date": "2025-04-10T15:00:43.000Z",
+    "authorScore": "incorrect",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "Andrew Gregory",
+     "Andrew Gregory Health editor"
+    ],
+    "date": "2025-04-10T15:00:43.000Z",
+    "authorScore": "incorrect",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Andrew Gregory"
+    ],
+    "date": "2025",
+    "authorScore": "correct",
+    "dateScore": "year only"
+   }
+  },
+  {
+   "i": 19,
+   "url": "https://www.theguardian.com/society/2026/mar/29/nhs-miss-targets-wait-times-performance-england-wes-streeting",
+   "truth": {
+    "author": [
+     [
+      "Denis Campbell",
+      "Michael Goodier",
+      "Carmen Aguilar García"
+     ]
+    ],
+    "date": "2026-03-29",
+    "note": "Guardian byline."
+   },
+   "stock": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier",
+     "Carmen Aguilar García"
+    ],
+    "date": "2026-03-29T16:56:53.000Z",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "plugin": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier",
+     "Carmen Aguilar García"
+    ],
+    "date": "2026-03-29T16:56:53.000Z",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   },
+   "mybib": {
+    "author": [
+     "Denis Campbell",
+     "Michael Goodier",
+     "Carmen Aguilar García"
+    ],
+    "date": "29 Mar 2026",
+    "authorScore": "correct",
+    "dateScore": "correct"
+   }
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "at": "2026-11-27T15:35:43.985Z",
+ "zotero": [
+  "10.0.8",
+  null,
+  "x86_64-msvc",
+  "10.0"
+ ],
+ "results": [
+  {
+   "name": "R1. After restart: GOV.UK author and original date persisted",
+   "ok": true,
+   "detail": [
+    {
+     "key": "HKM9FH6R",
+     "type": "webpage",
+     "title": "The Eatwell Guide",
+     "date": "2016",
+     "creators": [
+      {
+       "name": "Office for Health Improvement and Disparities",
+       "creatorType": "author"
+      }
+     ],
+     "websiteTitle": "GOV.UK",
+     "synced": false,
+     "attachments": [
+      {
+       "key": "UZLZA3N2",
+       "type": "text/html",
+       "file": "the-eatwell-guide.html"
+      }
+     ],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Office for Health Improvement and Disparities"
+         }
+        ],
+        "source": "saved snapshot: JSON-LD author (organisation)",
+        "evidence": "Office for Health Improvement and Disparities",
+        "at": "2026-11-27T15:30:48.684Z"
+       },
+       {
+        "field": "websiteTitle",
+        "value": "GOV.UK",
+        "source": "saved snapshot: site name",
+        "at": "2026-11-27T15:30:48.684Z"
+       },
+       {
+        "field": "language",
+        "value": "en",
+        "source": "saved snapshot: page language",
+        "at": "2026-11-27T15:30:48.684Z"
+       }
+      ],
+      "status": "done",
+      "attempts": 1,
+      "nextTry": null,
+      "reasons": [],
+      "notes": [],
+      "knownExistedBy": null,
+      "updated": "2026-11-27T15:30:48.762Z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "R2. After restart: NHS publication date persisted",
+   "ok": true,
+   "detail": [
+    {
+     "key": "QX3SPG38",
+     "type": "webpage",
+     "title": "Asthma - NHS",
+     "date": "2017-10-20",
+     "creators": [
+      {
+       "name": "NHS website",
+       "creatorType": "author"
+      }
+     ],
+     "websiteTitle": "nhs.uk",
+     "synced": false,
+     "attachments": [
+      {
+       "key": "9JGGTUNV",
+       "type": "text/html",
+       "file": "asthma.html"
+      }
+     ],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "NHS website"
+         }
+        ],
+        "source": "saved snapshot: JSON-LD author (organisation)",
+        "evidence": "NHS website",
+        "at": "2026-11-27T15:30:58.340Z"
+       },
+       {
+        "field": "date",
+        "value": "2017-10-20",
+        "source": "saved snapshot: article:published_time meta tag",
+        "evidence": "20 Oct 2017, 10:33 a.m.",
+        "at": "2026-11-27T15:30:58.340Z"
+       },
+       {
+        "field": "websiteTitle",
+        "value": "nhs.uk",
+        "source": "saved snapshot: site name",
+        "at": "2026-11-27T15:30:58.340Z"
+       },
+       {
+        "field": "language",
+        "value": "en",
+        "source": "saved snapshot: page language",
+        "at": "2026-11-27T15:30:58.340Z"
+       }
+      ],
+      "status": "done",
+      "attempts": 1,
+      "nextTry": null,
+      "reasons": [],
+      "notes": [],
+      "knownExistedBy": null,
+      "updated": "2026-11-27T15:30:58.435Z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "R3. After restart: archived byline persisted",
+   "ok": true,
+   "detail": [
+    {
+     "key": "ISM7TAW9",
+     "type": "webpage",
+     "title": "Artificial mouse 'embryos' created",
+     "date": "2017-03-03",
+     "creators": [
+      {
+       "name": "Bazian",
+       "creatorType": "author"
+      }
+     ],
+     "websiteTitle": "",
+     "synced": false,
+     "attachments": [],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Bazian"
+         }
+        ],
+        "source": "Wayback Machine: Wayback capture 2017-03-03: authorship statement",
+        "evidence": "Analysis by Bazian. Edited by NHS Choices. Follow NHS Choices on Twitter. Join the Healthy Evidence forum.",
+        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
+        "at": "2026-11-27T15:31:12.035Z"
+       },
+       {
+        "field": "date",
+        "value": "2017-03-03",
+        "source": "Wayback Machine: Wayback capture 2017-03-03: dc.date.issued meta tag",
+        "evidence": "2017-03-03",
+        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
+        "at": "2026-11-27T15:31:12.035Z"
+       }
+      ],
+      "status": "done",
+      "attempts": 1,
+      "nextTry": null,
+      "reasons": [],
+      "notes": [
+       "live page not reachable (410)"
+      ],
+      "knownExistedBy": "2017-03-03",
+      "updated": "2026-11-27T15:31:12.095Z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "R4. After restart: still exactly one parent for the PDF",
+   "ok": true,
+   "detail": [
+    {
+     "key": "AKT5JUTC",
+     "type": "report",
+     "title": "From Plate to Guide: What, why and how for the eatwell model",
+     "date": "2016-11",
+     "creators": [
+      {
+       "name": "Public Health England",
+       "creatorType": "author"
+      }
+     ],
+     "synced": false,
+     "attachments": [
+      {
+       "key": "SSKLGD4T",
+       "type": "application/pdf",
+       "file": "eatwell_model_guide_report.pdf"
+      }
+     ],
+     "collections": [
+      "E2E reading list"
+     ],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "parentItem",
+        "value": "AKT5JUTC",
+        "attachmentKey": "SSKLGD4T",
+        "collections": [
+         4
+        ],
+        "source": "created from PDF contents",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "title",
+        "value": "From Plate to Guide: What, why and how for the eatwell model",
+        "source": "largest text on first page",
+        "evidence": "From Plate to Guide: What, why and how for the eatwell model",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "reportNumber",
+        "value": "2016451",
+        "source": "report/publication reference printed in document",
+        "evidence": "PHE publications gateway number: 2016451",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "date",
+        "value": "2016-11",
+        "source": "\"published\" date in document",
+        "evidence": "Published November 2016",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "institution",
+        "value": "Public Health England",
+        "source": "issuing organisation named in document",
+        "evidence": "About Public Health England",
+        "at": "2026-11-27T15:31:47.022Z"
+       },
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Public Health England"
+         }
+        ],
+        "source": "issuing organisation named in document (no individual author credited)",
+        "evidence": "About Public Health England",
+        "at": "2026-11-27T15:31:47.022Z"
+       }
+      ],
+      "status": "done",
+      "reasons": [],
+      "notes": [
+       "Ignored document-properties author \"Karen Watts\" (not found in document text)",
+       "File CreationDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "File ModDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication"
+      ],
+      "createdFrom": "SSKLGD4T",
+      "updated": "2026-11-27T15:31:47.022Z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "R5. After restart: synced item unchanged, one creator",
+   "ok": true,
+   "detail": [
+    {
+     "key": "QVZZG5BY",
+     "type": "webpage",
+     "title": "NHS entitlements: migrant health guide",
+     "date": "2014-07-31",
+     "creators": [
+      {
+       "name": "Office for Health Improvement and Disparities",
+       "creatorType": "author"
+      }
+     ],
+     "websiteTitle": "GOV.UK",
+     "synced": false,
+     "attachments": [],
+     "collections": [],
+     "parentKey": null,
+     "state": {
+      "changes": [
+       {
+        "field": "creators",
+        "value": [
+         {
+          "creatorType": "author",
+          "name": "Office for Health Improvement and Disparities"
+         }
+        ],
+        "source": "live page: JSON-LD author (organisation)",
+        "evidence": "Office for Health Improvement and Disparities",
+        "at": "2026-11-27T15:32:42.552Z"
+       },
+       {
+        "field": "date",
+        "value": "2014-07-31",
+        "source": "live page: govuk:first-published-at meta tag",
+        "evidence": "2014-07-31T00:00:00+01:00",
+        "at": "2026-11-27T15:32:42.552Z"
+       },
+       {
+        "field": "websiteTitle",
+        "value": "GOV.UK",
+        "source": "live page: site name",
+        "at": "2026-11-27T15:32:42.552Z"
+       },
+       {
+        "field": "language",
+        "value": "en",
+        "source": "live page: page language",
+        "at": "2026-11-27T15:32:42.552Z"
+       }
+      ],
+      "status": "done",
+      "attempts": 2,
+      "nextTry": null,
+      "reasons": [],
+      "notes": [],
+      "knownExistedBy": null,
+      "updated": "2026-11-27T15:32:42.564Z",
+      "undoneAt": "2026-11-27T15:32:42.483Z"
+     }
+    }
+   ]
+  }
+ ]
+}

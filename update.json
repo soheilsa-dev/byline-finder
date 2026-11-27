@@ -1,0 +1,14 @@
+{
+  "addons": {
+    "byline-finder@zotero-plugins": {
+      "updates": [
+        {
+          "version": "0.1.0",
+          "update_link": "https://github.com/SoheilSaadatisdf/byline-finder/raw/main/build/byline-finder-0.1.0.xpi",
+          "update_hash": "sha256:fa577b35869bd20d95500fb6f97ee3ec2ce361216959e442c4a5e0b29c57b0a4",
+          "applications": { "zotero": { "strict_min_version": "7.999", "strict_max_version": "10.*" } }
+        }
+      ]
+    }
+  }
+}

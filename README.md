@@ -2,7 +2,7 @@
 
 A Zotero 7–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
 
-[Download v0.1.1](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsaadatisdf.github.io/byline-finder/)
+[Download v0.1.1](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsaadatisdf.github.io/byline-finder/)
 
 ![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
@@ -48,13 +48,23 @@ On macOS with Safari, Control-click the download link and choose *Download Linke
 
 Settings are in **Zotero Settings → Advanced → Config Editor**, under the `extensions.bylinefinder.` prefix: `enabled`, `useLive`, `useWayback`, `readPDFs`, `ocr`, `corporateFallback`, `fillSiteName` (all on by default).
 
+## Privacy and security
+
+- **Your data stays with you.** Byline Finder runs only inside Zotero desktop. It has no server, account, analytics or telemetry. It never uploads your library, notes, annotations, PDFs or files.
+- **Only public lookups.** All it ever sends is a saved webpage's public URL, to that website and to the Internet Archive, or a PDF's DOI, to Crossref. You can switch each one off.
+- **Private links are never looked up.** It makes no outside request for intranet or local addresses, library proxy and login links, learning platforms, cloud documents (Google Drive, OneDrive, Dropbox, SharePoint), or links containing tokens, signatures or session IDs.
+- **Local processing.** PDF reading and OCR happen on your computer. Webpages are parsed without running their scripts. No AI or cloud service is used.
+- **Safe changes.** It fills only empty fields, never overwrites your edits, never deletes data, and every change can be undone. What it changed and why is kept in a local file that is not synced.
+- **Verifiable download.** Each release lists the XPI's SHA-256 checksum, and the build is reproducible. The source is open (MIT).
+
+Full details, including every network request, what is stored and how to turn each part off, are in [Privacy and security](docs/PRIVACY.md). To report a vulnerability privately, see [SECURITY.md](SECURITY.md).
+
 ## Data and limitations
 
 - Fields Zotero's translator already filled are never changed, even if they are wrong (for example a GOV.UK "last updated" date). Fix those by hand.
 - Only items added in the last 14 days are processed automatically. Imports of more than 50 items at once are skipped; run those manually.
-- External lookups happen only for public URLs: the site itself, archive.org and, for a PDF's title-page DOI, Crossref. Private, intranet, signed, proxy and cloud-document links stay on your computer.
-- OCR runs locally. Windows 10/11 uses built-in Windows OCR. macOS and Linux need `pdftoppm` (poppler) and `tesseract`.
-- Provenance is stored in `<Zotero data directory>/byline-finder/state.json`. It is not synced between computers.
+- OCR on macOS and Linux needs `pdftoppm` (poppler) and `tesseract`. Windows 10/11 uses its built-in OCR.
+- Provenance (`<Zotero data directory>/byline-finder/state.json`) is not synced between computers.
 - Everything runs in Zotero desktop. Nothing runs on the phone.
 
 ## Development

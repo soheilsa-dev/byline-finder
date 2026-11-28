@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-11-28
+
+- The project moved to https://github.com/soheilsa-dev/byline-finder. The update address and every link now use the new name. Older versions are redirected and update to this one automatically.
+- Added a privacy and security page, SECURITY.md, and a sitemap for search engines.
+
 ## 0.1.1 — 2026-11-28
 
 - Fixed: the **Byline Finder** section in the item pane showed only its title. The header's Fluent string was a plain value, which replaced the section's contents. It is now a `.label`, and a unit test guards against the same mistake.

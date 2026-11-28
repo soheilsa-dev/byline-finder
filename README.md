@@ -2,7 +2,7 @@
 
 A Zotero 7–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
 
-[Download v0.1.1](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsaadatisdf.github.io/byline-finder/)
+[Download v0.1.2](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
 
 ![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
@@ -31,7 +31,7 @@ The screenshots show a test library of public webpages and government reports. T
 
 ## Install
 
-1. Download `byline-finder-0.1.1.xpi` from [Releases](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest).
+1. Download `byline-finder-0.1.2.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
 2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…**
 3. Choose the downloaded XPI. Restart Zotero if asked.
 4. Right-click any item. You should see a **Byline Finder** menu.

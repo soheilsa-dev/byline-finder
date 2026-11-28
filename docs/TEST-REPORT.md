@@ -1,6 +1,6 @@
-# Byline Finder 0.1.0: test report
+# Byline Finder 0.1.1: test report
 
-Date: 27 November 2026. XPI tested: `build/byline-finder-0.1.0.xpi` (SHA-256 in `build/byline-finder-0.1.0.xpi.sha256`). Back to [README](../README.md).
+Date: 28 November 2026 (0.1.1 re-run: end-to-end 12/12 and 5/5 after restart). XPI tested: `build/byline-finder-0.1.1.xpi` (SHA-256 in `build/byline-finder-0.1.1.xpi.sha256`). Back to [README](../README.md).
 
 ## Platforms
 
@@ -80,7 +80,7 @@ Raw data: `bench/results-zotero.json`, `bench/results-mybib.tsv`, `bench/scores.
 
 ## How to rerun
 
-1. Create a separate Zotero profile, set `extensions.zotero.httpServer.port` to 23120 and a separate data directory, and put `build/byline-finder-0.1.0.xpi` and `build/byline-test-bridge.xpi` in its `extensions` folder (file names = plugin IDs).
+1. Create a separate Zotero profile, set `extensions.zotero.httpServer.port` to 23120 and a separate data directory, and put `build/byline-finder-0.1.1.xpi` and `build/byline-test-bridge.xpi` in its `extensions` folder (file names = plugin IDs).
 2. `powershell -File scripts/ztest-restart.ps1 -Profile <profile>` starts it (it only ever stops the Zotero started with that profile).
 3. `node test/e2e.mjs <folder with the test PDFs>`, then restart and `node test/e2e.mjs x verify`.
 4. `node bench/run-zotero.mjs`, `bash bench/run-mybib.sh` (needs `agent-browser`), `node bench/score.mjs`.

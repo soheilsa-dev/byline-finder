@@ -566,6 +566,10 @@ var BylineEngine = {
     } catch (e) { /* window closed */ }
   },
 
+  fieldLabel(f) {
+    try { return Zotero.ItemFields.getLocalizedString(f) || f; } catch (e) { return f; }
+  },
+
   renderPane(body, item, setSummary) {
     let doc = body.ownerDocument;
     let el = (tag, text, cls) => {
@@ -582,9 +586,9 @@ var BylineEngine = {
     let box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:0.95em;padding:2px 0;';
     box.append(el('div', `Status: ${label}${r.updated ? ' · ' + new Date(r.updated).toLocaleString() : ''}`));
     for (let c of r.changes || []) {
-      let v = c.field === 'creators' ? c.value.map(x => x.name || `${x.lastName}, ${x.firstName}`).join('; ') : c.value;
+      let v = c.field === 'creators' ? c.value.map(x => x.name || `${x.lastName}, ${x.firstName}`).join('; ') : c.field === 'parentItem' ? 'created from this PDF (one parent only)' : c.value;
       let row = el('div'); row.style.cssText = 'border-left:3px solid #4a90d9;padding-left:6px;';
-      row.append(el('b', `${c.field === 'creators' ? 'Author' : c.field}: `), doc.createTextNode(String(v)));
+      row.append(el('b', `${c.field === 'creators' ? 'Author' : c.field === 'parentItem' ? 'Parent item' : this.fieldLabel(c.field)}: `), doc.createTextNode(String(v)));
       row.append(el('div', `Source: ${c.source || 'unknown'}`));
       if (c.evidence) { let q = el('div', `“${c.evidence}”`); q.style.opacity = '0.75'; row.append(q); }
       if (c.capture) { let a = el('a', 'Archived copy'); a.href = '#'; a.addEventListener('click', ev => { ev.preventDefault(); Zotero.launchURL(c.capture); }); row.append(a); }

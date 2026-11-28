@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.1 — 2026-11-28
+
+- Fixed: the **Byline Finder** section in the item pane showed only its title. The header's Fluent string was a plain value, which replaced the section's contents. It is now a `.label`, and a unit test guards against the same mistake.
+- The item pane now uses Zotero's field names ("Date", "Report Number"). A parent item created from a PDF shows as "Parent item: created from this PDF" instead of an internal key.
+- README rewritten with screenshots. Added `scripts/screenshot.mjs`.
+
+## 0.1.0 — 2026-11-27
+
+- First release: automatic author and date finding for webpages (snapshot, live page, Wayback Machine), PDF parent creation with OCR, provenance in the item pane, undo, and manual runs on older items.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byline Finder for Zotero: find missing authors and publication dates</title>
+<meta name="description" content="Byline Finder is a free Zotero plugin that automatically fills in missing webpage authors and publication dates, recovers them from the Internet Archive, and turns PDFs into proper citations. Download for Zotero 7–10.">
+<link rel="canonical" href="https://soheilsaadatisdf.github.io/byline-finder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Byline Finder for Zotero">
+<meta property="og:description" content="Free Zotero plugin: automatically finds missing webpage authors and publication dates, with evidence and undo.">
+<meta property="og:url" content="https://soheilsaadatisdf.github.io/byline-finder/">
+<meta property="og:image" content="https://soheilsaadatisdf.github.io/byline-finder/images/webpage-archived.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Byline Finder for Zotero","alternateName":"Byline Finder","applicationCategory":"BrowserApplication","applicationSubCategory":"Zotero plugin","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/SoheilSaadatisdf/byline-finder/releases/latest","url":"https://soheilsaadatisdf.github.io/byline-finder/","codeRepository":"https://github.com/SoheilSaadatisdf/byline-finder","license":"https://opensource.org/licenses/MIT","description":"Zotero plugin that fills in missing webpage authors and publication dates from the saved snapshot, the live page and the Internet Archive, and creates citations from PDFs.","screenshot":"https://soheilsaadatisdf.github.io/byline-finder/images/webpage-archived.png"}
+</script>
+<style>
+:root{--bg:#fff;--fg:#1d1f23;--mut:#5b616b;--acc:#c0392b;--card:#f5f6f8;--line:#e2e4e8}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e9eb;--mut:#a0a6b0;--acc:#ff6b5b;--card:#1f2228;--line:#2c3038}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}h2{margin-top:48px}
+p.lead{font-size:19px;color:var(--mut);max-width:720px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin:12px 12px 0 0}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:24px 0 8px}
+.cap{color:var(--mut);font-size:15px}
+ul.f{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+ul.f li{background:var(--card);border-radius:10px;padding:16px}
+ol li{margin:6px 0}code{background:var(--card);padding:1px 6px;border-radius:4px}
+footer{color:var(--mut);font-size:14px;margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Byline Finder for Zotero</h1>
+<p class="lead">A free Zotero plugin that fills in the <strong>author</strong> and <strong>publication date</strong> Zotero leaves blank when you save a webpage, and turns PDFs into proper citations. Every value shows where it came from, and every change can be undone.</p>
+<a class="btn" href="https://github.com/SoheilSaadatisdf/byline-finder/releases/latest">Download Byline Finder (.xpi)</a>
+<a class="btn alt" href="https://github.com/SoheilSaadatisdf/byline-finder">Source on GitHub</a>
+
+<img src="images/webpage-archived.png" alt="Zotero item pane showing Byline Finder recovering the author and date of a deleted NHS page from its archived copy" width="1500" height="1000">
+<p class="cap">An NHS news page that now returns "Gone": the author (Bazian) and date (2017-03-03) were recovered from its 2017 archived copy.</p>
+
+<h2>What it does</h2>
+<ul class="f">
+<li><strong>Automatic.</strong> Save with the Zotero Connector as usual. The empty Author, Date, Website Title and Language fields are filled in a few seconds later.</li>
+<li><strong>Real authors only.</strong> Reviewers, editors, publishers and names from related articles are ignored. When no person is credited, the publishing organisation becomes the corporate author.</li>
+<li><strong>Original publication date.</strong> "First published" wins over "Last updated". Review, copyright and access dates are never used.</li>
+<li><strong>Internet Archive fallback.</strong> Deleted or changed pages are checked in the Wayback Machine, with safeguards against reused URLs.</li>
+<li><strong>PDF citations.</strong> Creates one parent item (report, article, book, thesis) from the PDF's cover, with OCR for scanned files.</li>
+<li><strong>Safe.</strong> Writes only empty fields, shows its evidence in the item pane, and can undo.</li>
+</ul>
+
+<img src="images/pdf-report.png" alt="Byline Finder creating a Report item from a GOV.UK PDF with author, date and report number" width="1500" height="1000" loading="lazy">
+<p class="cap">A GOV.UK PDF report turned into a Report item: issuing organisation, date and report number, each with its evidence.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Download <code>byline-finder-0.1.1.xpi</code> from <a href="https://github.com/SoheilSaadatisdf/byline-finder/releases/latest">GitHub Releases</a>.</li>
+<li>In Zotero, open <strong>Tools → Plugins → gear menu → Install Plugin From File…</strong></li>
+<li>Choose the XPI and restart Zotero if asked. Right-click any item to find the <strong>Byline Finder</strong> menu.</li>
+</ol>
+<p>Works with Zotero 7 to 10 on Windows, macOS and Linux. Tested on Zotero 10.0.8, Windows 11.</p>
+
+<h2>Learn more</h2>
+<p><a href="HOW-IT-WORKS">How it works and which problems it fixes</a> · <a href="TEST-REPORT">Test report and benchmark against stock Zotero and MyBib</a> · <a href="https://github.com/SoheilSaadatisdf/byline-finder/blob/main/CHANGELOG.md">Changelog</a></p>
+
+<footer>Byline Finder is an independent, open-source (MIT) community plugin and is not an official Zotero product.</footer>
+</main>
+</body>
+</html>

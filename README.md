@@ -1,82 +1,71 @@
 # Byline Finder for Zotero
 
-Save a webpage or drop in a PDF as usual. Byline Finder fills in the **author** and **publication date** that Zotero left blank, plus the site name and language, and shows where each value came from.
+A Zotero 7–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
 
-- Plugin ID: `byline-finder@zotero-plugins` · Version 0.1.0 · Zotero 8 to 10 (tested on 10.0.8)
-- **Download:** [byline-finder-0.1.0.xpi](https://github.com/SoheilSaadatisdf/byline-finder/releases/download/v0.1.0/byline-finder-0.1.0.xpi) from [Releases](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest), one file for Windows, macOS and Linux. SHA-256 `fa577b35869bd20d95500fb6f97ee3ec2ce361216959e442c4a5e0b29c57b0a4` (also in `build/byline-finder-0.1.0.xpi.sha256`). This is the exact file the tests in the report ran on.
-- How it works and which problems it fixes: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
-- Test results: [docs/TEST-REPORT.md](docs/TEST-REPORT.md)
+[Download v0.1.1](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsaadatisdf.github.io/byline-finder/)
 
-## What it does
+![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
-**Webpages** (saved with the official Zotero Connector, no extra clicks)
+The screenshots show a test library of public webpages and government reports. They contain no personal data.
 
-1. Waits a few seconds for the Connector's snapshot, then reads the **saved snapshot**: visible byline, header/footer, "Written by" statements, JSON-LD `author`/`datePublished`, `citation_*`, Dublin Core, `<time>` elements, "From:" organisation lines (GOV.UK) and dated labels.
-2. If that is not enough, reads the **public page** itself.
-3. If still not enough, looks up the **exact URL in the Internet Archive** (documented CDX API + raw `id_` captures, so archive toolbar dates are never read). Archived copies must have a matching title (reused URLs are ignored), and a date later than the capture or than the page's first known existence is rejected. A capture date alone never becomes the publication date; the item records "known to exist by …" instead.
+## Features
 
-Rules it follows: "Reviewed by", "Edited by", "Published by" and "Contact" are not authors; names in related articles, comments, navigation and listing cards are ignored; review, update, effective, copyright and access dates are not publication dates; the precision the page gives is kept ("March 2021" stays `2021-03`). Organisations are saved as one creator. When no individual is credited, the publishing organisation is used as corporate author (setting `corporateFallback`, on by default). If nothing defensible is found, Author stays empty and the reason is shown.
+- **Fills the gaps automatically.** Save a page with the Zotero Connector as usual. A few seconds later, the empty Author, Date, Website Title and Language fields are filled in. You don't need to click anything.
+- **Finds the real author.** It reads bylines, "Written by" lines, structured data (JSON-LD, `citation_*`, Dublin Core) and GOV.UK "From:" lines. Reviewers, editors, "Published by", contacts and names from related articles are never saved as authors. When a page credits no person, the publishing organisation becomes the corporate author.
+- **Finds the original publication date.** "First published" wins over "Last updated". Review, effective, copyright and access dates are never used. The precision the page gives is kept: "March 2021" stays `2021-03`.
+- **Recovers deleted or changed pages.** If the page no longer shows the details, it checks Internet Archive copies of the exact URL. A copy with a different title (a reused URL) is ignored. An archive capture date is never used as the publication date.
+- **Turns PDFs into citations.** If Zotero's own recognizer can't identify a PDF, Byline Finder reads the cover and imprint pages and creates **one** parent item of the right type (report, article, book, thesis…). That parent gets the author, date, issuing body, report number and ISBN. Scanned PDFs are read with local OCR.
+- **Shows its evidence.** The item pane's **Byline Finder** section lists each value, its source and the text it came from, and links to any archived copy used.
+- **Never overwrites your work.** It writes only fields that are still empty. Undo restores them, keeping any edits you made since.
+- **Works for mobile saves.** Items saved on iPhone, iPad, Android or zotero.org are filled in when they sync to your desktop Zotero.
 
-**Publish Date Finder:** it has no documented API, so its methods (meta tags, JSON-LD, `<time>`, text patterns) are implemented locally. *Byline Finder → Open Publish Date Finder* opens the site with the URL on the clipboard for a manual check.
+## Screenshots
 
-**PDFs** (dragged in, saved from the browser, synced, or attached later)
+**PDF report → one typed parent item.** Zotero couldn't recognise this GOV.UK report. Byline Finder created a Report with the issuing organisation, date and report number. It ignored the "Karen Watts" document property (not found in the text) and the file timestamps.
 
-- Lets Zotero's own recognizer run first. If it creates a parent, Byline Finder only fills that parent's empty fields.
-- Otherwise reads the PDF locally: XMP, document properties, cover, title, imprint and opening pages. Creates **at most one** parent of the right type (report, journal article, book, thesis, conference paper, document) with author, date, title, issuing organisation, publisher, journal/volume/issue/pages, DOI, ISBN, report number, edition and language where stated. The original file, its collections, notes and annotations stay as they are.
-- Guards against: DOIs from the bibliography (only a title-page/XMP DOI is used, and only if its Crossref title matches the document), computer usernames in the Author property (used only if the name appears in the text), file creation/modification timestamps (never used), and meeting dates on report covers.
-- Image-only PDFs: local OCR of the first 3 pages. **Windows 10/11:** built-in Windows OCR, no install (tested). **macOS/Linux:** uses `pdftoppm` (poppler) + `tesseract` if installed (not tested on a device). Encrypted or unreadable PDFs are skipped with a visible reason.
+![PDF report turned into a Report item with author, date and report number](docs/images/pdf-report.png)
 
-**Safety**
+**GOV.UK page.** Byline Finder used the original publication date (`first-published-at`), not the "last updated" date. The organisation is saved as a single corporate author.
 
-- Writes only into fields that are still empty at the moment of writing; your edits always win. Repeated notifications, sync and restarts never add authors twice or create a second parent.
-- External lookups only for public URLs: private, intranet, signed (`X-Amz-Signature`, `token=`, …), proxy/login and cloud-document links stay local. Network or archive outages never affect the save; the item is retried later.
-- Only items added in the last 14 days are processed automatically, and imports of more than 50 items at once are skipped (run them manually).
-- Fields Zotero's translator already filled are never overwritten, even if a better value exists (see the test report).
-
-**Seeing and undoing**
-
-- Item pane → **Byline Finder** section: each value, its source and the evidence text, an archived-copy link, reasons for any blank, plus **Undo changes** and **Run again**.
-- Right-click items → **Byline Finder** → *Find Missing Author and Date* (for older items), *Undo Byline Finder Changes*, *Open Publish Date Finder*.
-- Undo restores empty fields only where the value is still the one Byline Finder wrote; a parent it created is moved to the Trash and the PDF goes back to its collections.
-
-## Where processing happens (mobile and web saves)
-
-All processing runs **in Zotero desktop** where the plugin is installed. Items saved on iPhone, iPad, Android or zotero.org reach the desktop through Zotero sync and are processed automatically on the next sync (or when the desktop next opens). The corrected fields then sync back, so mobile users see them after their app's next sync. A PDF that has not been downloaded yet is fetched (when file sync is on) or processed once it arrives. Nothing runs on the phone itself.
+![GOV.UK guidance page with organisation author and original publication date](docs/images/govuk-page.png)
 
 ## Install
 
-**Windows and macOS**
+1. Download `byline-finder-0.1.1.xpi` from [Releases](https://github.com/SoheilSaadatisdf/byline-finder/releases/latest).
+2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…**
+3. Choose the downloaded XPI. Restart Zotero if asked.
+4. Right-click any item. You should see a **Byline Finder** menu.
 
-1. Download `byline-finder-0.1.0.xpi`. On macOS with Safari, if it is unpacked or renamed to .zip, Control-click the link and choose *Download Linked File*, then rename it back to `.xpi`.
-2. In Zotero choose **Tools → Plugins**.
-3. Click the gear icon → **Install Plugin From File…** → choose the XPI. Restart Zotero if asked.
-4. Check: right-click any item; you should see **Byline Finder**.
+On macOS with Safari, Control-click the download link and choose *Download Linked File*, so Safari keeps it as `.xpi`.
 
-**Linux:** same steps. For OCR of scanned PDFs, install poppler and tesseract (for example `sudo apt install poppler-utils tesseract-ocr`).
+**Supported:** Zotero 7.999 to 10.x on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.8 on Windows 11. macOS and Linux were checked at code level only.
 
-**Settings** (Zotero Settings → Advanced → Config Editor, prefix `extensions.bylinefinder.`): `enabled`, `useLive`, `useWayback`, `readPDFs`, `ocr`, `corporateFallback`, `fillSiteName` (all `true` by default).
+## Using it
 
-## Build from source
+- New items are processed automatically. Older items: select them, right-click → **Byline Finder → Find Missing Author and Date**.
+- **Undo Byline Finder Changes** (right-click menu or the item-pane button) puts the empty fields back. A parent item created from a PDF goes to the Bin, and the PDF returns to its collections.
+- **Open Publish Date Finder** copies the URL and opens that site if you want a second opinion.
 
+Settings are in **Zotero Settings → Advanced → Config Editor**, under the `extensions.bylinefinder.` prefix: `enabled`, `useLive`, `useWayback`, `readPDFs`, `ocr`, `corporateFallback`, `fillSiteName` (all on by default).
+
+## Data and limitations
+
+- Fields Zotero's translator already filled are never changed, even if they are wrong (for example a GOV.UK "last updated" date). Fix those by hand.
+- Only items added in the last 14 days are processed automatically. Imports of more than 50 items at once are skipped; run those manually.
+- External lookups happen only for public URLs: the site itself, archive.org and, for a PDF's title-page DOI, Crossref. Private, intranet, signed, proxy and cloud-document links stay on your computer.
+- OCR runs locally. Windows 10/11 uses built-in Windows OCR. macOS and Linux need `pdftoppm` (poppler) and `tesseract`.
+- Provenance is stored in `<Zotero data directory>/byline-finder/state.json`. It is not synced between computers.
+- Everything runs in Zotero desktop. Nothing runs on the phone.
+
+## Development
+
+There are no runtime dependencies. Building needs only Node 18+:
+
+```sh
+node scripts/build.mjs        # build/byline-finder-<version>.xpi + .sha256 (reproducible)
+npm install && node --test test/
 ```
-node scripts/build.mjs
-```
 
-Needs Node 18+ and no packages. Writes `build/byline-finder-<version>.xpi` and its `.sha256`. The zip uses fixed timestamps and sorted entries, so the same source always gives the same checksum.
+End-to-end tests (`test/e2e.mjs`) and the benchmark against stock Zotero and MyBib (`bench/`) drive a real Zotero in a separate test profile on port 23120. `scripts/screenshot.mjs` makes the README screenshots from that profile. Details are in the [test report](docs/TEST-REPORT.md).
 
-## Tests
-
-```
-npm install
-node --test test/
-```
-
-Fixture tests cover dates, names, webpage rules, Wayback rules and PDF rules (including real Zotero recognizer output from a GOV.UK report). End-to-end tests (`test/e2e.mjs`) and the benchmark (`bench/`) drive a real Zotero in a separate test profile on port 23120 via `test/bridge/`, a test-only plugin that must never be installed in a real profile. Details in [docs/TEST-REPORT.md](docs/TEST-REPORT.md).
-
-## Privacy
-
-Public URLs are sent to the site itself, the Internet Archive (archive.org) and, for verified PDF DOIs, Crossref. Provenance is stored locally in `<Zotero data directory>/byline-finder/state.json` and is not synced. OCR runs on your computer.
-
-## Licence
-
-MIT
+Independent community plugin; not an official Zotero product. [MIT License](LICENSE).

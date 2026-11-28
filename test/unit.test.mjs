@@ -250,3 +250,13 @@ test('hub page listing several articles with different bylines: no author taken 
   assert.equal(m.author, null);
   assert.match(m.authorReason, /listing/);
 });
+
+test('Fluent strings used as item-pane header/sidenav are attributes, not values (a value replaces the section body)', async () => {
+  const { readFileSync } = await import('fs');
+  const ftl = readFileSync(new URL('../addon/locale/en-US/byline-finder.ftl', import.meta.url), 'utf8');
+  const lines = ftl.split(/\r?\n/);
+  for (const id of ['bylinefinder-section-header', 'bylinefinder-section-sidenav']) {
+    const k = lines.findIndex(l => l.trim() === `${id} =`);
+    assert.ok(k >= 0 && /^\s+\.\w+ = /.test(lines[k + 1]), id);
+  }
+});

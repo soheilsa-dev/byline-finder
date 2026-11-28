@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Byline Finder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fills missing authors and publication dates for saved webpages and PDFs, with sources and undo.",
   "author": "Byline Finder contributors",
   "icons": { "48": "icon.svg", "96": "icon.svg" },

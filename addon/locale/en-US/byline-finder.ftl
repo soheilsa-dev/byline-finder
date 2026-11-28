@@ -1,4 +1,5 @@
-bylinefinder-section-header = Byline Finder
+bylinefinder-section-header =
+    .label = Byline Finder
 bylinefinder-section-sidenav =
     .tooltiptext = Byline Finder: where values came from
 bylinefinder-menu =

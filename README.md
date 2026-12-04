@@ -1,6 +1,8 @@
 # Byline Finder for Zotero
 
-A Zotero 7–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
+A Zotero 8–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
+
+[![Zotero Chinese · Listed](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
 [Download v0.1.2](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
 
@@ -38,7 +40,7 @@ The screenshots show a test library of public webpages and government reports. T
 
 On macOS with Safari, Control-click the download link and choose *Download Linked File*, so Safari keeps it as `.xpi`.
 
-**Supported:** Zotero 7.999 to 10.x on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.8 on Windows 11. macOS and Linux were checked at code level only.
+**Supported:** Zotero 8 to 10 (manifest: 7.999–10.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.8 on Windows 11. macOS and Linux were checked at code level only.
 
 ## Using it
 

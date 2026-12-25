@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="JnWGRdKEN7DqQVOvZMJG-khP03cByL75qOZ3LdZKpZs" />
-<title>Byline Finder for Zotero: find missing authors and publication dates</title>
-<meta name="description" content="Byline Finder is a free Zotero plugin that automatically fills in missing webpage authors and publication dates, recovers them from the Internet Archive, and turns PDFs into proper citations. Download for Zotero 8–10.">
+<title>Byline Finder 2 for Zotero: find missing authors and publication dates</title>
+<meta name="description" content="Byline Finder is a free Zotero plugin that automatically fills in missing webpage authors and publication dates, recovers them from the Internet Archive, and identifies PDFs online. Version 2.0.0 for Zotero 8–10.">
 <link rel="canonical" href="https://soheilsa-dev.github.io/byline-finder/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Byline Finder for Zotero">
+<meta property="og:title" content="Byline Finder 2 for Zotero">
 <meta property="og:description" content="Free Zotero plugin: automatically finds missing webpage authors and publication dates, with evidence and undo.">
 <meta property="og:url" content="https://soheilsa-dev.github.io/byline-finder/">
 <meta property="og:image" content="https://soheilsa-dev.github.io/byline-finder/images/webpage-archived.png">
@@ -28,6 +28,7 @@ img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margi
 .cap{color:var(--mut);font-size:15px}
 ul.f{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 ul.f li{background:var(--card);border-radius:10px;padding:16px}
+.new{background:var(--card);border-left:4px solid var(--acc);border-radius:6px;padding:12px 16px;max-width:720px}
 ol li{margin:6px 0}code{background:var(--card);padding:1px 6px;border-radius:4px}
 footer{color:var(--mut);font-size:14px;margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
 a{color:var(--acc)}
@@ -35,15 +36,16 @@ a{color:var(--acc)}
 </head>
 <body>
 <main>
-<h1>Byline Finder for Zotero</h1>
+<h1>Byline Finder 2 for Zotero</h1>
+<p class="new"><strong>Version 2.0.0 is out (25 December 2026).</strong> It identifies unrecognised PDFs online and makes 57% fewer errors on webpages. <a href="#v2">See what's new</a></p>
 <p class="lead">A free Zotero plugin that fills in the <strong>author</strong> and <strong>publication date</strong> Zotero leaves blank when you save a webpage, and works out what an unidentified PDF is and who published it. Every value shows where it came from, and every change can be undone.</p>
-<a class="btn" href="https://github.com/soheilsa-dev/byline-finder/releases/latest">Download Byline Finder (.xpi)</a>
+<a class="btn" href="https://github.com/soheilsa-dev/byline-finder/releases/latest">Download version 2.0.0 (.xpi)</a>
 <a class="btn alt" href="https://github.com/soheilsa-dev/byline-finder">Source on GitHub</a>
 
 <img src="images/webpage-archived.png" alt="Zotero item pane showing Byline Finder recovering the author and date of a deleted NHS page from its archived copy" width="1500" height="1000">
 <p class="cap">An NHS news page that now returns "Gone": the author (Bazian) and date (2017-03-03) were recovered from its 2017 archived copy.</p>
 
-<h2>New in version 2</h2>
+<h2 id="v2">New in version 2</h2>
 <ul class="f">
 <li><strong>It finds out what your PDF is.</strong> If Zotero doesn't recognise a PDF, Byline Finder reads its first pages, looks it up in public research databases, and shows you who published it, when, and a link to the record.</li>
 <li><strong>It makes far fewer mistakes.</strong> On 296 webpages it had never seen, it made 57% fewer errors than the previous version (98 instead of 230) in author, date, website name and title.</li>

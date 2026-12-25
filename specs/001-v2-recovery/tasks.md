@@ -12,8 +12,7 @@
 - [x] T11 End-to-end in Zotero, upgrade and undo of v1 history, XPI
 - [x] T12 Security/privacy, benchmark and user reports, documentation
 
-## State on 2026-12-25 (finished, not released)
+## State on 2026-12-25 (released as 2.0.0)
 - Results: `docs/BENCHMARK-V2.md`. Final report: `docs/REPORT-V2.md`.
 - SC1 (43 or fewer author/date/site errors on the first held-out set): not met, 50 (v1: 86). On the fresh unseen set: 30 (v1: 77).
 - SC2 (no field less precise than v1): met for author, date and title over all unseen pages; website title is 97.0% against 97.7%.
-- Release needs the owner's approval: merge `v2` into `main`, tag, publish the XPI, `update.json`, website version.

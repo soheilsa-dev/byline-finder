@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 — not released yet
+## 2.0.0 — 25 December 2026
 
 - **PDFs are identified online.** Reads the PDF, finds its record in Crossref, DataCite or OpenAlex, and shows who published it, when, and the link in the item pane. New setting to turn the title search off.
 - **New webpage reader.** Collects all evidence first, then decides each field separately. 57% fewer errors in author, date, website title and title on 296 unseen pages ([benchmark](docs/BENCHMARK-V2.md)).

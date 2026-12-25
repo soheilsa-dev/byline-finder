@@ -10,8 +10,8 @@ Byline Finder runs inside Zotero desktop on your own computer. It has no server,
 | Accounts, sign-ups, API keys | None. |
 | Analytics, tracking, telemetry, ads | None. |
 | PDF text and OCR | Read and processed locally. |
-| What leaves your computer | Only a saved webpage's **public URL**, or a PDF's **DOI**, sent to the services below. |
-| What it stores | A small local file with what it changed and why. Not synced. |
+| What leaves your computer | A saved webpage's **public URL**, a **DOI**, or an unidentified PDF's **title and up to two author surnames**, sent to the services below. Never the file or its text. |
+| What it stores | Two small local files: what it changed and why, and a report on the last 200 items. Not synced. |
 
 ## What is sent over the internet, and to whom
 
@@ -21,15 +21,18 @@ Byline Finder makes only these requests. Each goes through Zotero's own networki
 |---|---|---|
 | A saved webpage still lacks an author or date after the snapshot is read | The website itself (for example `www.nhs.uk`) | A normal request for that public page, the same as opening it |
 | The page and snapshot still lack details | Internet Archive (`web.archive.org`) | The page's URL, to look up archived copies |
-| A PDF's title page or embedded metadata has a DOI | Crossref (`api.crossref.org`) | The DOI only, to check that its title matches the PDF |
-| You choose *Open Publish Date Finder* | Your browser opens `publishdatefinder.com` | Nothing automatically. The URL is copied to your clipboard and you decide whether to paste it. |
+| The page links to its own public data (WordPress post data, oEmbed, site feed) and details are still missing | The same website | A normal request for that public address |
+| A PDF or page shows a DOI or arXiv number | Crossref (`api.crossref.org`), then DataCite (`api.datacite.org`) | The identifier only |
+| A PDF has no usable identifier, or its record does not match | Crossref and OpenAlex (`api.openalex.org`) | The PDF's title (up to two readings of it) and up to two author surnames |
 | Zotero checks for plugin updates | GitHub (`raw.githubusercontent.com`) | Zotero's standard update check. No personal data. |
 
-Like any web request, the sites above can see your IP address. Byline Finder adds no identifiers, tracking parameters or personal headers.
+Like any web request, the sites above can see your IP address. Byline Finder adds no identifiers, tracking parameters or personal headers, and **sends no cookies**, so sites do not see you as signed in.
+
+**Unpublished work:** the title search would send the title of a draft or manuscript PDF you add. PDFs marked confidential, embargoed or not for distribution are not searched. To never send titles, turn off *Search Crossref and OpenAlex for unidentified PDFs* in **Zotero Settings → Byline Finder**.
 
 ### Links that never leave your computer
 
-Before any outside request, the URL is checked. Byline Finder makes **no** request for links that could be private or reveal who you are:
+Before any outside request, and again at every redirect, the URL is checked. Byline Finder makes **no** request for links that could be private or reveal who you are:
 
 - private and local networks: `localhost`, intranet names, `10.x`, `192.168.x`, `172.16–31.x`, IPv6 local addresses
 - university or library proxy and login links (EZproxy, OpenAthens, Shibboleth, SSO, login or account portals), and learning platforms such as Moodle, Blackboard and Canvas
@@ -49,24 +52,28 @@ For these items Byline Finder only reads what Zotero already saved, such as the 
 
 - **Your Zotero items:** only fields that were empty are filled, such as Author, Date, Website Title and Language. A PDF can also get one new parent item. These are ordinary Zotero changes, so they sync wherever your Zotero library already syncs (zotero.org, your phone), as any edit would.
 - **Provenance file:** `<Zotero data directory>/byline-finder/state.json` records, for each item, what was changed, the source and the short evidence text (for example "Analysis by Bazian"). This powers the item-pane explanation and **Undo**. It stays on your computer, is never uploaded and is not synced. Delete it at any time. You lose only the explanations and Undo.
+- **Report file:** `reports.json` in the same folder holds, for the last 200 items, which sources were read, what each one said, and why values were used or rejected. Web addresses are stored without their query values, e-mail addresses are removed, and for private addresses the address and page text are left out. *Save Report…* writes it to a file only where you choose.
+- When you erase an item for good, its records are removed as well.
 - **Nothing else.** No logs are sent, and no copies of pages or PDFs are kept. The only errors recorded go to Zotero's own local error log.
 
 ## Your control
 
-- Each feature can be switched off in **Zotero Settings → Advanced → Config Editor**:
+- Each feature can be switched off in **Zotero Settings → Byline Finder**. The same settings in the Config Editor:
   - `extensions.bylinefinder.enabled`: turn off automatic processing
-  - `useLive`: never fetch the live webpage
+  - `useLive`: never fetch the live webpage, and never contact Crossref, DataCite or OpenAlex
+  - `searchPDFs`: never search registries by a PDF's title
   - `useWayback`: never contact the Internet Archive
   - `readPDFs`: never read PDFs
   - `ocr`: never run OCR
-- With `useLive` and `useWayback` off, the only network request left is the Crossref DOI check for PDFs that print a DOI.
+- With `useLive` and `useWayback` off, Byline Finder makes no network requests at all.
 - **Undo** reverses Byline Finder's changes item by item, and keeps any edits you made since.
-- **Uninstalling** removes all code. Delete `state.json` to remove the provenance records too.
+- **Uninstalling** removes all code. Delete the `byline-finder` folder in the Zotero data directory to remove its records too.
 
 ## Security design
 
 - **Minimal reach.** The plugin only reads items, fills empty fields, and creates at most one parent per PDF. It never deletes your data. Undo moves a parent it created to Zotero's Bin, where you can restore it.
 - **Your edits always win.** Fields are re-checked immediately before writing. Anything you or Zotero filled is never overwritten.
+- **Checked connections.** Redirects are followed one step at a time and each target is checked, so a public page cannot send the plugin to an address on your network. Known limit: a public name that secretly points to a private address is not detected; the request would carry no cookies, and its answer is used only if it is the page you saved.
 - **Untrusted content stays data.** Webpages, archived copies and PDFs are parsed without running their scripts. Text from them is inserted into the item pane as plain text, never as HTML.
 - **Safe local commands.** OCR starts only fixed, known programs: Windows PowerShell running the plugin's own script, or `pdftoppm` and `tesseract`. File paths are passed as separate arguments, never through a shell, so a crafted file name cannot run commands. `-ExecutionPolicy Bypass` applies only to that single process running the plugin's bundled OCR script. It does not change your system's PowerShell settings.
 - **No secrets.** The plugin holds no passwords, keys or tokens and asks for none.

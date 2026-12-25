@@ -27,11 +27,13 @@ var BylineGather = (function () {
    * @returns {{pick:object|null, reason?:string}}
    */
   function settle(field, found) {
-    let all = found.filter(f => f && f.score >= 55).sort((a, b) => (!!a.corporate - !!b.corporate) || b.score - a.score);
+    // Archived copies fill gaps; an older version of the page does not outvote the page itself (organisations get renamed)
+    let old = f => f.stage === 'Wayback Machine', rank = f => f.score - (old(f) ? NEAR : 0);
+    let all = found.filter(f => f && f.score >= 55).sort((a, b) => (!!a.corporate - !!b.corporate) || rank(b) - rank(a));
     if (!all.length) return { pick: null };
     let top = all[0], same = agrees[field];
     if (!same) return { pick: top };
-    let rival = all.find(f => f !== top && !!f.corporate === !!top.corporate && top.score - f.score < NEAR && !same(top, f));
+    let rival = all.find(f => f !== top && !(old(f) && !old(top)) && !!f.corporate === !!top.corporate && top.score - f.score < NEAR && !same(top, f));
     let show = f => `${f.value || f.creators.map(c => c.name || `${c.firstName} ${c.lastName}`).join(', ')} (${f.stage})`;
     if (rival) return { pick: null, reason: `Sources disagree: ${show(top)} / ${show(rival)}; left empty` };
     // Same date, more exact in another good source

@@ -206,6 +206,14 @@ var BylineFront = (function () {
     return dmy && !mdy ? 'dmy' : mdy && !dmy ? 'mdy' : null;
   }
 
+  /** Latest year up to now that the text names at least three times, or null. */
+  function latestYear(text, now = new Date()) {
+    let n = {}, max = now.getUTCFullYear();
+    for (let m of String(text || '').matchAll(/(?<![\d.,/:-])((?:19|20)\d{2})(?![\d/]|[.,:]\d)/g)) if (+m[1] <= max) n[m[1]] = (n[m[1]] || 0) + 1;
+    let years = Object.keys(n).filter(y => n[y] >= 3).map(Number);
+    return years.length ? Math.max(...years) : null;
+  }
+
   // ---------------- identifiers ----------------
 
   function cleanDoi(s) {
@@ -254,6 +262,6 @@ var BylineFront = (function () {
     return best;
   }
 
-  return { tidy, titles, authors, dates, identifiers, issuer, nameLine, cleanDoi, isbnValid, issnValid, bodySize, FURNITURE, PERIODICAL, AFFIL };
+  return { tidy, titles, authors, dates, latestYear, identifiers, issuer, nameLine, cleanDoi, isbnValid, issnValid, bodySize, FURNITURE, PERIODICAL, AFFIL };
 })();
 if (typeof module === 'object' && module.exports) module.exports = BylineFront;

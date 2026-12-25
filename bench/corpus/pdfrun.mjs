@@ -31,11 +31,13 @@ for (const [id, l] of Object.entries(L)) {
   let a; try { a = X.analyzePdf({ pages, info: d.rec.metadata || {}, xmp, fileName: id + '.pdf', fullText: d.full?.text, totalPages: d.full?.totalPages, now: new Date('2026-12-26') }); } catch (e) { R[id] = { error: e.stack.slice(0, 300) }; continue; }
   R[id] = { title: a.fields.title, authors: a.creators.map(c => c.name || `${c.firstName} ${c.lastName}`), date: a.fields.date, publisher: a.fields.publicationTitle || a.fields.institution || a.fields.publisher || a.fields.university, doi: a.doi?.value, type: a.itemType, text: a.hasText, src: { title: a.prov.title?.source, author: a.authorSource?.source, date: a.prov.date?.source } };
 }
+// --written <pdf-lookup file> <w1|w2>: score what that version writes into Zotero instead of what it reads
+if (opt('--written')) { const W = read(opt('--written')), k = rest[rest.indexOf("--written") + 2]; for (const id of Object.keys(R)) { if (!W[id]) { delete R[id]; continue; } R[id] = { authors: [], src: {}, ...(W[id][k] || {}), text: true, created: !!W[id][k] }; } }
 writeFileSync(outFile, JSON.stringify(R));
 if (Object.values(R).some(r => r.error)) console.log('errors', Object.entries(R).filter(([, r]) => r.error).map(([i, r]) => i + ' ' + r.error.slice(0, 160)));
 for (const set of ['grey', 'scholar']) for (const sp of ['dev', 'test']) {
   if ((opt('--set') && opt('--set') !== set) || (opt('--split') && opt('--split') !== sp)) continue;
-  const use = Object.entries(R).filter(([id, r]) => L[id].set === set && split(id) === sp && !r.error && r.text); console.log(`== ${set} ${sp}: ${use.length} PDFs with text (${Object.keys(R).filter(id => L[id].set === set && split(id) === sp).length - use.length} without)`);
+  const use = Object.entries(R).filter(([id, r]) => L[id].set === set && split(id) === sp && !r.error && r.text); console.log(`== ${set} ${sp}: ${use.length} PDFs with text (${Object.keys(R).filter(id => L[id].set === set && split(id) === sp).length - use.length} without)${opt('--written') ? `, items created: ${use.filter(([, r]) => r.created).length}` : ''}`);
   for (const [k, fn] of Object.entries(S)) { const c = {}; for (const [id, r] of use) { const v = fn(L[id], r); c[v] = (c[v] || 0) + 1; if (opt('--fail') === k && !/correct|skip|blank/.test(v)) console.log(`  ${v} ${id} | want ${k === 'title' ? L[id].title.slice(0, 70) : k === 'author' ? L[id].authors.join('/').slice(0, 90) : k === 'date' ? L[id].dates.join('/') : k === 'doi' ? L[id].doi : L[id].pubs.join('/')} | got ${String(k === 'author' ? r.authors.join(';') : r[k]).slice(0, 90)} <${r.src[k] || ''}>`); }
     const out = (c.correct || 0) + (c.partial || 0) + (c.wrong || 0); if (out + (c.missed || 0)) console.log(`  ${k.padEnd(9)}`, Object.entries(c).map(e => e.join(' ')).join('  '), ` precision ${(100 * (c.correct || 0) / (out || 1)).toFixed(0)}% recall ${(100 * (c.correct || 0) / (out + (c.missed || 0))).toFixed(0)}%`); }
 }

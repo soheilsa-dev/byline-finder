@@ -7,7 +7,7 @@ var BylineDiagnostics = (function () {
   const MAX_CANDIDATES = 40, MAX_TEXT = 160;
   const redact = s => String(s === undefined || s === null ? '' : s).replace(/https?:\/\/[^\s"'<>)]+/g, u => A.safeUrl(u)).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]')
     .replace(/\b(bearer|token|password|passwd|secret|api[_-]?key|session(id)?|cookie)\b\s*[:=]\s*\S+/gi, '$1=[removed]').slice(0, MAX_TEXT);
-  const show = c => redact(c.names ? c.names.join('; ') : c.creators ? c.creators.map(x => x.name || `${x.firstName} ${x.lastName}`).join('; ') : typeof c.value === 'object' ? JSON.stringify(c.value) : c.value);
+  const show = c => redact(c.names ? c.names.map(n => (typeof n === 'string' ? n : n.name || `${n.firstName || n.givenName || ''} ${n.lastName || n.familyName || ''}`.trim())).join('; ') : c.creators ? c.creators.map(x => x.name || `${x.firstName} ${x.lastName}`).join('; ') : typeof c.value === 'object' ? JSON.stringify(c.value) : c.value);
 
   /** Why a needed field stayed empty, as one of a fixed set of classes. */
   function failureClass(g, field) {

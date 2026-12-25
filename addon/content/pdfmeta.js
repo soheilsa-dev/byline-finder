@@ -234,6 +234,13 @@ isbn = ids.isbns[0];
       if (info[k]) notes.push(`File ${k} ${String(info[k]).slice(2, 10)} ignored: file timestamps record when the PDF was made or scanned, not publication`);
     }
     for (let c of F.dates(pages, { now: input.now })) if (!dateCands.some(o => D.formatDate(o.date) === D.formatDate(c.date) && o.score >= c.score)) dateCands.push(c);
+    // A document is not older than the years it keeps mentioning: such a date belongs to a cited or reprinted work
+    let latest = F.latestYear(input.fullText || frontText, input.now);
+    dateCands = dateCands.filter(c => {
+      let ok = !latest || c.date.y >= latest - 1 || /labelled|statement/.test(c.source);
+      if (!ok) notes.push(`${D.formatDate(c.date)} (${c.source}) not used: the text refers to ${latest}`);
+      return ok;
+    });
     dateCands.sort((a, b) => b.score - a.score);
     let best = dateCands[0] || null;
     // Among labelled publication dates, the earliest is the original publication.

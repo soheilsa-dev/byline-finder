@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0 — not released yet
+
+- **PDFs are identified online.** Reads the PDF, finds its record in Crossref, DataCite or OpenAlex, and shows who published it, when, and the link in the item pane. New setting to turn the title search off.
+- **New webpage reader.** Collects all evidence first, then decides each field separately. 57% fewer errors in author, date, website title and title on 296 unseen pages ([benchmark](docs/BENCHMARK-V2.md)).
+- Dates and names in many more languages, including the Persian calendar.
+- Uses a site's own public data (WordPress, oEmbed, feeds).
+- **Deep Webpage Recovery** for items you already have. It replaces *Open Publish Date Finder*.
+- **Save Report…** exports why each value was used or rejected.
+- Settings page in Zotero Settings.
+- Up to four items are processed at once. A busy server no longer holds up the queue.
+- Sends no cookies, and checks every redirect before following it.
+- A PDF attached to a webpage item is used only if it is the same work.
+- An item is created from a PDF only when its title is clear or a public record confirms it.
+- Changes made by earlier versions can still be undone.
+
 ## 0.1.2 — 2026-11-28
 
 - The project moved to https://github.com/soheilsa-dev/byline-finder. The update address and every link now use the new name. Older versions are redirected and update to this one automatically.

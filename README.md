@@ -1,10 +1,10 @@
 # Byline Finder for Zotero
 
-A Zotero 8–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and builds a proper citation from PDFs. It reads the saved snapshot, then the live page, then the Internet Archive. Every value shows where it came from and can be undone.
+A Zotero 8–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and works out what an unidentified PDF is and who published it. It reads the saved snapshot, the live page, the site's own public data and the Internet Archive. Every value shows where it came from and can be undone.
 
 [![Zotero Chinese · Listed](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
-[Download v0.1.2](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
+[Download v2.0.0](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Benchmark](docs/BENCHMARK-V2.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
 
 ![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
@@ -16,8 +16,11 @@ The screenshots show a test library of public webpages and government reports. T
 - **Finds the real author.** It reads bylines, "Written by" lines, structured data (JSON-LD, `citation_*`, Dublin Core) and GOV.UK "From:" lines. Reviewers, editors, "Published by", contacts and names from related articles are never saved as authors. When a page credits no person, the publishing organisation becomes the corporate author.
 - **Finds the original publication date.** "First published" wins over "Last updated". Review, effective, copyright and access dates are never used. The precision the page gives is kept: "March 2021" stays `2021-03`.
 - **Recovers deleted or changed pages.** If the page no longer shows the details, it checks Internet Archive copies of the exact URL. A copy with a different title (a reused URL) is ignored. An archive capture date is never used as the publication date.
-- **Turns PDFs into citations.** If Zotero's own recognizer can't identify a PDF, Byline Finder reads the cover and imprint pages and creates **one** parent item of the right type (report, article, book, thesis…). That parent gets the author, date, issuing body, report number and ISBN. Scanned PDFs are read with local OCR.
+- **Identifies PDFs online.** If Zotero's own recognizer can't identify a PDF, Byline Finder reads its first pages, finds the matching record in Crossref, DataCite or OpenAlex, and shows who published it, when, and the link. A title match alone is never accepted.
+- **Turns PDFs into citations.** It creates **one** parent item of the right type (report, article, book, thesis…). That parent gets the author, date, issuing body, report number and ISBN. Scanned PDFs are read with local OCR.
 - **Shows its evidence.** The item pane's **Byline Finder** section lists each value, its source and the text it came from, and links to any archived copy used.
+- **Deep Webpage Recovery.** For items you already have: checks every source and tells you where they disagree with the item, without changing it.
+- **Explains itself.** *Save Report…* exports what was read, what was rejected and why.
 - **Never overwrites your work.** It writes only fields that are still empty. Undo restores them, keeping any edits you made since.
 - **Works for mobile saves.** Items saved on iPhone, iPad, Android or zotero.org are filled in when they sync to your desktop Zotero.
 
@@ -33,27 +36,28 @@ The screenshots show a test library of public webpages and government reports. T
 
 ## Install
 
-1. Download `byline-finder-0.1.2.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
+1. Download `byline-finder-2.0.0.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
 2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…**
 3. Choose the downloaded XPI. Restart Zotero if asked.
 4. Right-click any item. You should see a **Byline Finder** menu.
 
 On macOS with Safari, Control-click the download link and choose *Download Linked File*, so Safari keeps it as `.xpi`.
 
-**Supported:** Zotero 8 to 10 (manifest: 7.999–10.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.8 on Windows 11. macOS and Linux were checked at code level only.
+**Supported:** Zotero 8 to 10 (manifest: 7.999–10.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.11 on Windows 11. macOS and Linux were checked at code level only.
 
 ## Using it
 
 - New items are processed automatically. Older items: select them, right-click → **Byline Finder → Find Missing Author and Date**.
 - **Undo Byline Finder Changes** (right-click menu or the item-pane button) puts the empty fields back. A parent item created from a PDF goes to the Bin, and the PDF returns to its collections.
-- **Open Publish Date Finder** copies the URL and opens that site if you want a second opinion.
+- **Deep Webpage Recovery** checks every source for the selected items.
+- **Save Report…** exports the evidence for the selected items.
 
-Settings are in **Zotero Settings → Advanced → Config Editor**, under the `extensions.bylinefinder.` prefix: `enabled`, `useLive`, `useWayback`, `readPDFs`, `ocr`, `corporateFallback`, `fillSiteName` (all on by default).
+Settings are in **Zotero Settings → Byline Finder**. Everything is on by default.
 
 ## Privacy and security
 
 - **Your data stays with you.** Byline Finder runs only inside Zotero desktop. It has no server, account, analytics or telemetry. It never uploads your library, notes, annotations, PDFs or files.
-- **Only public lookups.** All it ever sends is a saved webpage's public URL, to that website and to the Internet Archive, or a PDF's DOI, to Crossref. You can switch each one off.
+- **Only public lookups.** It sends a saved webpage's public URL to that website and to the Internet Archive, and a DOI, or an unidentified PDF's title with up to two author surnames, to Crossref, DataCite or OpenAlex. No cookies are sent. You can switch each one off.
 - **Private links are never looked up.** It makes no outside request for intranet or local addresses, library proxy and login links, learning platforms, cloud documents (Google Drive, OneDrive, Dropbox, SharePoint), or links containing tokens, signatures or session IDs.
 - **Local processing.** PDF reading and OCR happen on your computer. Webpages are parsed without running their scripts. No AI or cloud service is used.
 - **Safe changes.** It fills only empty fields, never overwrites your edits, never deletes data, and every change can be undone. What it changed and why is kept in a local file that is not synced.

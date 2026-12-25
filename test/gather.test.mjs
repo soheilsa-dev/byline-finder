@@ -29,6 +29,12 @@ test('non-pages are not parsed', async () => { let g = await G.gather({ url: URL
 test('WordPress data of the same site fills a missing date', async () => { let html = page('Ada Marsh', '').replace('</head>', '<link rel="alternate" type="application/json" href="/wp-json/wp/v2/posts/7"></head>'); let g = await G.gather({ url: URL1, title: 'Ferry returns to harbour', need, useWayback: false }, net({ 'wp-json': { contentType: 'application/json', text: JSON.stringify({ date: '2024-03-02T08:00:00', title: { rendered: 'Ferry returns to harbour' } }) }, [URL1]: { text: html } })); assert.equal(g.fields.date.value, '2024-03-02'); });
 test('settings switch sources off', async () => { let io = net({}); await G.gather({ url: URL1, title: 'T', need, useLive: false, useWayback: false }, io); assert.deepEqual(io.asked, []); });
 
+test('an older archived copy does not outvote the page: a renamed organisation', () => {
+  let org = (name, stage) => ({ creators: [{ name }], corporate: true, score: 74, stage }), now = org('Office for Health', 'saved snapshot'); assert.equal(G.settle('author', [now, org('Public Health England', 'Wayback Machine')]).pick, now);
+  let person = { creators: [{ firstName: 'Ada', lastName: 'Marsh' }], score: 80, stage: 'Wayback Machine' }; assert.equal(G.settle('author', [now, person]).pick, person);
+});
+test('reports show names, not objects', () => { let r = X.build({ fields: {}, found: {}, stages: [{ stage: 'x', ok: true, candidates: [{ field: 'author', names: [{ name: 'Office for Health' }, 'Ada Marsh'], source: 's', confidence: 60 }] }] }, { need: {} }); assert.equal(r.sources[0].candidates[0].value, 'Office for Health; Ada Marsh'); });
+
 // ---- registries
 const work = { DOI: '10.5555/ferry', title: ['Ferry traffic and harbour water quality in small ports'], author: [{ given: 'Ada', family: 'Marsh' }, { given: 'Ben', family: 'Quay' }], issued: { 'date-parts': [[2021, 4, 6]] }, 'container-title': ['Journal of Ports'], publisher: 'Sea Press', type: 'journal-article' };
 const paper = { titles: ['Ferry traffic and harbour water quality in small ports'], creators: [{ firstName: 'Ada', lastName: 'Marsh' }], frontText: 'Journal of Ports 2021\nFerry traffic and harbour water quality in small ports\nAda Marsh and Ben Quay' };

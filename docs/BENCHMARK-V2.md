@@ -1,0 +1,74 @@
+# Version 2 benchmark
+
+What changed between version 1 (0.1.2) and version 2 (2.0.0), measured on real webpages and PDFs. All numbers come from the scripts in `bench/corpus`.
+
+**How to read it.** *Precision*: of the values filled in, how many were right. *Recall*: of the values that exist, how many were found. *Errors*: values that were missed, wrong or only partly right.
+
+## Webpages
+
+Pages come from citations in many language editions of Wikipedia. 781 pages were labelled; 643 were usable and 138 were error pages, bot checks or moved pages. Rules were tuned on 347 usable development pages only. The 296 unseen pages below were never used for tuning.
+
+| 296 unseen pages | v1 precision / recall | v2 precision / recall |
+|---|---|---|
+| Author | 84.6% / 79.8% | **90.6% / 87.9%** |
+| Date | 93.0% / 82.3% | **94.0% / 89.9%** |
+| Website title | **97.7%** / 71.6% | 97.0% / **88.9%** |
+| Title | 77.4% / 77.4% | **93.9% / 93.9%** |
+| Errors in these four fields | 230 | **98 (57% fewer)** |
+
+By kind of page (groups overlap):
+
+| Group | Pages | v1 errors | v2 errors | Change |
+|---|---|---|---|---|
+| Well-known sites (large news, science and public bodies) | 60 | 31 | 17 | -45% |
+| All other sites | 236 | 199 | 81 | -59% |
+| Non-English | 162 | 135 | 58 | -57% |
+| Challenging (no usable metadata, or not an article) | 134 | 150 | 81 | -46% |
+
+The unseen pages are two sets:
+
+| Set | v1 errors | v2 errors | Change |
+|---|---|---|---|
+| First held-out set, 179 pages, scored twice | 120 | 62 | -48% |
+| Fresh set, 117 pages, labelled before v2 was run on it, scored once | 110 | 36 | -67% |
+
+**Page type** (new in v2): exact type right on 178 of 296 pages; article or not an article right on 257 of 296.
+
+**Speed of reading a page:** median 101-123 ms, about the same as v1. The slowest 5% took longer on the fresh set (1.3 s against 0.5 s).
+
+### Where v2 is not better
+
+- Website title precision is slightly lower (97.0% against 97.7%), because it fills in many more.
+- On challenging pages, author precision is lower (76.3% against 80.6%).
+- Of 66 error or moved pages, v2 filled in an author or date on 4, v1 on 2.
+
+## PDFs
+
+183 PDFs were read with Zotero's own PDF engine: 82 reports and other documents labelled by hand, and 101 randomly chosen open-access works whose Crossref or OpenAlex record is the answer key. This table counts what each version **writes into Zotero**, including its decision not to create an item.
+
+| 56 unseen PDFs | v1 | v2 |
+|---|---|---|
+| Papers identified in a public registry (of 25) | 8 | **13** |
+| Fields filled correctly | 77 | **106 (38% more)** |
+| Fields wrong or partly right | 33 | **25 (24% fewer)** |
+| Author precision, papers / reports | 33% / 38% | **83% / 67%** |
+| Date precision, papers / reports | **100% / 71%** | 89% / 67% |
+| Title precision, papers / reports | **88%** / 76% | 81% / **87%** |
+
+On the 127 development PDFs the gain is larger (55 of 76 papers identified against 23), but the rules were tuned there. The unseen group is small, so a few files move these percentages a lot. Some "wrong" titles are the same work with its subtitle or in another of its languages.
+
+After the first unseen PDF run showed weaker date precision, a general check was added using development PDFs only (a document cannot be older than the years it keeps mentioning), and the unseen PDFs were scored a second time.
+
+## Limits of this benchmark
+
+- **The labels were made by an AI assistant (Claude) from page evidence, not by an independent person.** The paper records come from Crossref and OpenAlex.
+- Pages were read from saved copies. The live page, feeds and Internet Archive steps are covered by unit and end-to-end tests, not by these numbers.
+- Third-party pages and PDFs are not included in the repository, for copyright reasons.
+
+## Run it again
+
+```sh
+node bench/corpus/run.mjs <corpus> addon out.json test
+node bench/corpus/score.mjs <corpus> test v2=out.json
+node bench/corpus/pdflookup.mjs <corpus> <v1 addon folder> test
+```

@@ -13,7 +13,7 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) 
 
 async function connector(endpoint, body) {
   const r = await fetch(`${ZOTERO}/connector/${endpoint}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Zotero-Connector-API-Version': '3', 'X-Zotero-Version': '5.0.0' }, body: JSON.stringify(body)
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Zotero-Connector-API-Version': '3', 'X-Zotero-Version': '5.0.0', Connection: 'close' }, body: JSON.stringify(body)
   });
   if (r.status >= 300) throw new Error(`${endpoint} -> ${r.status} ${await r.text()}`);
 }

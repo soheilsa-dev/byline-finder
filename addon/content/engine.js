@@ -216,7 +216,8 @@ var BylineEngine = {
   /** Zotero field that holds a kind of evidence for this item type, or null. */
   fieldFor(item, f) {
     let type = Zotero.ItemTypes.getName(item.itemTypeID), site = this.SITE_TYPES.includes(type);
-    if (f === 'websiteTitle' ? !site : f === 'container' && site) return null;
+    // For web sources the publisher is nearly always the site itself, which citations would then name twice
+    if (f === 'websiteTitle' ? !site : (f === 'container' || f === 'publisher') && site) return null;
     let id = Zotero.ItemFields.getID(f === 'websiteTitle' ? 'publicationTitle' : this.FIELD[f]);
     let own = id && (Zotero.ItemFields.getFieldIDFromTypeAndBase(item.itemTypeID, id) || id);
     return own && Zotero.ItemFields.isValidForType(own, item.itemTypeID) ? Zotero.ItemFields.getName(own) : null;

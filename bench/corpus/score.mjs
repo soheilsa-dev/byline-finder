@@ -54,6 +54,7 @@ function title(l, r, id) {
 }
 const F = { author, date, site, title }, KEYS = ['correct', 'partial', 'wrong', 'missed', 'blank ok'];
 const rows = Object.entries(L).filter(([, l]) => split === 'all' || l.split === split);
+const onlyIds = args.includes('--ids') && new Set(args[args.indexOf('--ids') + 1].split(',')); if (onlyIds) rows.splice(0, rows.length, ...rows.filter(([id]) => onlyIds.has(id)));
 for (const [name, f] of files) {
   const R = read(f), use = rows.filter(([id, l]) => l.cls !== 'X' && R[id]), bad = rows.filter(([id, l]) => l.cls === 'X' && R[id]);
   const table = us => { for (const [k, fn] of Object.entries(F)) {

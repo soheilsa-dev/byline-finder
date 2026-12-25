@@ -23,14 +23,15 @@ flowchart TD
     B -->|Webpage| C[Wait ~8 s for the snapshot]
     C --> D[1. Read saved snapshot]
     D -->|not enough| E[2. Read live public page]
-    E -->|not enough| F[3. Wayback Machine:<br/>archived copies of exact URL]
+    E -->|not enough| F[3. Site feeds, then Wayback Machine:<br/>archived copies of exact URL]
     D --> G[Pick best-supported author and date]
     E --> G
     F --> G
     B -->|PDF| H{Zotero recognized it?}
     H -->|yes, parent created| I[Fill parent's empty fields from PDF]
     H -->|no| J[Read PDF: XMP, cover, imprint pages<br/>OCR if scanned]
-    J --> K[Create ONE typed parent item]
+    J --> N[Find public record:<br/>Crossref, DataCite, OpenAlex]
+    N --> K[Create ONE typed parent item]
     G --> L[Write only fields that are still empty]
     I --> L
     K --> L
@@ -54,7 +55,7 @@ To avoid surprises, only items added in the **last 14 days** are processed autom
 
 ### 2. Finding the author of a webpage
 
-The plugin collects every possible attribution and gives each a confidence score. The strongest one wins:
+The plugin first collects **every** possible attribution from the page, then rejects the unsuitable ones, and only then chooses. Sources that agree strengthen each other; equally good sources that contradict each other leave the field empty. Typical strength:
 
 | Evidence | Example | Strength |
 |---|---|---|
@@ -95,13 +96,14 @@ Rules that prevent the classic mistakes:
 - **Review dates never become publication dates.** On an NHS page showing only "Page last reviewed: 15 August 2024", the review date is ignored.
 - **Labels must sit right next to the date.** A sentence like "…the report published in July 2015…" in the body text is not this page's date.
 - **Text about other works is skipped.** Anything after headings like "References", "Sources" or "Related articles" is ignored, so "Published online March 2 2017" in a source list does not count.
-- **When strong sources disagree, the earliest wins**, because the original publication comes first. A journal's print issue date (2025/10) loses to its online publication date (17 September 2025).
+- **Each date keeps its role** (published, modified, reviewed, event, copyright). Only publication dates compete, and the best supported one wins. If the saved page and the live page give different dates with equal support, Date stays empty and both are shown.
+- **Many languages and calendars.** Month names in about 25 languages, Chinese, Japanese and Korean dates, and the Persian calendar.
 - **Precision is preserved.** "March 2021" is saved as `2021-03`, not invented as `2021-03-01`. Ambiguous dates like `03/04/2021` keep only the year.
 - **Impossible dates are rejected**: future dates, 31 February, and so on.
 
 ### 4. Using the Internet Archive when the page lost its details
 
-If the snapshot and live page don't give a well-supported author or date, the plugin asks the **Wayback Machine** (its documented CDX API) for archived copies of the exact URL, and reads a few captures spread over time, oldest first.
+If details are still missing, the plugin first reads the site's own public data (WordPress post data, oEmbed, feed) when the page links to it. If the snapshot and live page still don't give a well-supported author or date, it asks the **Wayback Machine** (its documented CDX API) for archived copies of the exact URL, and reads a few captures spread over time, oldest first.
 
 - It reads the **raw** archived page (`id_` mode), so dates printed by the archive's toolbar are never seen.
 - **Reused URLs are detected.** If an archived copy has a different title, it belongs to another article and is ignored.
@@ -110,22 +112,26 @@ If the snapshot and live page don't give a well-supported author or date, the pl
 
 Example (tested): a 2017 NHS news page that now returns *Gone* gets **Author: Bazian** ("Analysis by Bazian") and **Date: 2017-03-03** from its 2017 archived copy.
 
-**Publish Date Finder:** it has no documented API for automatic use, so its methods (meta tags, JSON-LD, `<time>`, text patterns) are built into the plugin. *Right-click → Byline Finder → Open Publish Date Finder* opens the site with the URL on your clipboard if you want a second opinion.
+An archived copy only fills gaps. It never outvotes the page itself, because organisations are renamed and pages are corrected.
 
 ### 5. Reading PDFs
 
 1. **Zotero goes first.** If Zotero's built-in recognizer creates a parent item, Byline Finder only fills that parent's empty fields.
-2. **Otherwise the plugin reads the PDF itself** using Zotero's own PDF engine (first 5 pages, with font sizes), plus the file's XMP metadata and document properties.
+2. **Otherwise the plugin reads the PDF itself** using Zotero's own PDF engine (first 5 pages with font sizes, and the text of up to 40 pages), plus the file's XMP metadata and document properties.
 3. **Scanned PDFs** (no text layer) are read with local OCR: Windows' built-in OCR on Windows; `pdftoppm` + `tesseract` on macOS/Linux if installed.
-4. It works out the **title** (largest text on page 1), **authors** ("Prepared by …", the name line under the title, verified XMP), **date** ("Published November 2016", a stand-alone date on the cover), **issuing organisation** ("About Public Health England", "Published by …", "© …"), report number, ISBN (checksum verified), edition, journal/volume/issue/pages and language.
+4. It works out the **title** (by position, size, weight and what stands around it; journal names, stamps and section banners are ruled out), **authors** ("Prepared by …", the name line under the title, verified XMP), **date** ("Published November 2016", a stand-alone date on the cover), **issuing organisation** ("About Public Health England", "Published by …", "© …"), report number, ISBN (checksum verified), edition, journal/volume/issue/pages and language.
 5. It picks the **item type**: thesis, conference paper, journal article, book, report or document.
-6. It creates **one** parent, puts the PDF under it, and keeps the PDF's collections, notes and annotations. The file itself is not renamed or changed.
+6. **It looks up who published it.** With a DOI or arXiv number it asks Crossref or DataCite. Without one it searches Crossref and OpenAlex by title. A record is accepted only when the PDF itself confirms it: the title **and** an author, or the title, journal **and** year. The record and its link appear in the item pane.
+7. Without a public record, a parent is created only when the title is clear enough. Otherwise the item pane shows what was found and why no item was made.
+8. It creates **one** parent, puts the PDF under it, and keeps the PDF's collections, notes and annotations. The file itself is not renamed or changed.
 
 **Traps it avoids** (each one has a test):
 
 | Trap | What the plugin does |
 |---|---|
-| A DOI in the bibliography identifies a *cited* paper | Only a DOI on the title page or in XMP is used, and only if Crossref's title for it matches the document's title |
+| A DOI in the bibliography identifies a *cited* paper | DOIs in the reference list are ignored, and the record's title must match the document |
+| Another paper has the same title | The title alone is never enough; an author, or the journal and year, must match too |
+| A review prints the title of the book it discusses | Short documents that look like reviews are not matched to the book |
 | The PDF's Author property holds a computer username or the person who typed the file ("hpowner", "Karen Watts") | Used only if that name actually appears in the document text |
 | File creation/modification dates are scanning or export dates | Never used as publication dates |
 | A report cover shows a meeting date ("Board meeting 14 September 2023") | Dates next to meeting, agenda, board or committee wording are rejected |
@@ -145,6 +151,8 @@ Example (tested): GOV.UK's *From Plate to Guide* report PDF (no DOI) gets one **
 - Select an item: the **Byline Finder** section in the item pane lists every value it wrote, the **source** (for example "saved snapshot: JSON-LD datePublished"), the **evidence** text, a link to the archived copy if one was used, and reasons for anything left blank.
 - **Undo changes** puts back the empty fields, but only where the value is still the one the plugin wrote; your later edits are kept. A parent created from a PDF goes to the Trash, and the PDF returns to its original collections.
 - **Run again** re-processes the item.
+- **Deep recovery** (*Deep Webpage Recovery* in the menu) reads every source even if the item is complete, and lists where they differ from what the item says. It fills empty fields only and changes nothing else.
+- **Save Report…** saves the full trace for the selected items as a local file.
 - Right-click several items → *Byline Finder* → *Find Missing Author and Date* or *Undo Byline Finder Changes*.
 
 ## Mobile, tablet and web saves
@@ -154,7 +162,7 @@ Processing happens **only in Zotero desktop** with the plugin installed. An item
 ## Known limits
 
 - It **never overwrites** existing fields, so a wrong value already filled by Zotero's translator stays (for example a GOV.UK "last updated" date, or a duplicated Guardian author). Fix those by hand.
-- The "publishing organisation as author" fallback can be turned off (`extensions.bylinefinder.corporateFallback = false`) if your citation style prefers no author.
+- The "publishing organisation as author" fallback can be turned off in **Settings → Byline Finder** if your citation style prefers no author.
 - macOS and Linux were checked at code level only; OCR there needs poppler and tesseract.
 - Provenance is stored locally and does not sync between computers.
 
@@ -162,12 +170,18 @@ Processing happens **only in Zotero desktop** with the plugin installed. An item
 
 | File | What it does |
 |---|---|
-| `addon/bootstrap.js` | Zotero plugin start/stop; loads the scripts and the language strings |
-| `addon/content/engine.js` | The Zotero side: listens for new items, queue, sweeps, writing, undo, item-pane section, menus |
-| `addon/content/extract.js` | Reads author, date, site name and language from a webpage |
-| `addon/content/wayback.js` | Internet Archive lookup and checks |
-| `addon/content/pdfmeta.js` | Reads bibliographic details from PDF text and XMP; checks DOIs against Crossref |
-| `addon/content/dates.js` | Parses dates and personal/organisation names |
+| `addon/bootstrap.js` | Plugin start and stop; loads the modules in order |
+| `addon/content/engine.js` | The Zotero side: new items, parallel queue, retries, writing, undo |
+| `addon/content/pane.js`, `prefs.xhtml` | Item-pane section, menu, report export, settings page |
+| `addon/content/gather.js` | Asks each source in turn and settles every field across them |
+| `addon/content/acquire.js`, `net.js` | Address rules, response checks; the only code that uses the network |
+| `addon/content/recover.js` | One page in, every field out, using the four modules below |
+| `addon/content/page.js` | Main text, page identity, page type |
+| `addon/content/structured.js`, `visible.js` | Collect candidates from metadata and from visible text |
+| `addon/content/resolve.js` | Rejects unsuitable candidates and chooses per field |
+| `addon/content/wayback.js`, `lookup.js` | Internet Archive; Crossref, DataCite and OpenAlex |
+| `addon/content/pdfread.js`, `pdfmeta.js`, `pdffront.js` | PDF reading in Zotero, details, page layout |
+| `addon/content/dates.js` | Dates and names in many languages |
+| `addon/content/diagnostics.js` | The report, with private details removed |
 | `addon/content/ocr.js`, `ocr-windows.ps1` | Local OCR for scanned PDFs |
-| `test/` | Automated tests and the real-Zotero end-to-end tests |
-| `bench/` | Benchmark against stock Zotero and MyBib |
+| `test/`, `bench/` | Tests and benchmarks |

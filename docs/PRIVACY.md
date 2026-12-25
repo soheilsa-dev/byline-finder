@@ -23,12 +23,12 @@ Byline Finder makes only these requests. Each goes through Zotero's own networki
 | The page and snapshot still lack details | Internet Archive (`web.archive.org`) | The page's URL, to look up archived copies |
 | The page links to its own public data (WordPress post data, oEmbed, site feed) and details are still missing | The same website | A normal request for that public address |
 | A PDF or page shows a DOI or arXiv number | Crossref (`api.crossref.org`), then DataCite (`api.datacite.org`) | The identifier only |
-| A PDF has no usable identifier, or its record does not match | Crossref and OpenAlex (`api.openalex.org`) | The PDF's title (up to two readings of it) and up to two author surnames |
+| A PDF has no usable identifier, or its record does not match | Crossref; if it has no match, OpenAlex (`api.openalex.org`) and DataCite | The PDF's title (up to two readings of it) and up to two author surnames |
 | Zotero checks for plugin updates | GitHub (`raw.githubusercontent.com`) | Zotero's standard update check. No personal data. |
 
 Like any web request, the sites above can see your IP address. Byline Finder adds no identifiers, tracking parameters or personal headers, and **sends no cookies**, so sites do not see you as signed in.
 
-**Unpublished work:** the title search would send the title of a draft or manuscript PDF you add. PDFs marked confidential, embargoed or not for distribution are not searched. To never send titles, turn off *Search Crossref and OpenAlex for unidentified PDFs* in **Zotero Settings → Byline Finder**.
+**Unpublished work:** the title search would send the title of a draft or manuscript PDF you add. PDFs marked confidential, embargoed or not for distribution are not searched. To never send titles, turn off *Search public registries for unidentified PDFs* in **Zotero Settings → Byline Finder**.
 
 ### Links that never leave your computer
 

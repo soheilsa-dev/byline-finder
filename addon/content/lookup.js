@@ -103,18 +103,25 @@ var BylineLookup = (function () {
     return null;
   }
 
-  /** Records whose title resembles the given one. */
-  async function search(title, surnames, { fetchJSON, log = () => {} }) {
+  /**
+   * Title searches, in the order they are tried. Crossref first: it covers most papers and has no daily limit.
+   * OpenAlex allows only a small free daily number without an account, so it is asked only when Crossref has no match.
+   */
+  const SEARCH = [
+    [['Crossref', (q, names) => `${API.crossref}?query.bibliographic=${enc(`${q} ${names}`.trim())}&rows=5&select=DOI,URL,title,subtitle,author,editor,issued,published-print,published-online,posted,container-title,publisher,volume,issue,page,ISSN,ISBN,type`, j => ((j.message || {}).items || []).map(fromCrossref)]],
+    [['OpenAlex', q => `${API.openalex}?filter=title.search:${enc(q.replace(/[,|:]/g, ' '))}&per-page=5&select=id,doi,title,display_name,publication_date,publication_year,type,language,authorships,primary_location,biblio`, j => (j.results || []).map(fromOpenAlex)],
+      ['DataCite', q => `${API.datacite}?query=${enc(`titles.title:(${q.split(' ').map(w => `"${w}"`).join(' AND ')})`)}&page[size]=5`, j => (j.data || []).map(fromDataCite)]]
+  ];
+
+  /** Records whose title resembles the given one, from one group of registries. */
+  async function search(group, title, surnames, { fetchJSON, log = () => {} }) {
     let q = title.replace(/[^\p{L}\p{N}\s'’-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 220), names = surnames.slice(0, 2).join(' ');
-    let run = async (name, url, map) => {
-      try { let out = map(await fetchJSON(url)) || []; log(`${name}: ${out.length} result(s)`); return out; }
+    let all = await Promise.all(group.map(async ([name, url, map]) => {
+      try { let out = map(await fetchJSON(url(q, names))) || []; log(`${name}: ${out.length} result(s)`); return out; }
       catch (e) { log(`${name}: ${e.message || e}`); if (e.offline) throw e; return []; }
-    };
-    let [a, b] = await Promise.all([
-      run('Crossref', `${API.crossref}?query.bibliographic=${enc(`${q} ${names}`.trim())}&rows=5&select=DOI,URL,title,subtitle,author,editor,issued,published-print,published-online,posted,container-title,publisher,volume,issue,page,ISSN,ISBN,type,institution`, j => ((j.message || {}).items || []).map(fromCrossref)),
-      run('OpenAlex', `${API.openalex}?filter=title.search:${enc(q.replace(/[,|:]/g, ' '))}&per-page=5&select=id,doi,title,display_name,publication_date,publication_year,type,language,authorships,primary_location,biblio`, j => (j.results || []).map(fromOpenAlex))
-    ]);
-    return [...a, ...b];
+    }));
+    let seen = new Set();
+    return all.flat().filter(r => { let k = r.doi || r.url; if (seen.has(k)) return false; seen.add(k); return true; });
   }
 
   /**
@@ -130,18 +137,18 @@ var BylineLookup = (function () {
     }
     if (!allowSearch) return { record: null, why: [], how: '', log: lines, rejected };
     let surnames = (doc.creators || []).map(c => c.lastName).filter(Boolean);
-    for (let t of (doc.titles || []).filter(x => P.words(x).length >= 3 || key(x).length >= 14).slice(0, 2)) {
-      let seen = new Set(), found = (await search(t, surnames, io)).filter(r => { let k = r.doi || r.url; if (seen.has(k)) return false; seen.add(k); return true; });
+    let titles = (doc.titles || []).filter(x => P.words(x).length >= 3 || key(x).length >= 14).slice(0, 2);
+    // The published version comes before a preprint or repository copy of the same work
+    let rank = x => x.v.score + (x.r.registry === 'Crossref' ? 0.06 : 0) - (/preprint|document|dataset/.test(x.r.itemType) ? 0.08 : 0) + (x.r.container ? 0.03 : 0);
+    for (let group of SEARCH) for (let t of titles) {
       let ok = [];
-      for (let r of found) { let v = verify(r, doc); if (v.ok) ok.push({ r, v }); else fail(r, v); }
-      // The published version comes before a preprint or repository copy of the same work
-      let rank = x => x.v.score + (x.r.registry === 'Crossref' ? 0.06 : 0) - (/preprint|document|dataset/.test(x.r.itemType) ? 0.08 : 0) + (x.r.container ? 0.03 : 0);
-      ok.sort((a, b) => rank(b) - rank(a));
+      for (let r of await search(group, t, surnames, io)) { let v = verify(r, doc); if (v.ok) ok.push({ r, v }); else fail(r, v); }
+      ok.sort((x, y) => rank(y) - rank(x));
       if (ok[0]) return { record: ok[0].r, why: ok[0].v.why, how: 'title search', log: lines, rejected };
     }
     return { record: null, why: [], how: '', log: lines, rejected };
   }
 
-  return { identify, byDOI, search, verify, fromCrossref, fromDataCite, fromOpenAlex, API };
+  return { identify, byDOI, verify, fromCrossref, fromDataCite, fromOpenAlex, API };
 })();
 if (typeof module === 'object' && module.exports) module.exports = BylineLookup;

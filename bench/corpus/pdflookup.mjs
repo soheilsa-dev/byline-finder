@@ -4,10 +4,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs'; import 
 const require = createRequire(import.meta.url), [dir, v1dir, want = 'dev'] = process.argv.slice(2), show = process.argv.includes('--show');
 const read = f => JSON.parse(readFileSync(f, 'utf8')), cache = `${dir}/api`; mkdirSync(cache, { recursive: true });
 const X2 = require('../../addon/content/pdfmeta.js'), LK = require('../../addon/content/lookup.js'), X1 = require(resolve(v1dir, 'content/pdfmeta.js')), E1 = require(resolve(v1dir, 'content/extract.js'));
-let live = 0, gate = Promise.resolve();
+let live = 0; const gates = {};
 async function fetchJSON(u) {
   const f = `${cache}/${createHash('sha1').update(u).digest('hex')}.json`; if (existsSync(f)) { const c = read(f); if (c.status !== 200) throw Object.assign(new Error('HTTP ' + c.status), { status: c.status }); return c.body; }
-  gate = gate.then(() => new Promise(r => setTimeout(r, 120))); await gate; live++;
+  const h = new URL(u).host; await (gates[h] = (gates[h] || Promise.resolve()).then(() => new Promise(r => setTimeout(r, h === 'api.crossref.org' ? 1050 : 150)))); live++;
   let r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (r.status === 429) { await new Promise(s => setTimeout(s, 3000)); r = await fetch(u); }
   const body = r.ok ? await r.json() : null; if (r.status !== 429) writeFileSync(f, JSON.stringify({ status: r.status, body })); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status }); return body;
 }

@@ -48,16 +48,22 @@ The unseen pages are two sets:
 
 | 56 unseen PDFs | v1 | v2 |
 |---|---|---|
-| Papers identified in a public registry (of 25) | 8 | **13** |
-| Fields filled correctly | 77 | **106 (38% more)** |
-| Fields wrong or partly right | 33 | **25 (24% fewer)** |
-| Author precision, papers / reports | 33% / 38% | **83% / 67%** |
-| Date precision, papers / reports | **100% / 71%** | 89% / 67% |
-| Title precision, papers / reports | **88%** / 76% | 81% / **87%** |
+| Papers identified in a public registry (of 25) | 8 | **17** |
+| Fields filled correctly | 77 | **121 (57% more)** |
+| Fields wrong or partly right | 33 | **22 (33% fewer)** |
+| Author precision, papers / reports | 33% / 38% | **89% / 67%** |
+| Date precision, papers / reports | **100% / 71%** | 90% / 70% |
+| Title precision, papers / reports | **88%** / 76% | 82% / **87%** |
 
-On the 127 development PDFs the gain is larger (55 of 76 papers identified against 23), but the rules were tuned there. The unseen group is small, so a few files move these percentages a lot. Some "wrong" titles are the same work with its subtitle or in another of its languages.
+The unseen group is small, so a few files move these percentages a lot. Some "wrong" titles are the same work with its subtitle or in another of its languages.
 
-After the first unseen PDF run showed weaker date precision, a general check was added using development PDFs only (a document cannot be older than the years it keeps mentioning), and the unseen PDFs were scored a second time.
+The unseen PDFs were scored three times, and the table shows the last run:
+
+1. The first run showed weaker date precision than v1. A general check was added using development PDFs only: a document cannot be older than the years it keeps mentioning.
+2. Second run: 13 papers identified, 106 fields correct, 25 wrong or partly right.
+3. Testing inside Zotero then showed that Crossref had refused every title search because of one invalid field name, so only OpenAlex had been answering. After that fix: the numbers above.
+
+OpenAlex now gives users without an account only a small free daily allowance, and it had run out before the last run. Its answers from the earlier runs were reused; new questions went to Crossref and DataCite.
 
 ## Limits of this benchmark
 

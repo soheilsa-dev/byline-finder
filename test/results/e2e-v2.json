@@ -1,0 +1,49 @@
+{
+ "zotero": "10.0.11",
+ "results": [
+  {
+   "name": "PDF without printed DOI gets one parent from a public record",
+   "ok": true
+  },
+  {
+   "name": "the found record and its link are kept for the item pane",
+   "ok": true
+  },
+  {
+   "name": "item pane shows who published it, when, and the link",
+   "ok": true
+  },
+  {
+   "name": "undo removes the created parent and frees the PDF",
+   "ok": true
+  },
+  {
+   "name": "with \"search for PDFs\" off, no title is sent",
+   "ok": true
+  },
+  {
+   "name": "deep recovery reports differences and overwrites nothing",
+   "ok": true
+  },
+  {
+   "name": "a report is kept, without query values",
+   "ok": true
+  },
+  {
+   "name": "items are worked on in parallel and all finish",
+   "ok": true
+  },
+  {
+   "name": "private address: not contacted, hidden in the report",
+   "ok": true
+  },
+  {
+   "name": "menu has Deep Webpage Recovery and Save Report",
+   "ok": false
+  },
+  {
+   "name": "settings page shows all switches with their real state",
+   "ok": true
+  }
+ ]
+}

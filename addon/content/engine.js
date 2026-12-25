@@ -346,7 +346,7 @@ var BylineEngine = {
     let { analysis, error } = await BylinePdfRead.analyze(att);
     if (error) { this.setRec(att, { status: 'gave-up', reasons: [error] }); return; }
     let id = await BylinePdfRead.identify(analysis), data = this.parentData(analysis, id), found = id.record && this.summary({ ...id.record, why: id.why, how: id.how });
-    let notes = [...analysis.notes, ...id.log.filter(l => /confidential/.test(l)), ...id.rejected.slice(0, 2).map(r => `${r.registry} record not used: ${r.reason}`)];
+    let notes = [...analysis.notes, ...id.log.filter(l => /confidential/.test(l) || (!id.record && /HTTP (4(?!04)|5)\d|no connection|connection failed|did not answer/.test(l))), ...id.rejected.slice(0, 2).map(r => `${r.registry} record not used: ${r.reason}`)];
     let sure = !!id.record || (analysis.titleSure && (data.creators.length || data.fields.date));
     if (!data.fields.title || !sure) {
       let attempts = opts.manual ? 1 : ((this.rec(att) || {}).attempts || 0) + 1, again = id.retry && attempts < 8;

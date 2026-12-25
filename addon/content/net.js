@@ -2,7 +2,9 @@
  * No cookies or sign-ins are sent, every redirect is checked before it is followed, and each host is asked at a gentle pace. */
 var BylineNet = {
   MAX_HOPS: 6,
-  GAP_MS: { 'web.archive.org': 700, 'api.crossref.org': 150, 'api.openalex.org': 150, 'api.datacite.org': 150 },
+  // Crossref answers anonymous searches about once a second
+  GAP_MS: { 'web.archive.org': 700, 'api.crossref.org': 1100 },
+  BUSY_WAIT_MS: 3000,
   DEFAULT_GAP_MS: 400,
   gates: new Map(),
 
@@ -59,7 +61,16 @@ var BylineNet = {
     return r.text;
   },
 
-  async getJSON(url) { return JSON.parse(await this.getText(url, { accept: 'application/json' })); },
+  /** Registry answer; a "too many requests" is tried once more after a pause. */
+  async getJSON(url) {
+    let ask = () => this.getText(url, { accept: 'application/json' });
+    try { return JSON.parse(await ask()); }
+    catch (e) {
+      if (e.status !== 429) throw e;
+      await Zotero.Promise.delay(this.BUSY_WAIT_MS);
+      return JSON.parse(await ask());
+    }
+  },
 
   parser() {
     let P = globalThis.DOMParser || (Zotero.getMainWindow() || {}).DOMParser;

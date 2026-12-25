@@ -1,12 +1,12 @@
 /* Byline Finder bootstrap (Zotero 7+ plugin lifecycle). */
-var BylineEngine, BylineDates, BylinePage, BylineStructured, BylineVisible, BylineResolve, BylineRecover, BylineAcquire, BylineExtract, BylineWayback, BylinePDF, BylineOCR;
+var BylineEngine, BylineDates, BylinePage, BylineStructured, BylineVisible, BylineResolve, BylineRecover, BylineAcquire, BylineWayback, BylineLookup, BylineGather, BylineDiagnostics, BylineFront, BylinePDF, BylineOCR, BylineNet, BylinePdfRead, BylinePane;
 
 function install() {}
 function uninstall() {}
 
 async function startup({ id, version, rootURI }) {
   await Zotero.initializationPromise;
-  for (let f of ['dates', 'page', 'structured', 'visible', 'resolve', 'recover', 'acquire', 'extract', 'wayback', 'pdfmeta', 'ocr', 'engine']) {
+  for (let f of ['dates', 'page', 'structured', 'visible', 'resolve', 'recover', 'acquire', 'wayback', 'lookup', 'gather', 'diagnostics', 'pdffront', 'pdfmeta', 'ocr', 'net', 'pdfread', 'pane', 'engine']) {
     Services.scriptloader.loadSubScript(rootURI + `content/${f}.js`);
   }
   await BylineEngine.startup({ id, version, rootURI });
@@ -17,7 +17,7 @@ function shutdown({ id }, reason) {
   if (reason === APP_SHUTDOWN) return;
   for (let win of Zotero.getMainWindows()) onMainWindowUnload({ window: win });
   BylineEngine && BylineEngine.shutdown();
-  BylineEngine = BylineDates = BylinePage = BylineStructured = BylineVisible = BylineResolve = BylineRecover = BylineAcquire = BylineExtract = BylineWayback = BylinePDF = BylineOCR = undefined;
+  BylineEngine = BylineDates = BylinePage = BylineStructured = BylineVisible = BylineResolve = BylineRecover = BylineAcquire = BylineWayback = BylineLookup = BylineGather = BylineDiagnostics = BylineFront = BylinePDF = BylineOCR = BylineNet = BylinePdfRead = BylinePane = undefined;
 }
 
 // Menu labels and the item-pane header are Fluent strings: link the plugin's .ftl into each window

@@ -286,6 +286,9 @@ isbn = ids.isbns[0];
       hasText: true, itemType, fields, creators, authorSource, prov, reasons, notes,
       doi: doi ? { value: doi, source: doiSource } : null,
       title: fields.title || '',
+      titleScore: top ? top.score : 0, titleMargin: ranked[1] ? top.score - ranked[1].score : 99,
+      // Good enough to stand without a public record (development PDFs: about 87% right, against 76% for any title)
+      titleSure: !!prov.title && (/found in document text/.test(prov.title.source) || (!!top && (top.score >= 90 || (top.score >= 60 && (!ranked[1] || top.score - ranked[1].score >= 15))))),
       titleOptions: [...new Set([fields.title, ...ranked.filter(t => t.score >= 20).slice(0, 3).map(t => t.text), xmpTitle, infoTitle].filter(t => t && t.length > 9))].slice(0, 4),
       frontText: pages.slice(0, 2).flat().map(l => l.text).join('\n').slice(0, 12000), arxiv: ids.arxiv || null, isbns: ids.isbns, pageCount: input.totalPages || pages.length
     };

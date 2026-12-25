@@ -1,5 +1,5 @@
 /* Byline Finder: Zotero integration. Watches new items, gathers evidence, writes empty fields,
- * records provenance, and offers undo. Loaded by bootstrap.js after dates/extract/wayback/pdfmeta/ocr. */
+ * records provenance, and offers undo. Reading and deciding happen in gather.js; network in net.js; UI in pane.js. */
 var { setTimeout, clearTimeout, setInterval, clearInterval } = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
 var BylineEngine = {
   PREF: 'extensions.bylinefinder.',
@@ -7,11 +7,17 @@ var BylineEngine = {
   MAX_AUTO_BATCH: 50,          // larger "add" batches are imports; run manually instead
   SETTLE_MS: 8000,             // wait for the Connector's snapshot / PDF to arrive
   SWEEP_MS: 30 * 60 * 1000,
+  PARALLEL: 4,                 // items worked on at the same time
+  MAX_REPORTS: 200,
+  // evidence field -> Zotero (base) field
+  FIELD: { title: 'title', date: 'date', publisher: 'publisher', container: 'publicationTitle', doi: 'DOI', isbn: 'ISBN', language: 'language', volume: 'volume', issue: 'issue', pages: 'pages', ISSN: 'ISSN' },
+  SITE_TYPES: ['webpage', 'blogPost', 'forumPost', 'newspaperArticle', 'magazineArticle'],
 
   store: { version: 1, items: {} },
   queue: [],
   queued: new Set(),
-  running: false,
+  active: new Set(),
+  diag: {},
   writing: new Set(),
   timers: new Set(),
   keys: {},
@@ -24,6 +30,7 @@ var BylineEngine = {
   async startup({ id, version, rootURI }) {
     this.id = id; this.version = version; this.rootURI = rootURI;
     this.storePath = PathUtils.join(Zotero.DataDirectory.dir, 'byline-finder', 'state.json');
+    this.diagPath = PathUtils.join(Zotero.DataDirectory.dir, 'byline-finder', 'reports.json');
     await this.loadStore();
 
     this.keys.observer = Zotero.Notifier.registerObserver(this, ['item', 'sync'], 'bylineFinder', 90);
@@ -31,6 +38,7 @@ var BylineEngine = {
     Services.obs.addObserver(this.onlineObserver, 'network:offline-status-changed');
 
     this.registerUI();
+    this.net = BylineNet;
     Zotero.BylineFinder = this; // for other plugins and the Run JavaScript window
     this.later(() => this.sweep('startup'), 20000);
     this.sweepTimer = setInterval(() => this.sweep('periodic'), this.SWEEP_MS);
@@ -44,7 +52,7 @@ var BylineEngine = {
     for (let t of this.timers) clearTimeout(t);
     if (this.keys.section) Zotero.ItemPaneManager.unregisterSection(this.keys.section);
     if (this.keys.menu && Zotero.MenuManager) Zotero.MenuManager.unregisterMenu(this.keys.menu);
-    this.queue = []; this.queued.clear();
+    this.queue = []; this.queued.clear(); this.stopped = true;
     delete Zotero.BylineFinder;
   },
 
@@ -63,6 +71,8 @@ var BylineEngine = {
       this.log('state file unreadable; starting fresh');
     }
     this.store.items = this.store.items || {};
+    try { if (await IOUtils.exists(this.diagPath)) this.diag = await IOUtils.readJSON(this.diagPath); }
+    catch (e) { Zotero.logError(e); }
   },
 
   saveStore() {
@@ -71,6 +81,7 @@ var BylineEngine = {
       try {
         await IOUtils.makeDirectory(PathUtils.parent(this.storePath), { ignoreExisting: true });
         await IOUtils.writeJSON(this.storePath, this.store, { tmpPath: this.storePath + '.tmp' });
+        await IOUtils.writeJSON(this.diagPath, this.diag, { tmpPath: this.diagPath + '.tmp' });
       } catch (e) { Zotero.logError(e); }
     }, 500);
   },
@@ -85,11 +96,19 @@ var BylineEngine = {
     return this.store.items[k];
   },
 
+  /** Keep the latest reports only. */
+  setDiag(item, report) {
+    let k = this.recKey(item), rest = Object.entries(this.diag).filter(([x]) => x !== k).slice(-(this.MAX_REPORTS - 1));
+    this.diag = Object.fromEntries([...rest, [k, report]]);
+    this.saveStore();
+  },
+
   // ---------------- notifications ----------------
 
   async notify(event, type, ids, extraData) {
     try {
       if (type === 'sync' && event === 'finish') { this.later(() => this.sweep('sync finished'), 3000); return; }
+      if (type === 'item' && event === 'delete') { this.forget(ids, extraData); return; }
       if (type !== 'item' || !this.pref('enabled')) return;
       if (event === 'add') {
         if (ids.length > this.MAX_AUTO_BATCH) { this.log(`skipping auto-processing of ${ids.length}-item batch (import)`); return; }
@@ -105,6 +124,16 @@ var BylineEngine = {
         }
       }
     } catch (e) { Zotero.logError(e); }
+  },
+
+  /** An item erased for good leaves no record or report behind. */
+  forget(ids, extraData = {}) {
+    let gone = new Set(ids.map(id => extraData[id]).filter(x => x && x.key).map(x => `${x.libraryID}/${x.key}`));
+    let keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => !gone.has(k)));
+    if (![...gone].some(k => this.store.items[k] || this.diag[k])) return;
+    this.store = { ...this.store, items: keep(this.store.items) };
+    this.diag = keep(this.diag);
+    this.saveStore();
   },
 
   onItemAdded(id) {
@@ -142,7 +171,7 @@ var BylineEngine = {
       if (!item) continue;
       let r = this.rec(item);
       if (r && ['done', 'undone', 'gave-up'].includes(r.status)) continue;
-      if (r && r.status === 'retry' && r.nextTry && Date.parse(r.nextTry) > Date.now()) continue;
+      if (r && r.nextTry && Date.parse(r.nextTry) > Date.now()) continue;
       if (item.isRegularItem() ? this.needs(item).any : (item.isPDFAttachment() && item.isTopLevelItem())) { this.enqueue(id, 0); n++; }
     }
     if (n) this.log(`sweep (${why}): queued ${n}`);
@@ -160,22 +189,21 @@ var BylineEngine = {
     delay ? this.later(push, delay) : push();
   },
 
-  async pump() {
-    if (this.running) return;
-    this.running = true;
-    try {
-      while (this.queue.length) {
-        let { id, opts } = this.queue.shift();
-        this.queued.delete(id);
-        try { await this.processID(id, opts); }
-        catch (e) { Zotero.logError(e); }
-      }
-    } finally { this.running = false; }
+  /** Several items at once, but never the same item twice at the same time. */
+  pump() {
+    while (this.active.size < this.PARALLEL) {
+      let i = this.queue.findIndex(q => !this.active.has(q.id));
+      if (i < 0) return;
+      let [{ id, opts }] = this.queue.splice(i, 1);
+      this.queued.delete(id);
+      this.active.add(id);
+      this.processID(id, opts).catch(e => Zotero.logError(e)).finally(() => { this.active.delete(id); this.pump(); });
+    }
   },
 
   async processID(id, opts) {
     let item = await Zotero.Items.getAsync(id);
-    if (!item || item.deleted || !Zotero.Libraries.get(item.libraryID).editable) return;
+    if (this.stopped || !item || item.deleted || !Zotero.Libraries.get(item.libraryID).editable) return;
     let r = this.rec(item);
     if (!opts.manual && r && ['done', 'undone', 'gave-up'].includes(r.status)) return;
     if (item.isRegularItem()) return this.processItem(item, opts);
@@ -185,127 +213,110 @@ var BylineEngine = {
     }
   },
 
+  /** Zotero field that holds a kind of evidence for this item type, or null. */
+  fieldFor(item, f) {
+    let type = Zotero.ItemTypes.getName(item.itemTypeID), site = this.SITE_TYPES.includes(type);
+    if (f === 'websiteTitle' ? !site : f === 'container' && site) return null;
+    let id = Zotero.ItemFields.getID(f === 'websiteTitle' ? 'publicationTitle' : this.FIELD[f]);
+    let own = id && (Zotero.ItemFields.getFieldIDFromTypeAndBase(item.itemTypeID, id) || id);
+    return own && Zotero.ItemFields.isValidForType(own, item.itemTypeID) ? Zotero.ItemFields.getName(own) : null;
+  },
+
   needs(item) {
-    let valid = f => Zotero.ItemFields.isValidForType(Zotero.ItemFields.getID(f), item.itemTypeID);
-    let n = {
-      author: item.numCreators() === 0,
-      date: valid('date') && !item.getField('date'),
-      websiteTitle: valid('websiteTitle') && !item.getField('websiteTitle')
-    };
+    let empty = f => { let own = this.fieldFor(item, f); return !!own && !item.getField(own); };
+    let n = { author: item.numCreators() === 0 };
+    for (let f of ['date', 'websiteTitle', 'title', 'publisher', 'container', 'doi', 'isbn', 'language']) n[f] = empty(f);
     n.any = n.author || n.date;
     return n;
   },
 
   // ---------------- regular items (webpages, reports with attachments, ...) ----------------
 
-  async processItem(item, opts = {}) {
-    let need = this.needs(item);
-    if (!need.any && !need.websiteTitle) { this.setRec(item, { status: 'done', note: 'Author and date already present' }); return; }
-    let url = item.getField('url');
-    let title = item.getField('title');
-    let ev = { author: null, date: null, websiteTitle: null, language: null, reasons: [], notes: [], offline: false };
-    let take = (meta, stage) => {
-      if (!meta) return;
-      if (need.author && meta.author && (!ev.author || meta.author.score > ev.author.score)) ev.author = { ...meta.author, stage };
-      if (need.date && meta.date && (!ev.date || meta.date.score > ev.date.score)) ev.date = { ...meta.date, stage };
-      if (!ev.websiteTitle && meta.websiteTitle) ev.websiteTitle = { value: meta.websiteTitle, stage };
-      if (!ev.language && meta.language) ev.language = { value: meta.language, stage };
-      if (meta.authorReason) ev.reasons.push(`${stage}: ${meta.authorReason}`);
-      if (meta.dateReason) ev.reasons.push(`${stage}: ${meta.dateReason}`);
-      if (meta.reviewers && meta.reviewers.length) ev.notes.push(`${stage}: reviewer/editor not used as author: ${meta.reviewers.join(', ')}`);
-    };
-    let wellSupported = () => (!need.author || (ev.author && ev.author.score >= 60)) && (!need.date || (ev.date && ev.date.score >= 60));
-    let opt = { url, itemTitle: title, corporateFallback: this.pref('corporateFallback') };
-
-    // A1. Saved snapshot(s) and attached PDFs
+  /** Saved snapshots and the first attached PDF that is the same work. */
+  async localEvidence(item) {
+    let snapshots = [], pdf = null, notes = [], title = item.getField('title');
     for (let att of Zotero.Items.get(item.getAttachments())) {
       try {
         let path = await att.getFilePathAsync();
         if (!path) continue;
-        if (att.attachmentContentType === 'text/html' || att.isSnapshotAttachment?.()) {
-          let html = await Zotero.File.getContentsAsync(path, att.attachmentCharset || 'utf-8');
-          take(BylineExtract.extractWebMetadata(this.parse(html), opt), 'saved snapshot');
+        if (att.attachmentContentType === 'text/html') snapshots.push(BylineAcquire.decode(await IOUtils.read(path), att.attachmentCharset ? `text/html; charset=${att.attachmentCharset}` : ''));
+        else if (!pdf && att.isPDFAttachment() && this.pref('readPDFs')) {
+          let { analysis } = await BylinePdfRead.analyze(att);
+          if (!analysis || !analysis.hasText) continue;
+          let id = await BylinePdfRead.identify(analysis);
+          if (BylinePdfRead.sameWork(title, analysis, id.record)) pdf = { meta: BylinePdfRead.asMeta(analysis), record: id.record && { ...id.record, why: id.why, how: id.how }, retry: id.retry };
+          else notes.push(`Attached PDF "${att.attachmentFilename}" has a different title; not used`);
         }
-        else if (att.isPDFAttachment() && this.pref('readPDFs')) {
-          let a = await this.analyzePdfAttachment(att);
-          if (a.analysis) take(this.pdfAsMeta(a.analysis), 'attached PDF');
-        }
-      } catch (e) { Zotero.logError(e); }
+      } catch (e) { Zotero.logError(e); notes.push(`An attachment could not be read (${e.message || e})`); }
     }
-    // A2. The public page itself
-    let pub = url && BylineExtract.isPublicUrl(url);
-    if (!wellSupported() && pub && this.pref('useLive')) {
-      try {
-        let res = await this.fetch(url);
-        if (this.samePage(url, res.finalUrl)) take(BylineExtract.extractWebMetadata(this.parse(res.text), opt), 'live page');
-        else ev.notes.push(`Live URL now redirects to ${res.finalUrl}; treated as a different page`);
-      }
-      catch (e) { this.noteNetError(ev, 'live page', e); }
-    }
-    else if (!wellSupported() && url && !pub) ev.notes.push('URL is private, signed or behind a login; no external lookups made');
-    // B. Publish Date Finder: no documented API, so its methods (meta tags, JSON-LD, <time>, text patterns) run locally above.
-    // C. Wayback Machine for the exact URL
-    if (!wellSupported() && pub && this.pref('useWayback')) {
-      let wb = await BylineWayback.lookup(url, {
-        fetchText: u => this.fetchText(u, 30000), parse: h => this.parse(h), itemTitle: title,
-        need: { author: need.author && !(ev.author && ev.author.score >= 60), date: need.date && !(ev.date && ev.date.score >= 60) },
-        corporateFallback: this.pref('corporateFallback')
-      });
-      if (wb.author && (!ev.author || wb.author.score > ev.author.score)) ev.author = { ...wb.author, stage: 'Wayback Machine' };
-      if (wb.date && (!ev.date || wb.date.score > ev.date.score)) ev.date = { ...wb.date, stage: 'Wayback Machine' };
-      if (wb.knownExistedBy) ev.knownExistedBy = wb.knownExistedBy.value;
-      ev.notes.push(...wb.notes);
-      if (wb.error) ev.offline = true; // archive unreachable or down: try again later, never block the save
-    }
-    if (ev.date && ev.date.score < 55) ev.date = null;
-
-    let changes = await this.writeFields(item.id, ev, need);
-    let after = await Zotero.Items.getAsync(item.id);
-    let still = this.needs(after);
-    let prev = this.rec(item) || {};
-    let attempts = (prev.attempts || 0) + 1;
-    let status = !still.any ? 'done' : (ev.offline && attempts < 8) ? 'retry' : attempts >= 3 ? 'gave-up' : 'partial';
-    this.setRec(item, {
-      status, attempts,
-      nextTry: status === 'retry' ? new Date(Date.now() + 15 * 60000).toISOString() : null,
-      changes: [...(prev.changes || []), ...changes],
-      reasons: still.any ? [...new Set(ev.reasons)].slice(0, 8) : [],
-      notes: [...new Set(ev.notes)].slice(0, 8),
-      knownExistedBy: ev.knownExistedBy || prev.knownExistedBy || null
-    });
-    this.log(`item ${item.key}: ${status}, ${changes.length} field(s) written`);
+    return { snapshots, pdf, notes };
   },
 
-  pdfAsMeta(a) {
-    return {
-      author: a.creators.length ? { creators: a.creators, source: a.authorSource.source, evidence: a.authorSource.evidence, score: /issuing organisation/.test(a.authorSource.source) ? 45 : 85 } : null,
-      date: a.fields.date ? { value: a.fields.date, source: a.prov.date.source, evidence: a.prov.date.evidence, score: 80 } : null,
-      authorReason: a.creators.length ? null : a.reasons.find(r => /author/i.test(r)),
-      dateReason: a.fields.date ? null : a.reasons.find(r => /date/i.test(r))
-    };
+  async processItem(item, opts = {}) {
+    let need = this.needs(item), t0 = Date.now();
+    if (!opts.deep && !need.any && !need.websiteTitle) { this.setRec(item, { status: 'done', note: 'Author and date already present' }); return; }
+    let url = item.getField('url'), local = await this.localEvidence(item);
+    // Deep recovery looks at everything, also to compare with what the item already says
+    let want = opts.deep ? { ...need, author: true, date: true, websiteTitle: !!this.fieldFor(item, 'websiteTitle') } : need;
+    let g = await BylineGather.gather({ url, title: item.getField('title'), need: want, snapshots: local.snapshots, pdf: local.pdf, deep: !!opts.deep,
+      corporateFallback: this.pref('corporateFallback'), useLive: this.pref('useLive'), useWayback: this.pref('useWayback') }, BylineNet.io());
+
+    let changes = await this.writeFields(item.id, g, need), after = await Zotero.Items.getAsync(item.id);
+    if (!after || after.deleted) return;
+    let still = this.needs(after), prev = this.rec(item) || {}, attempts = opts.manual ? 1 : (prev.attempts || 0) + 1, again = g.retry || (local.pdf && local.pdf.retry);
+    let status = !still.any ? 'done' : again && attempts < 8 ? 'retry' : attempts >= 3 ? 'gave-up' : 'partial';
+    let wait = status === 'retry' ? Math.min(15 * 2 ** (attempts - 1), 720) : status === 'partial' ? 1440 : 0; // minutes
+    this.setRec(item, {
+      status, attempts, note: null, nextTry: wait ? new Date(Date.now() + wait * 60000).toISOString() : null,
+      changes: [...(prev.changes || []), ...changes], found: this.summary(g.record) || prev.found || null,
+      differs: opts.deep ? this.differences(after, g, changes) : [], reasons: still.any ? [...new Set(g.reasons)].slice(0, 8) : [],
+      notes: [...new Set([...local.notes, ...g.notes, ...this.typeHint(after, g)])].slice(0, 8), knownExistedBy: g.knownExistedBy || prev.knownExistedBy || null
+    });
+    this.setDiag(item, BylineDiagnostics.build(g, { url, itemType: Zotero.ItemTypes.getName(after.itemTypeID), need: want, written: changes, version: this.version, ms: Date.now() - t0 }));
+    this.log(`item ${item.key}: ${status}, ${changes.length} field(s) written in ${Date.now() - t0} ms`);
+  },
+
+  /** What a public record says, for the item pane. */
+  summary(rec) {
+    if (!rec) return null;
+    let names = rec.creators.map(c => c.name || `${c.firstName} ${c.lastName}`.trim());
+    return { title: rec.title, by: names.slice(0, 6).join(', ') + (names.length > 6 ? ` and ${names.length - 6} more` : ''), date: rec.date, container: rec.container, publisher: rec.publisher, url: rec.url, registry: rec.registry, how: rec.how, why: rec.why };
+  },
+
+  /** Found values that differ from what the item says. They are shown, never written. */
+  differences(item, g, changes) {
+    let out = [], written = new Set(changes.map(c => c.field)), { date, author } = g.fields, have = item.getField('date'), own = have && BylineDates.parseDate(Zotero.Date.strToISO(have) || have);
+    if (date && own && !written.has(this.fieldFor(item, 'date')) && !BylineDates.consistent(own, BylineDates.parseDate(date.value))) out.push(`Date differs: item says ${have}, ${date.stage} says ${date.value} (${date.source}). Not changed.`);
+    let last = c => (c.lastName || c.name || '').toLowerCase(), mine = item.getCreatorsJSON().map(last);
+    if (author && mine.length && !written.has('creators') && !author.creators.some(c => mine.includes(last(c)))) out.push(`Author differs: ${author.stage} says ${author.creators.map(c => c.name || `${c.firstName} ${c.lastName}`).join(', ')} (${author.source}). Not changed.`);
+    return out;
+  },
+
+  typeHint(item, g) {
+    let better = { NewsArticle: 'newspaperArticle', BlogPosting: 'blogPost', ScholarlyArticle: 'journalArticle', Report: 'report', Thesis: 'thesis', Book: 'book' }[g.classification && g.classification.type];
+    if (!better || g.classification.confidence < 75 || Zotero.ItemTypes.getName(item.itemTypeID) !== 'webpage') return [];
+    return [`This looks like: ${Zotero.ItemTypes.getLocalizedString(better)}. The item type was not changed.`];
   },
 
   /** Write only fields that are still empty right now, in one transaction. */
-  async writeFields(itemID, ev, need) {
-    let changes = [];
+  async writeFields(itemID, g, need) {
+    let changes = [], f = g.fields;
     this.writing.add(itemID);
     try {
       await Zotero.DB.executeTransaction(async () => {
-        let item = await Zotero.Items.getAsync(itemID);
-        let at = new Date().toISOString();
-        let valid = f => Zotero.ItemFields.isValidForType(Zotero.ItemFields.getID(f), item.itemTypeID);
-        if (need.author && ev.author && item.numCreators() === 0) {
-          item.setCreators(ev.author.creators);
-          changes.push({ field: 'creators', value: ev.author.creators, source: `${ev.author.stage}: ${ev.author.source}`, evidence: ev.author.evidence, capture: ev.author.capture, at });
+        let item = await Zotero.Items.getAsync(itemID), at = new Date().toISOString();
+        if (!item || item.deleted) return;
+        let note = (field, value, v) => changes.push({ field, value, source: `${v.stage}: ${v.source}`, evidence: v.evidence, capture: v.capture, at });
+        if (need.author && f.author && item.numCreators() === 0) { item.setCreators(f.author.creators); note('creators', f.author.creators, f.author); }
+        for (let k of ['title', 'date', 'websiteTitle', 'publisher', 'container', 'doi', 'isbn', 'language']) {
+          let v = f[k], own = v && need[k] && this.fieldFor(item, k);
+          if (!own || item.getField(own) || (k === 'websiteTitle' && !this.pref('fillSiteName'))) continue;
+          item.setField(own, v.value); note(own, item.getField(own), v);
         }
-        let setIfEmpty = (f, v, src) => {
-          if (!v || !valid(f) || item.getField(f)) return;
-          item.setField(f, v);
-          changes.push({ field: f, value: v, source: src.source, evidence: src.evidence, capture: src.capture, at });
-        };
-        if (need.date && ev.date) setIfEmpty('date', ev.date.value, { source: `${ev.date.stage}: ${ev.date.source}`, evidence: ev.date.evidence, capture: ev.date.capture });
-        if (ev.websiteTitle && this.pref('fillSiteName')) setIfEmpty('websiteTitle', ev.websiteTitle.value, { source: `${ev.websiteTitle.stage}: site name` });
-        if (ev.language) setIfEmpty('language', ev.language.value, { source: `${ev.language.stage}: page language` });
+        if (g.record) for (let k of ['volume', 'issue', 'pages', 'ISSN']) {
+          let own = g.record[k] && this.fieldFor(item, k);
+          if (own && !item.getField(own)) { item.setField(own, String(g.record[k])); note(own, item.getField(own), { stage: 'publication registry', source: `${g.record.registry} record` }); }
+        }
         if (changes.length) await item.save();
       });
     } finally { setTimeout(() => this.writing.delete(itemID), 2000); }
@@ -331,36 +342,36 @@ var BylineEngine = {
       this.setRec(att, { status: 'done', note: 'Zotero created the parent; enriching its empty fields' });
       return this.processItem(await Zotero.Items.getAsync(att.parentItemID), opts);
     }
-    let { analysis, error } = await this.analyzePdfAttachment(att);
+    let { analysis, error } = await BylinePdfRead.analyze(att);
     if (error) { this.setRec(att, { status: 'gave-up', reasons: [error] }); return; }
-
-    let data = { itemType: analysis.itemType, fields: { ...analysis.fields }, creators: analysis.creators, prov: { ...analysis.prov } };
-    if (analysis.creators.length) data.prov.creators = analysis.authorSource;
-    let notes = [...analysis.notes];
-    if (analysis.doi && this.pref('useLive')) {
-      try {
-        let work = JSON.parse(await this.fetchText(`https://api.crossref.org/works/${encodeURIComponent(analysis.doi.value)}`)).message;
-        let v = BylinePDF.verifyCrossref(work, analysis, BylineExtract.titleSimilarity);
-        if (v.ok) {
-          data.itemType = v.itemType;
-          data.fields.DOI = analysis.doi.value; data.prov.DOI = { source: `DOI on ${analysis.doi.source}, verified against document title via Crossref` };
-          for (let [k, val] of Object.entries(v.fields)) if (val && !data.fields[k]) { data.fields[k] = val; data.prov[k] = { source: 'Crossref record for verified DOI' }; }
-          if (!data.creators.length || /issuing organisation/.test((data.prov.creators || {}).source || '')) { data.creators = v.creators; data.prov.creators = { source: 'Crossref record for verified DOI' }; }
-        } else notes.push(v.reason);
-      } catch (e) { notes.push(`DOI ${analysis.doi.value} could not be checked (${e.message || e})`); }
-    }
-    if (!data.fields.title || !(data.creators.length || data.fields.date)) {
-      this.setRec(att, { status: 'gave-up', reasons: ['Not enough reliable information in the PDF to create a parent item', ...analysis.reasons], notes });
+    let id = await BylinePdfRead.identify(analysis), data = this.parentData(analysis, id), found = id.record && this.summary({ ...id.record, why: id.why, how: id.how });
+    let notes = [...analysis.notes, ...id.log.filter(l => /confidential/.test(l)), ...id.rejected.slice(0, 2).map(r => `${r.registry} record not used: ${r.reason}`)];
+    let sure = !!id.record || (analysis.titleSure && (data.creators.length || data.fields.date));
+    if (!data.fields.title || !sure) {
+      let attempts = opts.manual ? 1 : ((this.rec(att) || {}).attempts || 0) + 1, again = id.retry && attempts < 8;
+      this.setRec(att, { status: again ? 'retry' : 'gave-up', attempts, nextTry: again ? new Date(Date.now() + Math.min(15 * 2 ** (attempts - 1), 720) * 60000).toISOString() : null, found,
+        reasons: ['Not enough reliable information to create a parent item', ...(data.fields.title ? [`Possible title: "${data.fields.title}"`] : []), ...analysis.reasons].slice(0, 8), notes: notes.slice(0, 8) });
       return;
     }
     let parentKey = await this.createParent(att.id, data);
     if (!parentKey) return;
-    let parent = Zotero.Items.getByLibraryAndKey(att.libraryID, parentKey);
-    let at = new Date().toISOString();
+    let parent = Zotero.Items.getByLibraryAndKey(att.libraryID, parentKey), at = new Date().toISOString();
     let changes = [{ field: 'parentItem', value: parentKey, attachmentKey: att.key, collections: data.collections, source: 'created from PDF contents', at }];
     for (let [k, v] of Object.entries(data.written || {})) changes.push({ field: k, value: v, source: (data.prov[k] || {}).source, evidence: (data.prov[k] || {}).evidence, at });
-    this.setRec(parent, { status: this.needs(parent).any ? 'partial' : 'done', changes, reasons: analysis.reasons, notes, createdFrom: att.key });
-    this.setRec(att, { status: 'done', note: `Parent item ${parentKey} created` });
+    this.setRec(parent, { status: this.needs(parent).any ? 'partial' : 'done', attempts: 1, nextTry: new Date(Date.now() + 864e5).toISOString(), changes, found, reasons: id.record ? [] : analysis.reasons, notes: notes.slice(0, 8), createdFrom: att.key });
+    this.setRec(att, { status: 'done', note: `Parent item ${parentKey} created`, found });
+  },
+
+  /** Parent item contents: a verified public record first, then what the document itself says. */
+  parentData(a, id) {
+    let fields = { ...a.fields }, prov = { ...a.prov }, creators = a.creators, itemType = a.itemType, rec = id.record;
+    if (a.creators.length) prov.creators = a.authorSource;
+    if (!rec) return { itemType, fields, creators, prov };
+    let source = `${rec.registry} record (${id.why.join('; ')})`;
+    let own = { title: rec.title, date: rec.date, publicationTitle: rec.container, publisher: rec.publisher, volume: rec.volume, issue: rec.issue, pages: rec.pages, DOI: rec.doi, ISSN: rec.ISSN, ISBN: rec.ISBN, language: rec.language, url: rec.doi ? '' : rec.url };
+    for (let [k, v] of Object.entries(own)) if (v) { fields = { ...fields, [k]: v }; prov = { ...prov, [k]: { source } }; }
+    if (rec.creators.length) { creators = rec.creators; prov = { ...prov, creators: { source } }; }
+    return { itemType: rec.itemType !== 'document' ? rec.itemType : itemType, fields, creators, prov };
   },
 
   async waitForNativeRecognition(att) {
@@ -402,70 +413,6 @@ var BylineEngine = {
       });
     } finally { setTimeout(() => this.writing.delete(attID), 2000); }
     return key;
-  },
-
-  async analyzePdfAttachment(att) {
-    let path = await att.getFilePathAsync();
-    if (!path) return { error: 'PDF file is not available locally' };
-    let data;
-    try { data = await Zotero.PDFWorker.getRecognizerData(att.id, false); }
-    catch (e) {
-      let msg = String(e && (e.message || e.name) || e);
-      return { error: /password|encrypt/i.test(msg) ? 'PDF is encrypted / password-protected' : `PDF could not be read (${msg.slice(0, 120)})` };
-    }
-    let pages = BylinePDF.pagesFromRecognizer(data);
-    let xmp = await this.readXmp(path);
-    let ocrNote = null, usedOcr = false;
-    if (!pages.some(p => p.some(l => /\p{L}{3}/u.test(l.text))) && this.pref('ocr')) {
-      let o = await BylineOCR.run(path);
-      if (o.pages) { pages = o.pages; usedOcr = true; } else ocrNote = o.error;
-    }
-    let analysis = BylinePDF.analyzePdf({ pages, info: data.metadata || {}, xmp, fileName: PathUtils.filename(path), corporateFallback: this.pref('corporateFallback'), ocr: usedOcr });
-    if (usedOcr) analysis.notes.push('Text read with local OCR (no text layer in the PDF)');
-    if (ocrNote) analysis.reasons.push(ocrNote);
-    return { analysis };
-  },
-
-  async readXmp(path) {
-    try {
-      let bytes = await IOUtils.read(path, { maxBytes: 60 * 1024 * 1024 });
-      let s = new TextDecoder('latin1').decode(bytes);
-      let start = s.lastIndexOf('<x:xmpmeta');
-      if (start < 0) return '';
-      let end = s.indexOf('</x:xmpmeta>', start);
-      if (end < 0) return '';
-      return new TextDecoder('utf-8').decode(bytes.subarray(start, end + 12));
-    } catch (e) { return ''; }
-  },
-
-  // ---------------- network / parsing ----------------
-
-  async fetch(url, timeout = 20000) {
-    let xhr = await Zotero.HTTP.request('GET', url, {
-      responseType: 'text', timeout, successCodes: [200],
-      headers: { 'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8' }
-    });
-    return { text: xhr.response, finalUrl: xhr.responseURL || url };
-  },
-
-  async fetchText(url, timeout) { return (await this.fetch(url, timeout)).text; },
-
-  /** Same document after http->https, www, trailing-slash or case redirects. */
-  samePage(a, b) {
-    let n = u => { try { let x = new URL(u); return (x.host.replace(/^www\./, '') + x.pathname.replace(/\/+$/, '').replace(/\/(index|default)\.\w+$/i, '')).toLowerCase(); } catch (e) { return u; } };
-    return n(a) === n(b);
-  },
-
-  parse(html) {
-    let P = globalThis.DOMParser || (Zotero.getMainWindow() || {}).DOMParser;
-    let parser = P ? new P() : Cc['@mozilla.org/xmlextras/domparser;1'].createInstance(Ci.nsIDOMParser);
-    return parser.parseFromString(html || '', 'text/html');
-  },
-
-  noteNetError(ev, stage, e) {
-    let offline = Services.io.offline || e instanceof Zotero.HTTP.BrowserOfflineException || (e && e.status === 0);
-    if (offline) ev.offline = true;
-    ev.notes.push(`${stage} not reachable (${offline ? 'offline' : (e && e.status) || e})`);
   },
 
   // ---------------- undo / manual run ----------------
@@ -513,10 +460,9 @@ var BylineEngine = {
     return a.length === b.length && a.every((c, i) => n(c) === n(b[i]));
   },
 
-  async runOnSelected() {
-    let items = Zotero.getActiveZoteroPane().getSelectedItems();
-    for (let it of items) {
-      if (it.isRegularItem() || (it.isPDFAttachment() && it.isTopLevelItem())) this.enqueue(it.id, 0, { manual: true });
+  runOnSelected(opts = {}) {
+    for (let it of Zotero.getActiveZoteroPane().getSelectedItems()) {
+      if (it.isRegularItem() || (it.isPDFAttachment() && it.isTopLevelItem())) this.enqueue(it.id, 0, { ...opts, manual: true });
     }
   },
 
@@ -524,86 +470,6 @@ var BylineEngine = {
     let n = 0;
     for (let it of Zotero.getActiveZoteroPane().getSelectedItems()) n += await this.undo(it);
     Zotero.getMainWindow().alert(`Byline Finder: ${n} change(s) undone.`);
-  },
-
-  openPublishDateFinder() {
-    let it = Zotero.getActiveZoteroPane().getSelectedItems()[0];
-    let url = it && it.getField('url');
-    if (url) Zotero.Utilities.Internal.copyTextToClipboard(url);
-    Zotero.launchURL('https://www.publishdatefinder.com/');
-  },
-
-  // ---------------- UI ----------------
-
-  registerUI() {
-    let icon = this.rootURI + 'content/icon.svg';
-    this.keys.section = Zotero.ItemPaneManager.registerSection({
-      paneID: 'byline-finder', pluginID: this.id,
-      header: { l10nID: 'bylinefinder-section-header', icon },
-      sidenav: { l10nID: 'bylinefinder-section-sidenav', icon },
-      onItemChange: ({ item, setEnabled }) => setEnabled(!!item && !!this.rec(item)),
-      onRender: ({ body, item, setSectionSummary }) => this.renderPane(body, item, setSectionSummary)
-    });
-    if (Zotero.MenuManager) {
-      this.keys.menu = Zotero.MenuManager.registerMenu({
-        menuID: 'byline-finder-item', pluginID: this.id, target: 'main/library/item',
-        menus: [{
-          menuType: 'submenu', l10nID: 'bylinefinder-menu', menus: [
-            { menuType: 'menuitem', l10nID: 'bylinefinder-menu-run', onCommand: () => this.runOnSelected() },
-            { menuType: 'menuitem', l10nID: 'bylinefinder-menu-undo', onCommand: () => this.undoSelected() },
-            { menuType: 'menuitem', l10nID: 'bylinefinder-menu-pdf', onCommand: () => this.openPublishDateFinder() }
-          ]
-        }]
-      });
-    }
-  },
-
-  refreshPane() {
-    try {
-      let pane = Zotero.getMainWindow()?.ZoteroPane;
-      let sel = pane && pane.getSelectedItems();
-      if (sel && sel.length === 1) pane.itemPane?.render?.();
-    } catch (e) { /* window closed */ }
-  },
-
-  fieldLabel(f) {
-    try { return Zotero.ItemFields.getLocalizedString(f) || f; } catch (e) { return f; }
-  },
-
-  renderPane(body, item, setSummary) {
-    let doc = body.ownerDocument;
-    let el = (tag, text, cls) => {
-      let e = doc.createElementNS('http://www.w3.org/1999/xhtml', tag);
-      if (text) e.textContent = text;
-      if (cls) e.className = cls;
-      return e;
-    };
-    body.replaceChildren();
-    let r = this.rec(item);
-    if (!r) return;
-    let label = { done: 'Complete', partial: 'Partly found', retry: 'Waiting for connection', 'gave-up': 'Nothing more found', undone: 'Undone', 'waiting-file': 'Waiting for PDF download', pending: 'Pending' }[r.status] || r.status;
-    setSummary(label);
-    let box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:0.95em;padding:2px 0;';
-    box.append(el('div', `Status: ${label}${r.updated ? ' · ' + new Date(r.updated).toLocaleString() : ''}`));
-    for (let c of r.changes || []) {
-      let v = c.field === 'creators' ? c.value.map(x => x.name || `${x.lastName}, ${x.firstName}`).join('; ') : c.field === 'parentItem' ? 'created from this PDF (one parent only)' : c.value;
-      let row = el('div'); row.style.cssText = 'border-left:3px solid #4a90d9;padding-left:6px;';
-      row.append(el('b', `${c.field === 'creators' ? 'Author' : c.field === 'parentItem' ? 'Parent item' : this.fieldLabel(c.field)}: `), doc.createTextNode(String(v)));
-      row.append(el('div', `Source: ${c.source || 'unknown'}`));
-      if (c.evidence) { let q = el('div', `“${c.evidence}”`); q.style.opacity = '0.75'; row.append(q); }
-      if (c.capture) { let a = el('a', 'Archived copy'); a.href = '#'; a.addEventListener('click', ev => { ev.preventDefault(); Zotero.launchURL(c.capture); }); row.append(a); }
-      box.append(row);
-    }
-    if (r.knownExistedBy) box.append(el('div', `Page known to exist by ${r.knownExistedBy} (earliest matching Wayback capture; not used as publication date).`));
-    for (let s of [...(r.reasons || []), ...(r.notes || [])]) { let d = el('div', `• ${s}`); d.style.opacity = '0.8'; box.append(d); }
-    if (r.note) box.append(el('div', r.note));
-    let buttons = el('div'); buttons.style.cssText = 'display:flex;gap:6px;margin-top:4px;';
-    let b1 = el('button', 'Undo changes'); b1.disabled = !(r.changes || []).length;
-    b1.addEventListener('click', async () => { await this.undo(item); });
-    let b2 = el('button', 'Run again');
-    b2.addEventListener('click', () => this.enqueue(item.id, 0, { manual: true }));
-    buttons.append(b1, b2);
-    box.append(buttons);
-    body.append(box);
   }
 };
+Object.assign(BylineEngine, BylinePane);

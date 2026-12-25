@@ -1,0 +1,16 @@
+<vbox xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml">
+  <groupbox>
+    <label><html:h2>What it does</html:h2></label>
+    <checkbox label="Run automatically on newly added items" preference="extensions.bylinefinder.enabled" native="true"/>
+    <checkbox label="Read PDF files (on this computer)" preference="extensions.bylinefinder.readPDFs" native="true"/>
+    <checkbox label="Use this computer's own text recognition for scanned PDFs" preference="extensions.bylinefinder.ocr" native="true"/>
+    <checkbox label="Use an organisation as author when no person is named" preference="extensions.bylinefinder.corporateFallback" native="true"/>
+    <checkbox label="Fill in the website title" preference="extensions.bylinefinder.fillSiteName" native="true"/>
+  </groupbox>
+  <groupbox>
+    <label><html:h2>What it may contact</html:h2></label>
+    <checkbox label="The page itself, and DOI registries for a DOI it finds (Crossref, DataCite)" preference="extensions.bylinefinder.useLive" native="true"/>
+    <checkbox label="Internet Archive (receives the page address)" preference="extensions.bylinefinder.useWayback" native="true"/>
+    <checkbox label="Search Crossref and OpenAlex for unidentified PDFs (receives the title and up to two surnames)" preference="extensions.bylinefinder.searchPDFs" native="true"/>
+  </groupbox>
+</vbox>

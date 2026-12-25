@@ -22,6 +22,8 @@ var BylineFront = (function () {
 
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const wordsOf = s => (String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) || []);
+  // \b only knows a-z: "Söder" would end in the word "der"
+  const plain = s => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/ł/g, 'l').replace(/ı/g, 'i').replace(/đ/g, 'd');
   const letters = s => (String(s).match(/\p{L}/gu) || []).length;
 
   /** Font size most of the text is set in. */
@@ -118,7 +120,7 @@ var BylineFront = (function () {
     let people = [];
     for (let p of parts) {
       let q = p.replace(/^(?:and|und|et|y|e|dan|i|и|та)\s+/i, '');
-      if (DOC_WORDS.test(q.replace(/(?<!\p{L})\p{Lu}\.?(?!\p{L})/gu, ' ')) || wordsOf(q).length > 6) return null;
+      if (DOC_WORDS.test(plain(q).replace(/(?<!\p{L})\p{Lu}\.?(?!\p{L})/gu, ' ')) || wordsOf(q).length > 6) return null;
       let n = D.parseName(q);
       if (n.error || n.org || !n.lastName || letters(n.lastName) < 2) return null;
       people.push({ creatorType: 'author', firstName: n.firstName, lastName: n.lastName });

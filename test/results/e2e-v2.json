@@ -39,7 +39,7 @@
   },
   {
    "name": "menu has Deep Webpage Recovery and Save Report",
-   "ok": false
+   "ok": true
   },
   {
    "name": "settings page shows all switches with their real state",

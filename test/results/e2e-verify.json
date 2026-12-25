@@ -1,7 +1,7 @@
 {
- "at": "2026-11-28T20:32:30.371Z",
+ "at": "2026-12-25T17:58:48.443Z",
  "zotero": [
-  "10.0.8",
+  "10.0.11",
   null,
   "x86_64-msvc",
   "10.0"
@@ -12,7 +12,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "PP4YQM2Y",
+     "key": "TP5853IT",
      "type": "webpage",
      "title": "The Eatwell Guide",
      "date": "2016",
@@ -26,7 +26,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "T6KJL7K6",
+       "key": "Q7L2MAW3",
        "type": "text/html",
        "file": "the-eatwell-guide.html"
       }
@@ -43,30 +43,33 @@
           "name": "Office for Health Improvement and Disparities"
          }
         ],
-        "source": "saved snapshot: JSON-LD author (organisation)",
-        "evidence": "Office for Health Improvement and Disparities",
-        "at": "2026-11-28T20:28:06.279Z"
+        "source": "saved snapshot: \"From:\" organisation on page (GOV.UK style)",
+        "evidence": "From: Office for Health Improvement and Disparities",
+        "at": "2026-12-25T17:53:16.558Z"
        },
        {
         "field": "websiteTitle",
         "value": "GOV.UK",
-        "source": "saved snapshot: site name",
-        "at": "2026-11-28T20:28:06.279Z"
+        "source": "saved snapshot: og:site_name meta tag",
+        "at": "2026-12-25T17:53:16.558Z"
        },
        {
         "field": "language",
         "value": "en",
-        "source": "saved snapshot: page language",
-        "at": "2026-11-28T20:28:06.279Z"
+        "source": "saved snapshot: html lang attribute",
+        "at": "2026-12-25T17:53:16.558Z"
        }
       ],
       "status": "done",
       "attempts": 1,
+      "note": null,
       "nextTry": null,
+      "found": null,
+      "differs": [],
       "reasons": [],
       "notes": [],
-      "knownExistedBy": null,
-      "updated": "2026-11-28T20:28:06.330Z"
+      "knownExistedBy": "2016-03-17",
+      "updated": "2026-12-25T17:53:16.633Z"
      }
     }
    ]
@@ -76,7 +79,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "6K4WSDV6",
+     "key": "9TD549DE",
      "type": "webpage",
      "title": "Asthma - NHS",
      "date": "2017-10-20",
@@ -86,11 +89,11 @@
        "creatorType": "author"
       }
      ],
-     "websiteTitle": "nhs.uk",
+     "websiteTitle": "NHS",
      "synced": false,
      "attachments": [
       {
-       "key": "DQM9I6VG",
+       "key": "CY652HRL",
        "type": "text/html",
        "file": "asthma.html"
       }
@@ -108,36 +111,42 @@
          }
         ],
         "source": "saved snapshot: JSON-LD author (organisation)",
-        "evidence": "NHS website",
-        "at": "2026-11-28T20:28:15.699Z"
+        "evidence": "",
+        "at": "2026-12-25T17:53:31.732Z"
        },
        {
         "field": "date",
         "value": "2017-10-20",
         "source": "saved snapshot: article:published_time meta tag",
         "evidence": "20 Oct 2017, 10:33 a.m.",
-        "at": "2026-11-28T20:28:15.699Z"
+        "at": "2026-12-25T17:53:31.732Z"
        },
        {
         "field": "websiteTitle",
-        "value": "nhs.uk",
-        "source": "saved snapshot: site name",
-        "at": "2026-11-28T20:28:15.699Z"
+        "value": "NHS",
+        "source": "saved snapshot: page title",
+        "at": "2026-12-25T17:53:31.732Z"
        },
        {
         "field": "language",
         "value": "en",
-        "source": "saved snapshot: page language",
-        "at": "2026-11-28T20:28:15.699Z"
+        "source": "saved snapshot: html lang attribute",
+        "at": "2026-12-25T17:53:31.732Z"
        }
       ],
       "status": "done",
       "attempts": 1,
+      "note": null,
       "nextTry": null,
+      "found": null,
+      "differs": [],
       "reasons": [],
-      "notes": [],
-      "knownExistedBy": null,
-      "updated": "2026-11-28T20:28:15.755Z"
+      "notes": [
+       "Archived date 2017-10-20 (Wayback capture 2020-12-19: article:published_time meta tag) is later than the earliest capture of the same page (2017-05-27), so it cannot be the original publication date; not used",
+       "No publication date in archived copies; the page is known to have existed by 2017-05-27 (earliest matching capture). Capture dates are not publication dates, so Date was left empty."
+      ],
+      "knownExistedBy": "2017-05-27",
+      "updated": "2026-12-25T17:53:31.790Z"
      }
     }
    ]
@@ -147,7 +156,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "BU4SD8QE",
+     "key": "76LMPQDA",
      "type": "webpage",
      "title": "Artificial mouse 'embryos' created",
      "date": "2017-03-03",
@@ -157,7 +166,7 @@
        "creatorType": "author"
       }
      ],
-     "websiteTitle": "",
+     "websiteTitle": "NHS Choices",
      "synced": false,
      "attachments": [],
      "collections": [],
@@ -175,7 +184,7 @@
         "source": "Wayback Machine: Wayback capture 2017-03-03: authorship statement",
         "evidence": "Analysis by Bazian. Edited by NHS Choices. Follow NHS Choices on Twitter. Join the Healthy Evidence forum.",
         "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-        "at": "2026-11-28T20:28:25.734Z"
+        "at": "2026-12-25T17:53:43.772Z"
        },
        {
         "field": "date",
@@ -183,18 +192,28 @@
         "source": "Wayback Machine: Wayback capture 2017-03-03: dc.date.issued meta tag",
         "evidence": "2017-03-03",
         "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-        "at": "2026-11-28T20:28:25.734Z"
+        "at": "2026-12-25T17:53:43.772Z"
+       },
+       {
+        "field": "websiteTitle",
+        "value": "NHS Choices",
+        "source": "Wayback Machine: Wayback capture 2017-03-03: page title",
+        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
+        "at": "2026-12-25T17:53:43.772Z"
        }
       ],
       "status": "done",
       "attempts": 1,
+      "note": null,
       "nextTry": null,
+      "found": null,
+      "differs": [],
       "reasons": [],
       "notes": [
-       "live page not reachable (410)"
+       "live page not used: page no longer exists (HTTP 410)"
       ],
       "knownExistedBy": "2017-03-03",
-      "updated": "2026-11-28T20:28:25.786Z"
+      "updated": "2026-12-25T17:53:43.830Z"
      }
     }
    ]
@@ -204,7 +223,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "IGFS48UR",
+     "key": "EQE5RVSR",
      "type": "report",
      "title": "From Plate to Guide: What, why and how for the eatwell model",
      "date": "2016-11",
@@ -217,7 +236,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "Z6XDHIRA",
+       "key": "Q5ZXTVSY",
        "type": "application/pdf",
        "file": "eatwell_model_guide_report.pdf"
       }
@@ -230,41 +249,41 @@
       "changes": [
        {
         "field": "parentItem",
-        "value": "IGFS48UR",
-        "attachmentKey": "Z6XDHIRA",
+        "value": "EQE5RVSR",
+        "attachmentKey": "Q5ZXTVSY",
         "collections": [
-         7
+         3
         ],
         "source": "created from PDF contents",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        },
        {
         "field": "title",
         "value": "From Plate to Guide: What, why and how for the eatwell model",
-        "source": "largest text on first page",
+        "source": "title block on first page",
         "evidence": "From Plate to Guide: What, why and how for the eatwell model",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        },
        {
         "field": "reportNumber",
         "value": "2016451",
         "source": "report/publication reference printed in document",
         "evidence": "PHE publications gateway number: 2016451",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        },
        {
         "field": "date",
         "value": "2016-11",
         "source": "\"published\" date in document",
         "evidence": "Published November 2016",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        },
        {
         "field": "institution",
         "value": "Public Health England",
         "source": "issuing organisation named in document",
         "evidence": "About Public Health England",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        },
        {
         "field": "creators",
@@ -276,18 +295,25 @@
         ],
         "source": "issuing organisation named in document (no individual author credited)",
         "evidence": "About Public Health England",
-        "at": "2026-11-28T20:28:54.928Z"
+        "at": "2026-12-25T17:54:38.753Z"
        }
       ],
       "status": "done",
+      "attempts": 1,
+      "nextTry": "2026-12-26T17:54:38.753Z",
+      "found": null,
       "reasons": [],
       "notes": [
        "Ignored document-properties author \"Karen Watts\" (not found in document text)",
        "File CreationDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
-       "File ModDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication"
+       "File ModDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
+       "OpenAlex: HTTP 429",
+       "OpenAlex: HTTP 429",
+       "Crossref record not used: title differs (\"How reliable is the Eatwell Guide, the official chart of what foods yo\")",
+       "Crossref record not used: title differs (\"Why, What, and How\")"
       ],
-      "createdFrom": "Z6XDHIRA",
-      "updated": "2026-11-28T20:28:54.928Z"
+      "createdFrom": "Q5ZXTVSY",
+      "updated": "2026-12-25T17:54:38.753Z"
      }
     }
    ]
@@ -297,7 +323,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "KWQ4L68N",
+     "key": "D3SDDZMM",
      "type": "webpage",
      "title": "NHS entitlements: migrant health guide",
      "date": "2014-07-31",
@@ -322,38 +348,41 @@
           "name": "Office for Health Improvement and Disparities"
          }
         ],
-        "source": "live page: JSON-LD author (organisation)",
-        "evidence": "Office for Health Improvement and Disparities",
-        "at": "2026-11-28T20:29:50.073Z"
+        "source": "live page: \"From:\" organisation on page (GOV.UK style)",
+        "evidence": "From: Office for Health Improvement and Disparities",
+        "at": "2026-12-25T17:56:04.007Z"
        },
        {
         "field": "date",
         "value": "2014-07-31",
         "source": "live page: govuk:first-published-at meta tag",
         "evidence": "2014-07-31T00:00:00+01:00",
-        "at": "2026-11-28T20:29:50.073Z"
+        "at": "2026-12-25T17:56:04.007Z"
        },
        {
         "field": "websiteTitle",
         "value": "GOV.UK",
-        "source": "live page: site name",
-        "at": "2026-11-28T20:29:50.073Z"
+        "source": "live page: og:site_name meta tag",
+        "at": "2026-12-25T17:56:04.007Z"
        },
        {
         "field": "language",
         "value": "en",
-        "source": "live page: page language",
-        "at": "2026-11-28T20:29:50.073Z"
+        "source": "live page: html lang attribute",
+        "at": "2026-12-25T17:56:04.007Z"
        }
       ],
       "status": "done",
-      "attempts": 2,
+      "attempts": 1,
+      "note": null,
       "nextTry": null,
+      "found": null,
+      "differs": [],
       "reasons": [],
       "notes": [],
-      "knownExistedBy": null,
-      "updated": "2026-11-28T20:29:50.084Z",
-      "undoneAt": "2026-11-28T20:29:50.009Z"
+      "knownExistedBy": "2016-08-28",
+      "updated": "2026-12-25T17:56:04.015Z",
+      "undoneAt": "2026-12-25T17:55:59.224Z"
      }
     }
    ]

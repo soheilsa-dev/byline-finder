@@ -67,7 +67,7 @@ OpenAlex now gives users without an account only a small free daily allowance, a
 
 ## Limits of this benchmark
 
-- **The labels were made by an AI assistant (Claude) from page evidence, not by an independent person.** The paper records come from Crossref and OpenAlex.
+- **The labels were made by an AI assistant (Claude) from page evidence, not by an independent person.** The paper records come from Crossref and OpenAlex. Every test paper is therefore listed in at least one registry; for papers that are listed nowhere, the plugin will find fewer.
 - Pages were read from saved copies. The live page, feeds and Internet Archive steps are covered by unit and end-to-end tests, not by these numbers.
 - Third-party pages and PDFs are not included in the repository, for copyright reasons.
 

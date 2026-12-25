@@ -5,7 +5,10 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { parseHTML } = require('linkedom');
 const D = require('../addon/content/dates.js');
-const X = require('../addon/content/extract.js');
+const { recoverPage } = require('../addon/content/recover.js');
+const { titleSimilarity } = require('../addon/content/page.js');
+const { isPublicUrl } = require('../addon/content/acquire.js');
+const X = { extractWebMetadata: recoverPage, titleSimilarity, isPublicUrl };
 const W = require('../addon/content/wayback.js');
 const P = require('../addon/content/pdfmeta.js');
 
@@ -72,7 +75,7 @@ test('"Published by" is the publisher, not the author', () => {
   let doc = page('', '<main><h1>Annual review</h1><p>Published by: Example Housing Trust</p></main>');
   let m = X.extractWebMetadata(doc, { url: 'https://ex.org/r', corporateFallback: false, now: NOW });
   assert.equal(m.author, null);
-  assert.equal(m.publisher, 'Example Housing Trust');
+  assert.equal(m.publisher.value, 'Example Housing Trust');
 });
 
 test('GOV.UK "From:" organisation becomes a corporate author', () => {

@@ -108,8 +108,11 @@ var BylineVisible = (function () {
     // Three or more different bylines belong to other articles; only one right at the headline can be this page's
     if (new Set(els.map(f => f.names.join('|').toLowerCase())).size >= 3) {
       let near = els.filter(f => f.dist > -12 && f.dist < 45).sort((a, b) => Math.abs(a.dist) - Math.abs(b.dist));
-      ctx.note(`${els.length} bylines on the page belong to several articles`);
-      els = ctx.h1 && near.length && head.concat(above).some(l => l.t.includes(near[0].names[0])) ? near.slice(0, 1) : [];
+      ctx.note(`${els.length} bylines on the page belong to several articles (listing)`);
+      // The nearest byline sits in the same kind of box as the others: it belongs to a card, too
+      let box = f => { let b = f.el.parentNode; return `${b.tagName}.${b.getAttribute('class') || ''}/${f.cls}`; };
+      let card = near.length && els.filter(f => box(f) === box(near[0]) && f.el.parentNode !== near[0].el.parentNode).length > 1;
+      els = ctx.h1 && near.length && !card && head.concat(above).some(l => l.t.includes(near[0].names[0])) ? near.slice(0, 1) : [];
     }
     let several = els.filter(f => f === els[0] || (Math.abs(f.dist - els[0].dist) < 30 && f.cls === els[0].cls)); // co-authors in separate elements
     let merged = several.length > 1 ? [{ ...several[0], names: [...new Set(several.flatMap(f => f.names))], t: several.map(f => f.t).join('; ') }, ...els.filter(f => !several.includes(f))] : els;
@@ -170,7 +173,7 @@ var BylineVisible = (function () {
       m = l.match(WRITTEN);
       // Lyrics and film pages credit the writer of the work, not of the page
       if (m && l.length < 160 && !/\breviewed\b|\b(lyrics?|song|music|directed|produced)\b/i.test(l.slice(0, m.index) + ctx.titles.join(' '))) add({ field: 'author', role: 'author', visible: true, names: bylineNames('by ' + m[1], opt), source: 'authorship statement', evidence: l, confidence: 85 });
-      let pb = l.length < 120 && l.match(/^(?:first\s+)?(?:published|publisher)\s*(?:by)?\s*:?\s+(?:by\s+)?(?:the\s+)?(\p{Lu}[^.;|\n]{2,80})$/u);
+      let pb = l.length < 120 && l.match(/^(?:(?:[Ff]irst\s+)?[Pp]ublished|[Pp]ublisher)\s*(?:by)?\s*:?\s+(?:by\s+)?(?:the\s+)?(\p{Lu}[^.;|\n]{2,80})$/u);
       if (pb && !D.findDates(pb[1], { allowYearOnly: true, now: ctx.now }).length) add({ field: 'publisher', value: D.cleanName(pb[1]), org: true, source: '"Published by" statement', evidence: l, confidence: 76 });
       let r = l.match(/\b((?:(?:medically|clinically)\s+)?(?:reviewed|fact[- ]checked)|edited)\s+by\s*:?\s+([^.;|\n]+)/i);
       if (r) add({ field: 'author', role: /edited/i.test(r[1]) ? 'editor' : 'reviewer', names: D.splitNames(r[2]), source: 'credit on page', evidence: l, confidence: 80 });

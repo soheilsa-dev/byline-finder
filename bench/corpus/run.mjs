@@ -17,7 +17,7 @@ const nameOf = c => (c.name || (/[\p{Script=Hangul}\p{Script=Han}]/u.test(c.last
 if (!isMainThread) {
   const { dir, addon, pages } = workerData;
   const { parseHTML } = require('linkedom');
-  const X = require(resolve(addon, 'content/extract.js'));
+  const X = existsSync(resolve(addon, 'content/extract.js')) ? require(resolve(addon, 'content/extract.js')) : null;
   const v2 = existsSync(resolve(addon, 'content/recover.js')) ? require(resolve(addon, 'content/recover.js')) : null;
   const out = {};
   for (const p of pages) {

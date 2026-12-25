@@ -1,0 +1,13 @@
+# Tasks
+- [x] T01 Collect and hand-check benchmark; freeze v1 and measure it
+- [x] T02 Audit, architecture, plan
+- [ ] T03 dates.js: languages, calendars, scripts, names + tests
+- [ ] T04 page.js, structured.js, visible.js, resolve.js, recover.js + tests
+- [ ] T05 extract.js wrapper, 26 v1 tests green
+- [ ] T06 acquire.js: address policy, redirects, content type, charset + tests
+- [ ] T07 engine: parallel queue, all sources, base-field mapping, retries
+- [ ] T08 lookup.js + pdfmeta.js + tests
+- [ ] T09 diagnostics.js, export, Deep Webpage Recovery, pane
+- [ ] T10 Benchmark v2 vs v1 (web, PDF)
+- [ ] T11 End-to-end in Zotero, upgrade and undo of v1 history, XPI
+- [ ] T12 Security/privacy, benchmark and user reports, documentation

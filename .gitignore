@@ -2,3 +2,7 @@ node_modules/
 bench/html/
 test/results/e2e-keys.json
 *.log
+
+# local tooling and third-party page copies (never published)
+.claude/
+.specify/

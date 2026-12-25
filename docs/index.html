@@ -36,12 +36,23 @@ a{color:var(--acc)}
 <body>
 <main>
 <h1>Byline Finder for Zotero</h1>
-<p class="lead">A free Zotero plugin that fills in the <strong>author</strong> and <strong>publication date</strong> Zotero leaves blank when you save a webpage, and turns PDFs into proper citations. Every value shows where it came from, and every change can be undone.</p>
+<p class="lead">A free Zotero plugin that fills in the <strong>author</strong> and <strong>publication date</strong> Zotero leaves blank when you save a webpage, and works out what an unidentified PDF is and who published it. Every value shows where it came from, and every change can be undone.</p>
 <a class="btn" href="https://github.com/soheilsa-dev/byline-finder/releases/latest">Download Byline Finder (.xpi)</a>
 <a class="btn alt" href="https://github.com/soheilsa-dev/byline-finder">Source on GitHub</a>
 
 <img src="images/webpage-archived.png" alt="Zotero item pane showing Byline Finder recovering the author and date of a deleted NHS page from its archived copy" width="1500" height="1000">
 <p class="cap">An NHS news page that now returns "Gone": the author (Bazian) and date (2017-03-03) were recovered from its 2017 archived copy.</p>
+
+<h2>New in version 2</h2>
+<ul class="f">
+<li><strong>It finds out what your PDF is.</strong> If Zotero doesn't recognise a PDF, Byline Finder reads its first pages, looks it up in public research databases, and shows you who published it, when, and a link to the record.</li>
+<li><strong>It makes far fewer mistakes.</strong> On 296 webpages it had never seen, it made 57% fewer errors than the previous version (98 instead of 230) in author, date, website name and title.</li>
+<li><strong>It fills in more from PDFs.</strong> On 56 PDFs it had never seen, it filled in 121 correct details instead of 77, and identified 17 of 25 research papers instead of 8.</li>
+<li><strong>It can check your older items.</strong> <em>Deep Webpage Recovery</em> looks in every source, fills the gaps, and tells you where a source disagrees with your item. It never changes what you already have.</li>
+<li><strong>It understands more languages.</strong> Dates and names in many more languages, including the Persian calendar.</li>
+<li><strong>It is easier to control.</strong> A settings page with a switch for each feature, and a report that explains why each value was used or left out.</li>
+</ul>
+<p>It is not perfect. About 1 in 10 authors it fills in from webpages is wrong or incomplete, so check before you cite. <a href="BENCHMARK-V2">How this was measured</a> · <a href="REPORT-V2">Full report, also in Persian (گزارش فارسی)</a></p>
 
 <h2>What it does</h2>
 <ul class="f">
@@ -61,9 +72,11 @@ a{color:var(--acc)}
 <li><strong>Your data stays with you.</strong> Runs only inside Zotero desktop. No server, account, analytics or telemetry. Your library, notes, annotations and PDFs are never uploaded.</li>
 <li><strong>Only public lookups.</strong> It sends only a saved page's public URL, to that site and to the Internet Archive. A DOI, or an unidentified PDF's title with up to two author surnames, goes to Crossref, DataCite or OpenAlex. Each can be switched off.</li>
 <li><strong>Private links stay private.</strong> No outside request is made for intranet, library proxy or login links, cloud documents, or links containing tokens or session IDs.</li>
+<li><strong>Not signed in as you.</strong> Its requests carry no cookies, so websites don't see you as signed in. If you add unpublished drafts, you can turn off the title search in Zotero Settings → Byline Finder.</li>
 <li><strong>Local and safe.</strong> PDF reading and OCR run on your computer, and webpage scripts never run. It fills only empty fields, never deletes data, and every change can be undone.</li>
+<li><strong>Open to inspection.</strong> All the code is public, and anyone can rebuild the same file and compare its checksum.</li>
 </ul>
-<p><a href="PRIVACY">Full privacy and security details</a>: every network request, what is stored, and how to turn each part off. <a href="https://github.com/soheilsa-dev/byline-finder/security/advisories/new">Report a vulnerability privately</a>.</p>
+<p><a href="SECURITY-REVIEW-V2">What was checked, and the known limits</a>. <a href="PRIVACY">Full privacy and security details</a>: every network request, what is stored, and how to turn each part off. <a href="https://github.com/soheilsa-dev/byline-finder/security/advisories/new">Report a vulnerability privately</a>.</p>
 
 <h2>Install</h2>
 <ol>
@@ -71,10 +84,10 @@ a{color:var(--acc)}
 <li>In Zotero, open <strong>Tools → Plugins → gear menu → Install Plugin From File…</strong></li>
 <li>Choose the XPI and restart Zotero if asked. Right-click any item to find the <strong>Byline Finder</strong> menu.</li>
 </ol>
-<p>Works with Zotero 8 to 10 on Windows, macOS and Linux. Tested on Zotero 10.0.8, Windows 11.</p>
+<p>Works with Zotero 8 to 10 on Windows, macOS and Linux. Tested on Zotero 10 on Windows 11; not yet run on Zotero 8 or 9, macOS or Linux.</p>
 
 <h2>Learn more</h2>
-<p><a href="HOW-IT-WORKS">How it works and which problems it fixes</a> · <a href="TEST-REPORT">Test report and benchmark against stock Zotero and MyBib</a> · <a href="PRIVACY">Privacy and security</a> ·<a href="https://github.com/soheilsa-dev/byline-finder/blob/main/CHANGELOG.md">Changelog</a></p>
+<p><a href="HOW-IT-WORKS">How it works and which problems it fixes</a> · <a href="TEST-REPORT">Test report</a> · <a href="BENCHMARK-V2">Benchmark</a> · <a href="PRIVACY">Privacy and security</a> ·<a href="https://github.com/soheilsa-dev/byline-finder/blob/main/CHANGELOG.md">Changelog</a></p>
 
 <footer>Byline Finder is an independent, open-source (MIT) community plugin and is not an official Zotero product.</footer>
 </main>

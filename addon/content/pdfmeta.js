@@ -3,6 +3,7 @@
 var BylinePDF = (function () {
   'use strict';
   const D = (typeof BylineDates !== 'undefined') ? BylineDates : require('./dates.js');
+  const F = (typeof BylineFront !== 'undefined') ? BylineFront : require('./pdffront.js');
 
   /** Recognizer data -> pages of {text, size, bold, y} lines. */
   function pagesFromRecognizer(data) {
@@ -13,6 +14,7 @@ var BylinePDF = (function () {
         // a line is an array of word arrays whose last element is the text
         if (x.length && Array.isArray(x[0]) && typeof x[0][13] === 'string') {
           let text = x.map(w => w[13] + (w[5] ? ' ' : '')).join('').replace(/\s+/g, ' ').trim();
+          text = F.tidy(text);
           let size = Math.max(...x.map(w => w[4] || 0));
           if (text) out.push({ text, size, bold: x.every(w => w[9]), y: x[0][1] });
           return;
@@ -51,24 +53,7 @@ var BylinePDF = (function () {
   const AFFIL = /\b(university|universit[éeäà]|department|dept\.|school of|faculty|institute|college|hospital|centre for|center for|laboratory|lab\b|email|e-mail|@|correspond|affiliation|street|road|uk$|usa$)\b/i;
   const LOOKS_HEADER = /\b(journal|vol\.?|volume|issn|doi|www\.|https?:|©|copyright|page \d|downloaded|available online|contents lists|elsevier|springer|wiley|taylor & francis|sage|received|accepted)\b/i;
 
-  function isbnValid(s) {
-    let d = s.replace(/[^0-9X]/gi, '').toUpperCase();
-    if (d.length === 10) {
-      let sum = 0;
-      for (let i = 0; i < 10; i++) sum += (d[i] === 'X' ? 10 : +d[i]) * (10 - i);
-      return sum % 11 === 0 ? d : null;
-    }
-    if (d.length === 13 && /^\d+$/.test(d)) {
-      let sum = 0;
-      for (let i = 0; i < 13; i++) sum += +d[i] * (i % 2 ? 3 : 1);
-      return sum % 10 === 0 ? d : null;
-    }
-    return null;
-  }
-
-  function cleanDoi(s) {
-    return s.replace(/[.,;:)\]}>'"]+$/, '').replace(/\/(full|abstract|pdf|epdf)$/i, '');
-  }
+  const isbnValid = F.isbnValid, cleanDoi = F.cleanDoi;
 
   function namesFromLine(line) {
     let s = line.replace(/[\d*†‡§¶]+(?=[,\s]|$)/g, ' ').replace(/\(\s*\d*\s*\)/g, ' ').replace(/\s+/g, ' ').trim();
@@ -79,6 +64,11 @@ var BylinePDF = (function () {
     let parsed = pieces.map(p => D.parseName(p));
     if (parsed.some(p => p.error || p.org || p.single)) return null; // all pieces must be personal names
     return parsed.map(p => ({ creatorType: 'author', firstName: p.firstName, lastName: p.lastName }));
+  }
+
+  function sameStart(a, b) {
+    let k = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), x = k(a), y = k(b), n = Math.min(x.length, y.length, 24);
+    return n > 5 && (x.slice(0, n) === y.slice(0, n) || x.includes(y) || y.includes(x));
   }
 
   function textHas(text, creator) {
@@ -116,48 +106,40 @@ var BylinePDF = (function () {
     let page1 = pages[0] || [];
 
     // ---- Title ----
-    let body1 = page1.filter(l => !LOOKS_HEADER.test(l.text) && l.text.length > 2 && !/^\d+$/.test(l.text));
-    let maxSize = Math.max(0, ...body1.map(l => l.size || 0));
-    // OCR line heights vary with ascenders/descenders, so allow more slack for OCR text
-    let tol = input.ocr ? maxSize * 0.3 : 0.6;
-    let titleIdx = body1.findIndex(l => Math.abs((l.size || 0) - maxSize) < tol);
-    let titleLines = [];
-    for (let i = titleIdx; i >= 0 && i < body1.length && Math.abs((body1[i].size || 0) - maxSize) < tol; i++) titleLines.push(body1[i].text);
-    let docTitle = titleLines.join(' ').replace(/\s+/g, ' ').trim();
-    if (docTitle.length < 4 || docTitle.length > 300) docTitle = '';
+    let ranked = F.titles(pages, { ocr: input.ocr }), top = ranked[0] || null;
+    let docTitle = top && top.score >= 30 && top.text.length >= 4 ? top.text : '';
     let infoTitle = !JUNK_TITLE.test(info.Title || '') ? (info.Title || '').trim() : '';
     let xmpTitle = !JUNK_TITLE.test(xmp.title || '') ? (xmp.title || '').trim() : '';
     let inText = (t) => t && frontText.toLowerCase().replace(/\s+/g, ' ').includes(t.toLowerCase().replace(/\s+/g, ' ').slice(0, 40));
-    if (xmpTitle && inText(xmpTitle)) set('title', xmpTitle, 'XMP dc:title (found in document text)');
-    else if (infoTitle && inText(infoTitle)) set('title', infoTitle, 'PDF document properties title (found in document text)');
-    else if (docTitle) set('title', docTitle, 'largest text on first page');
-    else if (infoTitle) set('title', infoTitle, 'PDF document properties title');
+    let words = t => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
+    // Document properties often hold the journal or a template name: they must agree with the page or be a full title
+    let trusted = t => t && inText(t) && words(t) >= 3 && !F.FURNITURE.test(t) && !(F.PERIODICAL.test(t) && words(t) < 9) && (!docTitle || top.score < 60 || sameStart(t, docTitle) || words(t) >= 6);
+    if (trusted(xmpTitle)) set('title', xmpTitle, 'XMP dc:title (found in document text)');
+    else if (trusted(infoTitle)) set('title', infoTitle, 'PDF document properties title (found in document text)');
+    else if (docTitle) set('title', docTitle, 'title block on first page');
+    else if (infoTitle && words(infoTitle) >= 3) set('title', infoTitle, 'PDF document properties title');
     if (info.Title && !fields.title?.includes(info.Title) && JUNK_TITLE.test(info.Title)) notes.push(`Ignored document-properties title "${info.Title}"`);
 
     // ---- Identifiers ----
-    let doiSource = null, doi = null;
-    if (xmp.doi) { doi = cleanDoi(xmp.doi.replace(/^doi:\s*/i, '')); doiSource = 'XMP metadata'; }
-    if (!doi) {
-      for (let l of front.filter(l => l.page === 0)) {
-        let m = l.text.match(/\b(10\.\d{4,9}\/[^\s"<>]+)/);
-        if (m) { doi = cleanDoi(m[1]); doiSource = 'first page'; break; }
-      }
-    }
+    let ids = F.identifiers(pages, input.fullText ? input.fullText.slice(0, 60000) + '\n' + input.fullText.slice(-6000) : ''), doi = null, doiSource = null;
+    if (xmp.doi) { doi = cleanDoi(xmp.doi.replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '')); doiSource = 'XMP metadata'; }
+    if (!doi && ids.doi) { doi = ids.doi; doiSource = 'front pages'; }
+    if (!doi && ids.arxiv) { doi = `10.48550/arXiv.${ids.arxiv}`; doiSource = 'arXiv number on first page'; }
     let allDois = [...new Set([...allLines.map(l => l.text).join(' ').matchAll(/\b(10\.\d{4,9}\/[^\s"<>]+)/g)].map(m => cleanDoi(m[1])))];
     if (!doi && allDois.length) notes.push(`DOI(s) found only away from the title page or in the bibliography (${allDois.slice(0, 3).join(', ')}); not used because they may identify cited works`);
+    if (ids.issn) set('ISSN', ids.issn, 'ISSN printed on front page');
 
     let isbn = xmp.isbn && isbnValid(xmp.isbn);
     if (!isbn) {
-      let m = frontText.match(/ISBN(?:-1[03])?\s*(?:\(\w+\))?\s*:?\s*([0-9Xx][0-9Xx\s‐-]{8,17}[0-9Xx])/);
-      if (m) isbn = isbnValid(m[1]);
+isbn = ids.isbns[0];
     }
     if (isbn) set('ISBN', isbn, 'ISBN printed in document (checksum valid)');
 
     // ---- Organisation / publisher / report number ----
     let publisher = null, aboutOrg = null;
     for (let l of front.slice(0, 400)) {
-      let m = l.text.match(/\b(?:published|issued)\s+by\s*:?\s+(?:the\s+)?([^.;,]{3,100})/i);
-      if (m && !publisher) publisher = { name: D.cleanName(m[1].replace(/\s+(in|on)\s+\d.*$/, '')), evidence: l.text };
+      let m = l.text.match(/\b(?:published|publisher|issued)(?:\s+by|\s*:)\s*:?\s*(?:the\s+)?(\p{Lu}[^.;,]{2,90})/iu);
+      if (m && !publisher && l.text.length < 140 && /^\p{Lu}/u.test(m[1]) && m[1].split(/\s+/).length <= 9 && !/\b(in relation|under|pursuant|shall|which|this)\b/i.test(m[1]) && (D.looksLikeOrg(m[1]) || D.parseName(m[1]).error)) publisher = { name: D.cleanName(m[1].replace(/\s+(in|on)\s+\d.*$/, '')), evidence: l.text };
       let ab = l.text.match(/^About\s+(?:the\s+)?([\p{Lu}][^.:;]{2,80})$/u);
       // "About Public Health England" in a report's front matter describes the issuing body
       let abWords = ab && ab[1].trim().split(/\s+/);
@@ -172,44 +154,47 @@ var BylinePDF = (function () {
     let copyright = null;
     for (let l of front) {
       let m = l.text.match(/(?:©|\(c\)|copyright)\s*((?:19|20)\d{2})?\s*,?\s*(?:the\s+)?([A-Z][^.;,©]{2,90}?)(?:\s*((?:19|20)\d{2}))?\s*(?:[.;,]|all rights|$)/i);
+      if (m && !/crown/i.test(m[2]) && (m[2].trim().length < 4 || sameStart(m[2], fields.title || ''))) continue;
       if (m && !/crown/i.test(m[2])) { copyright = { org: D.cleanName(m[2]), year: m[1] || m[3], evidence: l.text }; break; }
       if (m && /crown/i.test(m[2])) { copyright = { org: null, year: m[1] || m[3], evidence: l.text }; break; }
     }
 
     // ---- Authors ----
     let creators = [], authorSource = null;
-    let labelRe = /^(?:report\s+)?(?:authors?|written\s+by|prepared\s+by|produced\s+by|compiled\s+by|authored\s+by|by)\s*[:\-–]?\s*(.*)$/i;
+    let labelRe = /^(?:report\s+)?(authors?(?:\(s\))?|written\s+by|prepared\s+by|produced\s+by|compiled\s+by|authored\s+by|by|autor(?:es)?|penulis|oleh)(?:\s*[:\-–]\s*|\s+|$)(.*)$/i;
     for (let i = 0; i < front.length && !creators.length; i++) {
       let m = front[i].text.match(labelRe);
       if (!m || front[i].text.length > 220) continue;
-      let rest = m[1] || (front[i + 1] && front[i + 1].text) || '';
-      let people = namesFromLine(rest);
-      if (people) { creators = people; authorSource = { source: 'authorship statement in document', evidence: front[i].text + (m[1] ? '' : ' ' + rest) }; break; }
+      let bare = /^(by|oleh)$/i.test(m[1]), rest = m[2] || (front[i + 1] && front[i + 1].text) || '';
+      let people = F.nameLine(rest.replace(/\s+(?:in|on)\s+(?:\p{L}+\s+)?\d.*$/u, ''));
+      if (people && (!bare || front[i].page < 2)) { creators = [...people]; authorSource = { source: 'authorship statement in document', evidence: front[i].text + (m[2] ? '' : ' ' + rest) }; break; }
+      if (bare || rest.split(/\s+/).length > 12) continue; // "by the careful selection of …" is running text
       let p = D.parseName(rest.replace(/\s+(?:for|on behalf of)\s+.*$/i, ''));
       if (!p.error && p.org) { creators = [{ creatorType: 'author', name: p.name }]; authorSource = { source: 'authorship statement in document (organisation)', evidence: front[i].text }; }
+    }
+    let infoAuthor = [info.Author || '', ...(xmp.creators || [])].join(' ');
+    if (!creators.length || creators.length === 1) {
+      let block = ranked.length && F.authors(pages, ranked.find(t => fields.title && sameStart(t.text, fields.title)) || top, { info: infoAuthor, fullText: input.fullText || frontText });
+      // One unsupported pair of capitalised words may be a place or a heading
+      if (block && (block.support >= 1 || (input.ocr && block.creators.length > 1)) && block.creators.length > creators.length) { creators = block.creators; authorSource = { source: 'author line by the title', evidence: block.evidence }; }
+      else if (block && !creators.length) notes.push(`"${block.evidence.slice(0, 80)}" looks like a name but nothing else in the document supports it; not used`);
     }
     if (!creators.length && xmp.creators && xmp.creators.length) {
       let parsed = xmp.creators.map(c => D.parseName(c)).filter(p => !p.error)
         .map(p => p.name ? { creatorType: 'author', name: p.name } : { creatorType: 'author', firstName: p.firstName, lastName: p.lastName });
+      parsed = parsed.filter(c => c.lastName || D.looksLikeOrg(c.name));
       let verified = parsed.filter(c => textHas(frontText, c));
       if (verified.length && verified.length === parsed.length) { creators = verified; authorSource = { source: 'XMP dc:creator (names found in document text)', evidence: xmp.creators.join('; ') }; }
       else if (parsed.length) notes.push(`XMP creator "${xmp.creators.join('; ')}" not found in document text; not used`);
     }
-    if (!creators.length && titleLines.length) {
-      let start = page1.findIndex(l => l.text === titleLines[titleLines.length - 1]);
-      for (let l of page1.slice(start + 1, start + 5)) {
-        let people = namesFromLine(l.text);
-        if (people) { creators = people; authorSource = { source: 'author line below title', evidence: l.text }; break; }
-      }
-    }
     if (info.Author) {
       let p = D.parseName(info.Author);
       let c = !p.error && (p.name ? { creatorType: 'author', name: p.name } : { creatorType: 'author', firstName: p.firstName, lastName: p.lastName });
-      let ok = c && !p.single && textHas(frontText, c);
+      let ok = c && !p.single && (c.name ? c.name.length > 3 : c.lastName.length > 2) && textHas(frontText, c);
       if (ok && !creators.length) { creators = [c]; authorSource = { source: 'PDF document properties author (found in document text)', evidence: info.Author }; }
       else if (!ok) notes.push(`Ignored document-properties author "${info.Author}" (${p.error || (p.single ? 'single word, probably an account name' : 'not found in document text')})`);
     }
-    let issuer = publisher || aboutOrg || (copyright && copyright.org && D.looksLikeOrg(copyright.org) ? { name: copyright.org, evidence: copyright.evidence } : null);
+    let issuer = publisher || aboutOrg || (copyright && copyright.org && D.looksLikeOrg(copyright.org) ? { name: copyright.org, evidence: copyright.evidence } : null) || F.issuer(pages, input.fullText);
     if (!creators.length && issuer && input.corporateFallback !== false) {
       creators = [{ creatorType: 'author', name: issuer.name }];
       authorSource = { source: 'issuing organisation named in document (no individual author credited)', evidence: issuer.evidence };
@@ -248,6 +233,7 @@ var BylinePDF = (function () {
     for (let k of ['CreationDate', 'ModDate']) {
       if (info[k]) notes.push(`File ${k} ${String(info[k]).slice(2, 10)} ignored: file timestamps record when the PDF was made or scanned, not publication`);
     }
+    for (let c of F.dates(pages, { now: input.now })) if (!dateCands.some(o => D.formatDate(o.date) === D.formatDate(c.date) && o.score >= c.score)) dateCands.push(c);
     dateCands.sort((a, b) => b.score - a.score);
     let best = dateCands[0] || null;
     // Among labelled publication dates, the earliest is the original publication.
@@ -299,7 +285,9 @@ var BylinePDF = (function () {
     return {
       hasText: true, itemType, fields, creators, authorSource, prov, reasons, notes,
       doi: doi ? { value: doi, source: doiSource } : null,
-      title: fields.title || ''
+      title: fields.title || '',
+      titleOptions: [...new Set([fields.title, ...ranked.filter(t => t.score >= 20).slice(0, 3).map(t => t.text), xmpTitle, infoTitle].filter(t => t && t.length > 9))].slice(0, 4),
+      frontText: pages.slice(0, 2).flat().map(l => l.text).join('\n').slice(0, 12000), arxiv: ids.arxiv || null, isbns: ids.isbns, pageCount: input.totalPages || pages.length
     };
   }
 

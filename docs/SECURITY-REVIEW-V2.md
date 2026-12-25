@@ -14,7 +14,7 @@ A review of the version 2 code by its author (an AI assistant, Claude). It is no
 | Private details in reports | Query values, e-mail addresses and secrets removed; private pages leave no address or text | Unit test; real Zotero |
 | Wrong record attached to a document | A title match alone is refused; author, or journal and year, must match | Unit tests; benchmark |
 | Overwriting the user's data | Only empty fields, re-checked in the same transaction as the write | Real Zotero |
-| Overloading a site | One request at a time per host with a pause; no immediate retries | Unit test; real Zotero |
+| Overloading a site | One request at a time per host with a pause; web pages are not retried at once; a registry that answers "too many requests" is asked once more after 3 seconds | Unit test; real Zotero |
 
 ## What changed for privacy
 

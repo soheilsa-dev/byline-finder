@@ -7,7 +7,7 @@ Date: 25 December 2026. XPI tested: `build/byline-finder-2.0.0.xpi` (SHA-256 in 
 | Module tests (`node --test test/*.test.mjs`) | 70 of 70; 96% of lines in the tested modules. The Zotero-only files (`engine`, `net`, `pane`, `pdfread`, `ocr`) are covered by the tests below, not by this figure |
 | The scenarios from version 1 (`test/e2e.mjs`) | 12 of 12 |
 | The same data after a restart | 5 of 5 |
-| New in version 2 (`test/e2e-v2.mjs`): PDF found online with link, undo, search switch, deep recovery, reports, parallel work, private address, menu, settings page | 11 of 11 |
+| New in version 2 (`test/e2e-v2.mjs`): PDF found online with link, undo, search switch, deep recovery, reports, parallel work, private address, menu, settings page, and no request at all with the live and archive switches off | 14 of 14 |
 | Network (`test/net-check.mjs`): no cookies, redirects checked, no hammering, local addresses refused | 5 of 5 |
 | Real Crossref, OpenAlex and DataCite queries (`test/live-check.mjs`) | Passed; OpenAlex answered "daily limit reached", which the plugin handles |
 | Upgrade from 0.1.2 in place, and undo of a change made by 0.1.2 | Passed |

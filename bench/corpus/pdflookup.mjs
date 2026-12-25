@@ -5,7 +5,10 @@ const require = createRequire(import.meta.url), [dir, v1dir, want = 'dev'] = pro
 const read = f => JSON.parse(readFileSync(f, 'utf8')), cache = `${dir}/api`; mkdirSync(cache, { recursive: true });
 const X2 = require('../../addon/content/pdfmeta.js'), LK = require('../../addon/content/lookup.js'), X1 = require(resolve(v1dir, 'content/pdfmeta.js')), E1 = require(resolve(v1dir, 'content/extract.js'));
 let live = 0; const gates = {};
+// --no-openalex: as for a user whose free OpenAlex allowance is used up
+const noOpenAlex = process.argv.includes('--no-openalex');
 async function fetchJSON(u) {
+  if (noOpenAlex && u.includes('api.openalex.org')) throw Object.assign(new Error('HTTP 429'), { status: 429 });
   const f = `${cache}/${createHash('sha1').update(u).digest('hex')}.json`; if (existsSync(f)) { const c = read(f); if (c.status !== 200) throw Object.assign(new Error('HTTP ' + c.status), { status: c.status }); return c.body; }
   const h = new URL(u).host; await (gates[h] = (gates[h] || Promise.resolve()).then(() => new Promise(r => setTimeout(r, h === 'api.crossref.org' ? 1050 : 150)))); live++;
   let r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (r.status === 429) { await new Promise(s => setTimeout(s, 3000)); r = await fetch(u); }
@@ -27,7 +30,7 @@ await Promise.all(Array.from({ length: 6 }, async () => { while (i < ids.length)
   const rec = v2.record, f2 = a2.fields, w2 = rec ? { title: rec.title, authors: nm(rec.creators.length ? rec.creators : a2.creators), date: rec.date || f2.date, publisher: rec.container || rec.publisher || pub(f2), doi: rec.doi } : a2.hasText && a2.titleSure && f2.title && (a2.creators.length || f2.date) ? { title: f2.title, authors: nm(a2.creators), date: f2.date, publisher: pub(f2), doi: a2.doi?.value } : null;
   out[id] = { w1, w2, v1, v2: v2.record && { doi: v2.record.doi, title: v2.record.title, date: v2.record.date, creators: v2.record.creators, publisher: v2.record.publisher, container: v2.record.container, how: v2.how, why: v2.why }, a2: { title: a2.fields.title, opts: a2.titleOptions, date: a2.fields.date, creators: a2.creators.map(c => c.lastName || c.name) }, rejected: v2.rejected?.slice(0, 4) };
 } }));
-writeFileSync(`${dir}/pdf-lookup-${want}.json`, JSON.stringify(out, null, 1));
+writeFileSync(`${dir}/pdf-lookup-${want}${noOpenAlex ? '-nooa' : ''}.json`, JSON.stringify(out, null, 1));
 const n = s => String(s || '').replace(/<[^>]+>/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), judge = (id, r) => { const s = scholar.get(id); if (!r) return 'not found'; if (!s) return 'check'; if ((r.doi || '').toLowerCase() === s.doi.toLowerCase()) return 'right'; const a = n(r.title), b = n(s.title); return a && b && (a.includes(b.slice(0, 40)) || b.includes(a.slice(0, 40))) ? 'right (other copy)' : 'check'; };
 for (const v of ['v1', 'v2']) { const c = {}; for (const id of ids) if (scholar.has(id) && out[id]) { const j = judge(id, out[id][v]); c[j] = (c[j] || 0) + 1; } console.log(v, 'papers', c, '| other PDFs identified', ids.filter(id => !scholar.has(id) && out[id]?.[v]).length); }
 for (const [id, o] of Object.entries(out)) { const j = judge(id, o.v2); if (j === 'check' || (show && j === 'not found' && scholar.has(id))) console.log(j, id, '| truth', (scholar.get(id)?.title || '-').slice(0, 60), '| got', o.v2 ? `${o.v2.doi} ${o.v2.title.slice(0, 60)} [${o.v2.how}: ${o.v2.why.join(', ')}]` : `none; query ${o.a2.opts?.[0]?.slice(0, 60)}; ${o.rejected?.map(r => r.reason + ' ~' + (r.title || '').slice(0, 30)).slice(0, 2).join(' / ')}`); }

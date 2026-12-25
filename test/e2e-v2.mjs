@@ -33,6 +33,13 @@ const most = await zeval(`let B = Zotero.BylineFinder, m = 0; for (let k of ${JS
 const recs = []; for (const x of keys) recs.push(await wait(x));
 check('items are worked on in parallel and all finish', most.m >= 3 && recs.slice(0, 3).every(r => r.rec.changes.length), { most, s: recs.map(r => [r.rec.status, r.date]) });
 check('private address: not contacted, hidden in the report', !(await zeval('return Zotero.BylineFinder.__asked')).some(u => /192\.168/.test(u)) && !/192\.168|token|abc/.test(JSON.stringify(recs[3].diag)), recs[3].diag);
+check('control: page requests are seen by this test', (await zeval('return Zotero.BylineFinder.__asked')).some(u => /nhs\.uk|gov\.uk/.test(u)), await zeval('return Zotero.BylineFinder.__asked.length'));
+// Switches off: nothing leaves the computer
+await zeval(`for (let p of ['useLive', 'useWayback']) Zotero.Prefs.set('extensions.bylinefinder.' + p, false, true); Zotero.BylineFinder.__asked = []; return 1;`);
+const off = await web('NHS entitlements: migrant health guide', 'https://www.gov.uk/guidance/nhs-entitlements-migrant-health-guide'); await run(off); await run(pdf); await wait(off); await wait(pdf); await run(off, '{ manual: true, deep: true }'); await wait(off);
+const silent = await zeval(`for (let p of ['useLive', 'useWayback']) Zotero.Prefs.set('extensions.bylinefinder.' + p, true, true); return Zotero.BylineFinder.__asked;`);
+check('with live and archive off, no request is made (webpage, deep recovery, PDF)', silent.length === 0, silent);
+await run(pdf); await wait(pdf); check('control: with them on, the same PDF is looked up', (await zeval('return Zotero.BylineFinder.__asked')).some(u => /api\.crossref\.org/.test(u)), await zeval('return Zotero.BylineFinder.__asked'));
 // 5. Menu and settings
 const ui = await zeval(`let w = Zotero.getMainWindow(), d = w.document, pop = d.getElementById('zotero-itemmenu'); await w.ZoteroPane.selectItem(Zotero.Items.getByLibraryAndKey(1, '${k}').id); await Zotero.Promise.delay(800); await w.ZoteroPane.onItemsContextMenuOpen(new w.MouseEvent('contextmenu', { screenX: 300, screenY: 300 }), 300, 300); await Zotero.Promise.delay(1000);
   let sub = pop.querySelector('menu[data-l10n-id="bylinefinder-menu"]'); if (sub) { sub.menupopup.openPopup(sub, 'end_before', 0, 0); await Zotero.Promise.delay(1000); } let m = sub ? [...sub.querySelectorAll('menuitem')].map(x => x.getAttribute('label')) : []; pop.hidePopup();

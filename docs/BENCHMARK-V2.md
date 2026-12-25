@@ -41,6 +41,8 @@ The unseen pages are two sets:
 - Website title precision is slightly lower (97.0% against 97.7%), because it fills in many more.
 - On challenging pages, author precision is lower (76.3% against 80.6%).
 - Of 66 error or moved pages, v2 filled in an author or date on 4, v1 on 2.
+- On unseen papers in PDF, date precision is lower (90% against 100%) and so is title precision (82% against 88%), because v2 fills in many more.
+- For reports and other PDFs without a public record, v2 creates fewer items (16 against 18 unseen, 18 against 29 in development), because it leaves out those with an unclear title.
 
 ## PDFs
 
@@ -63,7 +65,7 @@ The unseen PDFs were scored three times, and the table shows the last run:
 2. Second run: 13 papers identified, 106 fields correct, 25 wrong or partly right.
 3. Testing inside Zotero then showed that Crossref had refused every title search because of one invalid field name, so only OpenAlex had been answering. After that fix: the numbers above.
 
-OpenAlex now gives users without an account only a small free daily allowance, and it had run out before the last run. Its answers from the earlier runs were reused; new questions went to Crossref and DataCite.
+OpenAlex now gives users without an account only a small free daily allowance, and it had run out before the last run. Its answers from the earlier runs were reused. A check with OpenAlex blocked completely gave the same picture: 18 papers identified, 122 fields correct. The result does not depend on it.
 
 ## Limits of this benchmark
 

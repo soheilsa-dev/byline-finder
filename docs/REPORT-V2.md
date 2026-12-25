@@ -12,7 +12,7 @@ On 296 webpages never used for tuning, version 2 makes **57% fewer errors** than
 | Fields filled correctly | 77 | **121** |
 | Fields wrong or partly right | 33 | **22** |
 
-Works best on papers registered in Crossref, DataCite or OpenAlex. Weak on government forms, tables, posters and slides, whose "title" is unclear. There the plugin often makes no item and shows what it found instead.
+Works best on papers registered in Crossref, DataCite or OpenAlex. When it fills in a paper's date it is right 90% of the time (v1: 100%, but on fewer papers). Weak on government forms, tables, posters and slides, whose "title" is unclear. There the plugin often makes no item and shows what it found instead.
 
 ### Various websites (236 pages from less-known sites)
 

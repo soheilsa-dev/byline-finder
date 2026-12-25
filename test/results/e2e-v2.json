@@ -38,6 +38,18 @@
    "ok": true
   },
   {
+   "name": "control: page requests are seen by this test",
+   "ok": true
+  },
+  {
+   "name": "with live and archive off, no request is made (webpage, deep recovery, PDF)",
+   "ok": true
+  },
+  {
+   "name": "control: with them on, the same PDF is looked up",
+   "ok": true
+  },
+  {
    "name": "menu has Deep Webpage Recovery and Save Report",
    "ok": true
   },

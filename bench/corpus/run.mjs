@@ -12,7 +12,7 @@ function decode(buf, contentType) {
   const cs = (/charset=["']?([\w-]+)/i.exec(contentType) || /<meta[^>]+charset=["']?([\w-]+)/i.exec(head) || [])[1] || 'utf-8';
   try { return new TextDecoder(cs).decode(buf); } catch { return new TextDecoder().decode(buf); }
 }
-const nameOf = c => (c.name || [c.firstName, c.lastName].filter(Boolean).join(' '));
+const nameOf = c => (c.name || (/[\p{Script=Hangul}\p{Script=Han}]/u.test(c.lastName) ? c.lastName + c.firstName : [c.firstName, c.lastName].filter(Boolean).join(' ')));
 
 if (!isMainThread) {
   const { dir, addon, pages } = workerData;

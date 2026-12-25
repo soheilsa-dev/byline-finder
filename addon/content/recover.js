@@ -40,18 +40,19 @@ var BylineRecover = (function () {
     candidates.forEach(c => { if (c.field === 'date' && typeof c.value === 'string') c.order = ctx.order; });
 
     let classification = P.classify(doc, { url, meta, ldTypes: ctx.ldTypes, main, h1 });
-    return decide(candidates, { host: P.hostOf(url), docTitle, h1: P.text(h1), classification, corporateFallback, now, notes, headText: R.key(ctx.headZone.head.concat(ctx.headZone.above).filter(l => l.t.length < 260).map(l => l.t).join(' ')) });
+    return decide(candidates, { url, host: P.hostOf(url), docTitle, h1: P.text(h1), classification, corporateFallback, now, notes, headText: R.key(ctx.headZone.head.concat(ctx.headZone.above).filter(l => l.t.length < 260).map(l => l.t).join(' ')) });
   }
 
-  function decide(candidates, { host, docTitle, h1, classification, corporateFallback, now, notes, headText }) {
+  function decide(candidates, { url, host, docTitle, h1, classification, corporateFallback, now, notes, headText }) {
     let publisher = R.resolvePublisher(candidates);
     let container = R.resolvePlain(candidates, 'container');
     if (publisher && publisher.score >= 70) candidates.push({ field: 'site', role: 'site', value: publisher.value, source: publisher.source, confidence: 60 });
     let site = R.resolveSite(candidates, { host, h1 });
     let siteNames = [site && site.value, publisher && publisher.value, ...candidates.filter(c => c.field === 'site' && !c.rejected && c.confidence >= 74).map(c => c.value)].filter(Boolean);
-    let listing = classification.type === 'Listing page' && classification.confidence >= 56, reference = /Reference|General/.test(classification.type);
+    let home = /^https?:\/\/[^/]+\/?$/.test(url || '');
+    let listing = classification.type === 'Listing page' && classification.confidence >= 56 || home, reference = /Reference|General/.test(classification.type);
     let a = R.resolveAuthor(candidates, { siteNames, publisher, site, host, corporateFallback, notes, listing, headText });
-    let d = R.resolveDate(candidates, { now, listing, reference });
+    let d = R.resolveDate(candidates, { now, listing, reference, general: /Reference|General|Unknown/.test(classification.type) });
     let lang = R.resolvePlain(candidates, 'language');
     return {
       rejectedPage: null, classification, candidates, notes,

@@ -92,7 +92,7 @@ var BylineResolve = (function () {
 
   const PREC = { year: 0, month: 1, day: 2 };
 
-  function resolveDate(cands, { now, listing = false, minYear = 1900, reference = false } = {}) {
+  function resolveDate(cands, { now, listing = false, minYear = 1900, reference = false, general = false } = {}) {
     let list = cands.filter(c => c.field === 'date');
     for (let c of list) {
       c.date = c.value && c.value.y ? c.value : D.parseDate(c.value, { now, order: c.order });
@@ -105,6 +105,7 @@ var BylineResolve = (function () {
       if (c.role === 'created' && !pub.some(o => o !== c && D.consistent(o.date, c.date))) c.confidence -= 6;
       if (/dateline|under the headline|unlabelled/.test(c.source) && isMod(c) && pub.some(o => !o.visible && o.text !== c.text && o.confidence >= 70)) reject(c, 'same as the modification date');
       if (reference && /dateline/.test(c.source) && c.date.y < 1995) reject(c, 'date of an event, page is younger');
+      if (general && /dateline|unlabelled/.test(c.source) && (c.extra === undefined || c.extra > 0) && !pub.some(o => o !== c && !o.visible && D.consistent(o.date, c.date))) reject(c, 'a date in passing on a page that is not an article');
       if (c.role === 'generic' && isMod(c)) reject(c, 'same as the modification date');
       if (c.role === 'page' && (reference || listing)) reject(c, 'date of the web page record, not of the content');
       if (listing && !/first|"published"/.test(c.role + c.source) && c.confidence < 86) reject(c, 'listing page: dates belong to the listed items');
@@ -160,10 +161,13 @@ var BylineResolve = (function () {
   function resolveSite(cands, { host = '', titles = [], h1 = '' } = {}) {
     let list = cands.filter(c => c.field === 'site');
     for (let c of list) {
-      let v = c.value = String(c.value || '').replace(/\s+/g, ' ').replace(/^[\s|–—:-]+|[\s|–—:,-]+$/g, '').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").trim();
+      let v = c.value = String(c.value || '').replace(/\s+/g, ' ').replace(/^[\s|–—:-]+|[\s|–—:,-]+$/g, '').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'")
+        .replace(/\s*[-–|]?\s*(?:https?:\/\/)?www\.[\w.-]+\/?$/i, '').replace(/\s*[-–|:]\s*(?:the\s+)?official (?:web)?site$/i, '').trim();
+      let parts = v.split(/\s*[|｜]\s*/).filter(Boolean);
+      if (parts.length > 1) v = c.value = parts.reduce((a, b) => (hostFit(b, host) > hostFit(a, host) ? b : a));
       if (V.GENERIC.test(v) || v.length < 2) reject(c, 'generic word, not a site name');
       else if (v.length > LONG_SITE || v.split(' ').length > 9) reject(c, 'too long for a site name');
-      else if (/^https?:|\/|^@/.test(v)) reject(c, 'address or account, not a name');
+      else if (/^https?:|^[/@#]|\w\/.*\/|\.\w+\/|^www\./.test(v)) reject(c, 'address or account, not a name');
       else if (h1 && c.source !== 'og:site_name meta tag' && P.titleSimilarity(v, h1) > 0.85) reject(c, "this page's title");
       else if (D.findDates(v, { allowYearOnly: false }).length) reject(c, 'contains a date');
     }

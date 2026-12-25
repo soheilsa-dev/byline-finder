@@ -173,7 +173,7 @@ var BylineDates = (function () {
   // Words that are also surnames or first names (Court, Press, Care, Grant, Royal …): organisation only next to a function word or in 3+ words.
   const SOFT_ORG = /\b(service|board|school|trust|centre|center|group|union|court|desk|press|news|media|unit|program|initiative|world|national|international|royal|federal|county|executive|support|research|care|aid|action|relief|rescue|who|nice|ons|digital|online|tv|radio|club|church|party|bank)\b/gi;
   const ORG_OTHER = /(編集部|取材班|新聞|通信社|放送|報社|新闻|出版社|株式会社|協会|大学|委員会|编辑部|기자단|뉴스|신문|방송|일보|خبرگزاری|پایگاه|روزنامه|سازمان|وزارت|دانشگاه|گروه|رادیو|شبکه|قناة|جريدة|صحيفة|وكالة|مؤسسة|редакция|агентство|министерство|университет|газета|служба)/iu;
-  const JUNK_NAMES = /^(admin|administrator|assistenza admin|site admin|user|webmaster|web master|guest|guest (author|writer|contributor)|unknown|author unknown|unknown author|no author|not available|anonymous|anon|editor|author|authors|root|staff writer|contributor|contributors|system|default|test|owner|null|undefined|none|n\/?a|microsoft office user|windows user|view all posts|see full bio|read more|more|about|multiple authors|various( authors)?|see author.*|contact|media contacts?|copyright|share|follow|\[?null\]?|name)$/i;
+  const JUNK_NAMES = /^(admin|administrator|assistenza admin|site admin|user|webmaster|web master|guest|guest (author|writer|contributor)|unknown|author unknown|unknown author|no author|not available|anonymous|anon|editor|author|authors|root|staff writer|contributor|contributors|system|default|test|owner|null|undefined|none|n\/?a|microsoft office user|windows user|view all posts|see full bio|read more|more|about|add us.*|follow us.*|multiple authors|various( authors)?|see author.*|contact|media contacts?|copyright|share|follow|\[?null\]?|name)$/i;
   const NOT_NAME = /\b(january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|updated|published|posted|minutes?|read|views?|comments?|photo\w*|image|video|copyright|subscribe|sign|click|newsletter|webspace|web ?design|contact|cookies?|login|privacy|courtesy|redistribution|lines|watch|url|permanent\w*|publication|publi[eé]e?|label|information|full show|letters|related|section|latest|breaking|live|follow|edition|download|credit)\b/i;
   const ROLE_WORDS = '(?:\\p{L}+\\s+){0,3}(?:correspondent|editor|reporter|writer|journalist|contributor|columnist|analyst|producer|author|director|manager|officer|chief|critic|blogger|fellow|expert|founder|publisher|rédacteur|redakteurin|redakteur|redactor|giornalista|direttore|muhabir|editör|korrespondent|obozrevatel|корреспондент|редактор|журналист)';
 
@@ -194,7 +194,7 @@ var BylineDates = (function () {
       .replace(/\s*[(（][^)）]*[)）]\s*$/u, '')
       .replace(/\s+(?:in|à|en|aus|da)\s+\p{Lu}[\p{L}.'’-]+(?:[\s,]+\p{Lu}[\p{L}.'’-]+){0,3}$/u, '')
       .replace(new RegExp(`\\s*[,|/–—]\\s*${ROLE_WORDS}\\b.*$`, 'iu'), '')
-      .replace(/\s*(?:기자|특파원|記者|记者|氏)$/u, '').replace(/^(?:記者|记者|文|作者|編集部：|編集部:|記者:|記者：|기자|بقلم|كتب|نویسنده|گزارش)\s*[:：]?\s*(?=\S)/u, '')
+      .replace(/\s*(?:기자|특파원|記者|记者|氏)$/u, '').replace(/^(?:本報記者|本报记者|本報|本报|記者|记者|文|作者|編集部：|編集部:|記者:|記者：|기자|بقلم|كتب|نویسنده|گزارش)\s*[:：]?\s*(?=\S)/u, '')
       .replace(/^(?:reporter|editor|autor|auteur|author|text)\s*:\s*/i, '')
       .replace(/\s+(?:روزنامه.?نگار|خبرنگار|نویسنده|صحفي|كاتب).*$/u, '')
       .replace(/^(\p{L}[\p{L}.'’-]+(?:\s+\p{L}[\p{L}.'’-]*){1,2})\s+(?:senior|vice|deputy|associate|assistant|principal|managing|executive|staff|chief|head|special|contributing)\s+\p{L}.*$/iu, '$1')
@@ -298,6 +298,8 @@ var BylineDates = (function () {
     if (/;/.test(s.replace(/&#?\w+;/g, ''))) return s.split(/\s*;\s*/).filter(Boolean);
     // one organisation ("Department for Health and Social Care") is not a list of people
     if (/^(the\s+)?(department|ministry|office|bureau|institute|centre|center|society|association|board|committee|council)\b/i.test(s) && !/[,;]/.test(s)) return [s];
+    // "Victoria & Albert Museum", "Direction de la Recherche et du Développement": one body, not two people
+    if (!/[,;|]/.test(s) && looksLikeOrg(s) && s.split(/\s+(?:and|und|et|y|e|&)\s+/i).some(p => { let n = parseName(p); return n.org ? false : !(n.firstName && n.lastName); })) return [s];
     let parts = s.split(/\s*(?:[,、，|]|(?<!\p{L})(?:and|und|et|y|e|ve|and|و|и|och|og|en|with)(?!\p{L})(?=\s+\p{Lu}|\s+[\p{Script=Arabic}\p{Script=Hebrew}])|&(?!\w+;))\s*/iu).filter(Boolean);
     // "García y Vega" / "Costa e Silva": single words around a link word are one surname
     if (parts.length === 2 && /\s(y|e)\s/.test(s) && parts[1].split(' ').length === 1 && !/,/.test(s)) return [s];

@@ -21,7 +21,7 @@ var BylineVisible = (function () {
     ['accessed', rx('accessed|retrieved|viewed|downloaded|printed|abgerufen|consulté\\p{L}*|archived|captured')],
     ['copyright', /©|\bcopyright\b|\(c\)/i],
     ['meeting', rx('meeting|agenda|held\\s+on|minutes')],
-    ['event', rx('event|webinar|deadline|closing|closes|opens|starts?|ends?|born|died|birth|death|geboren|gestorben|founded|established|joined|member since|expires|kick-?off|when|air(?:ed|s)?|recorded|photo|photograph(?:ed)?|taken|filed|season|arrested|launched|opened')],
+    ['event', rx('event|webinar|deadline|closing|closes|opens|starts?|ends?|born|died|birth|death|geboren|gestorben|geburtsdatum|(?:fecha de )?nacimiento|né[e]? le|naissance|nascita|nato il|nascimento|geboortedatum|doğum(?: tarihi)?|родил\\p{L}*|дата рождения|تولد|متولد|الميلاد|founded|established|joined|member since|expires|kick-?off|when|air(?:ed|s)?|recorded|photo|photograph(?:ed)?|taken|filed|season|arrested|launched|opened')],
     ['received', rx('received|accepted|submitted')]
   ];
   const WEEKDAY = /(?<!\p{L})(mon|tue|tues|wed|wednes|thu|thur|thurs|fri|sat|satur|sun)(day)?\.?(?!\p{L})|(?<!\p{L})(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lunes|martes|miércoles|jueves|viernes|sábado|domingo|segunda|terça|quarta|quinta|sexta|(segunda|terça|quarta|quinta|sexta)-feira|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar|mo|di|mi|do|fr|sa|so|شنبه|یکشنبه|دوشنبه|سه.?شنبه|چهارشنبه|پنج.?شنبه|جمعه|الأحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)(?!\p{L})\.?|[(（][日月火水木金土一二三四五六월화수목금토일][)）]|(星期|週|周|曜日)[日一二三四五六]?|[월화수목금토일]요일/giu;
@@ -43,12 +43,12 @@ var BylineVisible = (function () {
 
   // ---------------- people ----------------
 
-  const BY_ANY = /^(?:(?:written|words|story|text|reporting|reported|authored|article|post(?:ed)?|report|analysis|opinion|interview|review|compiled|contributed)\s+by|by|authors?|auteurs?|autor(?:a|es|en|in)?|autore|écrit par|publié par|escrito por|yazar|yazan|haber|muhabir|автор(?:ы)?|текст|بقلم|كتبت?|نویسنده|نویسندگان|نوشته|به قلم|گزارش|خبرنگار|מאת|文\/|文・|文|作者|記者|记者|撰文|執筆者?|著者|取材・文|ライター|글|글쓴이|기자)\s*[:：／/]?\s*(?=\S)/iu;
+  const BY_ANY = /^(?:(?:written|words|story|text|reporting|reported|authored|article|post(?:ed)?|report|analysis|opinion|interview|review|compiled|contributed)\s+by|by|authors?|auteurs?|autor(?:a|es|en|in)?|autore|écrit par|publié par|escrito por|yazar|yazan|haber|muhabir|автор(?:ы)?|текст|بقلم|كتبت?|نویسنده|نویسندگان|نوشته|به قلم|گزارش|خبرنگار|מאת|(?:par|por|von|di|door|av|af)(?=\s*:)|文\/|文・|文|作者|記者|记者|撰文|執筆者?|著者|取材・文|ライター|글|글쓴이|기자)(?:(?<=[\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}・／/])|(?![\p{L}\p{N}]))\s*[:：／/]?\s*(?=\S)/iu;
   const BY_LANG = { de: /^von\s+/i, fr: /^par\s*:?\s+/i, es: /^por\s*:?\s+/i, pt: /^por\s*:?\s+/i, it: /^di\s+/i, nl: /^door\s*:?\s+/i, sv: /^av\s*:?\s+/i, no: /^av\s*:?\s+/i, nb: /^av\s*:?\s+/i, da: /^af\s*:?\s+/i, pl: /^(?:przez|oprac\.?)\s*:?\s+/i, ro: /^de\s+/i, ca: /^per\s+/i };
   const NOT_BYLINE = /(?:reviewed|fact[- ]?checked|edited|illustrat\w*|photo\w*|image|picture|video|translated|music|lyrics|sponsored|powered|designed|developed|presented|produced)\s+by\b/i;
   const PERSON_ELEMENT = /(^|[\s_-])(by-?line\w*|author\w*|(\w+-)?byline|writer\w*|reporter\w*|journalist\w*|redactor\w*|autor\w*|auteur\w*|yazar\w*|contributor\w*|vcard|posted-by|entry-author|post-author|article-author|c-byline|signature|firma)([\s_-]|$)|(article|post|story|entry|news|content)_*(author|byline|writer)/i;
 
-  const ROLE = /\b(correspondent|editor|reporter|writer|journalist|contributor|columnist|analyst|professor|lecturer|director|manager|president|officer|fellow|producer|chief|head of|founder|associate)\b/i;
+  const ROLE = /\b(correspondent|editor|reporter|writer|journalist|contributor|columnist|analyst|professor|lecturer|director|manager|president|officer|fellow|producer|chief|head of|founder|associate|strategist|specialist|consultant|engineer|researcher|scientist|lead|economist|attorney|partner|intern|photographer)\b/i;
 
   /** Names in a byline such as "By Jane Doe and John Smith, Health reporter | 3 May 2021". */
   function bylineNames(s, { lang = '', now } = {}) {
@@ -69,10 +69,13 @@ var BylineVisible = (function () {
   /** Lines around the headline, before the first long paragraph: where bylines and datelines live. */
   function headLines(ctx) {
     let all = ctx.lines, i = ctx.h1 ? all.findIndex(l => l.el === ctx.h1 || ctx.h1.contains(l.el)) : -1;
-    if (i < 0) i = ctx.h1 ? all.findIndex(l => l.t === P.text(ctx.h1)) : 0;
+    if (i < 0) i = ctx.h1 ? all.findIndex(l => l.t === P.text(ctx.h1)) : -1;
+    // No usable <h1>: the line that repeats the page title is the headline
+    let line = false;
+    if (i < 0) { i = all.findIndex(l => l.t.length > 8 && l.t.length < 300 && P.words(l.t).length > 2 && ctx.titles.some(t => P.titleSimilarity(t, l.t) >= 0.8)); line = i >= 0; }
     if (i < 0) i = 0;
     let head = [], longSeen = 0;
-    for (let k = i + (ctx.h1 ? 1 : 0); k < all.length && head.length < 16 && longSeen < 2; k++) {
+    for (let k = i + (ctx.h1 || line ? 1 : 0); k < all.length && head.length < 16 && longSeen < 2; k++) {
       if (all[k].t.length > P.LONG_TEXT) { longSeen++; if (longSeen > 1) break; }
       head.push({ ...all[k], pos: head.length + 1, long: all[k].t.length > P.LONG_TEXT, afterLong: longSeen > 0 });
     }
@@ -223,9 +226,10 @@ var BylineVisible = (function () {
         let label = labelBefore(D.latinDigits(l).slice(end, f.index)); end = f.index + f.raw.length;
         if (!label && /^\s*[（(]?(公開|投稿|掲載|発表|发布|發布|입력|published|yayınlandı)/iu.test(l.slice(end, end + 16))) label = 'published';
         if (!label && /^\s*[（(]?(更新|updated|수정)/iu.test(l.slice(end, end + 12))) label = 'modified';
+        if (!label && f.precision === 'day' && l.length < 120 && /(?:posted|submitted|published|added|written)\s+by\s+.{2,50}\s+on\s+(?:\p{L}+,\s*)?$/iu.test(l.slice(0, f.index))) label = 'published';
         if (!label) continue;
         let pub = label === 'first' || label === 'published';
-        if (label === 'released') { add({ field: 'date', role: 'published', visible: true, value: f, source: 'visible "released" label', evidence: l, confidence: 72 }); continue; }
+        if (label === 'released') { add({ field: 'date', role: 'published', visible: true, value: f, source: 'visible "released" label', evidence: l, confidence: 50 }); continue; }
         add({ field: 'date', role: label, visible: true, near: headText.has(l), value: f, source: `visible "${label === 'first' ? 'first published' : label}" label`, evidence: l, confidence: label === 'first' ? 96 : pub ? 88 : 80 });
       }
     }
@@ -237,6 +241,7 @@ var BylineVisible = (function () {
   function collectDatelines(ctx, opt) {
     let { head, above } = ctx.headZone, found0 = [...head, ...above].filter(l => !l.long).flatMap(l => D.findDates(l.t, opt).filter(f => f.precision === 'day').map(D.formatDate));
     if (new Set(found0).size > 3) return ctx.note('several different dates by the headline: a list, not a dateline');
+    let before = l => { let i = ctx.lines.findIndex(x => x.el === l.el && x.t === l.t); return i > 0 ? ctx.lines[i - 1].t : ''; };
     for (let l of [...head.filter(x => x.pos <= 9), ...above]) {
       let t = D.latinDigits(l.t), found = D.findDates(t, { ...opt, shortYear: t.length < 40 }).filter(f => f.precision !== 'year');
       if (l.long || t.length > 170) { // "LAGOS, Nigeria 15 June 2026 – …": date that opens the article
@@ -250,6 +255,8 @@ var BylineVisible = (function () {
       let f = found[0], rest = t.slice(0, f.index) + ' ' + t.slice(f.index + f.raw.length);
       if (found[1]) rest = rest.replace(found[1].raw, ' ');
       let label = labelBefore(t.slice(0, f.index)); if (label) continue; // handled above
+      let prev = before(l), told = prev.length < 45 && f.index < 3 ? nearestLabel(prev, { atEnd: true }) : null;
+      if (told && !/^(published|first)$/.test(told)) continue; // "Date of birth" in the cell before
       let other = nearestLabel(t.slice(0, f.index).slice(-40)); if (other && !/^(published|first)$/.test(other)) continue;
       rest = rest.replace(WEEKDAY, ' ').replace(TIME, ' ').replace(READ, ' ').replace(/[\s,|•·.:;()\[\]\/–—-]+/g, ' ').trim();
       let n = rest ? rest.split(' ').length : 0;
@@ -258,7 +265,7 @@ var BylineVisible = (function () {
       let today = opt.now || new Date();
       if (!ctx.h1 && f.y === today.getUTCFullYear() && f.m === today.getUTCMonth() + 1 && Math.abs(f.d - today.getUTCDate()) <= 1) c = 0; // today's date in the page banner
       if (l.pos < 0) c -= 4; if (l.afterLong) c -= 10; if (f.precision !== 'day') c -= 8;
-      if (c >= 55) ctx.add({ field: 'date', role: 'published', visible: true, near: true, value: f, source: 'dateline by the headline', evidence: l.t, confidence: c });
+      if (c >= 55) ctx.add({ field: 'date', role: 'published', visible: true, near: true, extra: n, value: f, source: 'dateline by the headline', evidence: l.t, confidence: c });
     }
   }
 
@@ -283,7 +290,7 @@ var BylineVisible = (function () {
   /** Parts of <title> that are not this page's headline: "Headline | Section | Site". */
   function titleParts(ctx) {
     let t = P.text(ctx.doc.querySelector('title')), out = [];
-    let parts = t.split(/\s*[|｜»«•·]\s*|\s+[-–—:]{1,2}\s+|\s+::\s+|\s*(?:－|―|‐)\s*|\s*[:：]\s+(?=[^:]{2,40}$)|_(?=[^_]{2,20}$)/).map(x => x.trim()).filter(Boolean);
+    let parts = t.split(/\s*[|｜»«•·]\s*|\s+[-–—:]{1,2}\s+|\s+::\s+|\s*(?:－|―|‐|--)\s*|\s+\/\/\s+|\s*[:：]\s+(?=[^:]{2,40}$)|_(?=[^_]{2,20}$)/).map(x => x.trim()).filter(Boolean);
     // A title that is nothing like the headline is usually just the name of the site
     if (parts.length < 2) return ctx.h1 && t.length < 60 && P.titleSimilarity(t, P.text(ctx.h1)) < 0.2 ? [[t, 66]] : parts.length && t.length < 60 ? [[t, 46]] : out;
     let h1 = P.text(ctx.h1) || (ctx.meta['og:title'] || [''])[0];
@@ -304,7 +311,7 @@ var BylineVisible = (function () {
       let h = a.getAttribute('href'), x; try { x = new URL(h, url); } catch (e) { continue; }
       if (x.hostname.replace(/^www\./, '') !== host || !/^\/((index|home|default)\.\w+|[a-z]{2}(-[a-z]{2})?)?\/?$/i.test(x.pathname) || x.search || (x.hash && x.hash.length > 1)) continue;
       let img = a.querySelector('img[alt], svg[aria-label], svg title'), alt = img && (img.getAttribute('alt') || img.getAttribute('aria-label') || P.text(img)) || '';
-      for (let v of [alt, P.text(a), a.getAttribute('title'), a.getAttribute('aria-label')]) add({ field: 'site', value: String(v || '').replace(/\s*[-–|]?\s*\b(logo|home ?page|home|main page|website)\b\s*$/i, '').replace(/^(back to|go to|return to|visit|logo( of)?|home ?[-–|:]?)\s+(the\s+)?/i, ''), source: 'link to the home page', selector: 'a[href="/"]', confidence: 58 });
+      for (let v of [alt, P.text(a), a.getAttribute('title'), a.getAttribute('aria-label')]) add({ field: 'site', value: String(v || '').replace(/^(nuovo |new )?logo\s+/i, '').replace(/\s*[-–|]?\s*\b(logo|home ?page|home|main page|website)\b\s*$/i, '').replace(/^(back to|go to|return to|visit|logo( of)?|home ?[-–|:]?)\s+(the\s+)?/i, ''), source: 'link to the home page', selector: 'a[href="/"]', confidence: 58 });
       if (++home > 4) break;
     }
     let body = (doc.body && doc.body.textContent || '').slice(-6000).replace(/\s+/g, ' ');

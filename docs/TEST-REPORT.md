@@ -8,6 +8,7 @@ Date: 27 December 2026. XPI tested: `build/byline-finder-2.0.1.xpi` (SHA-256 in 
 | Full scenario (`test/full-scenario.mjs`): side icon, automatic work, every menu entry, every button, each of the eight switches, safety, switching the plugin off and on, reinstalling | Zotero 11.0: 34 of 34. Zotero 10.0.11, upgraded from 2.0.0: 34 of 34 |
 | Zotero 11 windows and library tabs (`test/ui-zotero11.mjs`) | 12 of 12 |
 | Module tests (`node --test test/*.test.mjs`) | 74 of 74 |
+| Automatic update from the published release (`test/update-check.mjs`): from 2.0.0 on Zotero 10.0.11, and from a switched-off 2.0.0 on Zotero 11.0 | Passed |
 | Installed by hand in a normal Zotero 11 profile next to another plugin: side icon, item menu and a lookup, with real mouse clicks | Passed |
 
 ## Version 2.0.0

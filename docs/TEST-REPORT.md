@@ -1,4 +1,14 @@
-# Byline Finder 2.0.1: test report
+# Byline Finder 2.0.2: test report
+
+Date: 27 December 2026. Zotero 11.0 on Windows 11, in a separate test profile. This version was not run on Zotero 10; 2.0.1 was.
+
+| Test | Result |
+| --- | --- |
+| Full scenario (`test/full-scenario.mjs`), now with an AI chat and a site on the skip list: no request is made | 36 of 36 |
+| Windows and library tabs (`test/ui-zotero11.mjs`) | 12 of 12 |
+| Module tests | 77 of 77 |
+
+## Version 2.0.1
 
 Date: 27 December 2026. XPI tested: `build/byline-finder-2.0.1.xpi` (SHA-256 in `build/byline-finder-2.0.1.xpi.sha256`). Zotero 11.0 and Zotero 10.0.11 on Windows 11, in separate test profiles. Zotero 8 and 9, macOS and Linux were not run.
 

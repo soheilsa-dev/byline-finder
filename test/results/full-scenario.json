@@ -1,6 +1,6 @@
 {
  "zotero": "11.0",
- "plugin": "2.0.1",
+ "plugin": "2.0.2",
  "results": [
   {
    "name": "1 icon is shown for an unchecked item, with name and picture",
@@ -100,6 +100,14 @@
   },
   {
    "name": "25 a private address is not contacted",
+   "ok": true
+  },
+  {
+   "name": "25b an AI chat is not looked up, and old archive notes are hidden",
+   "ok": true
+  },
+  {
+   "name": "25c a site typed into \"Sites to skip\" is skipped, and works again when removed",
    "ok": true
   },
   {

@@ -63,6 +63,13 @@ test('the report holds no secrets or private text', async () => {
   g = await G.gather({ url: URL1, title: 'Ferry returns to harbour', need, snapshots: [page('Ada Marsh', '2024-03-02')] }, net({})); r = X.build(g, { url: URL1, need, written: [{ field: 'date' }], version: '2' }); assert.equal(r.fields.author.value, 'Ada Marsh'); assert.ok(r.sources[0].candidates.length); assert.deepEqual(r.written, ['date']);
 });
 
+test('a report is made for a deleted page whose snapshot has no author or date', async () => {
+  let io = { ...net({}), get: async u => ({ status: 404, contentType: 'text/html', finalUrl: u, text: '' }), getText: async () => '[]', getJSON: async () => [] };
+  let g = await G.gather({ url: URL1, title: 'Ferry returns to harbour', need, snapshots: [`<html><head><title>Ferry returns to harbour</title></head><body><main><h1>Ferry returns to harbour</h1>${LONG}</main></body></html>`] }, io);
+  assert.equal(g.retry, false); assert.deepEqual(g.stages.slice(0, 2).map(s => s.ok), [true, false]);
+  let r = X.build(g, { url: URL1, need, written: [] }); assert.equal(r.fields.author.failure, 'not stated by the source'); assert.equal(r.fields.date.failure, 'not stated by the source');
+});
+
 // ---- network layer with a fake Zotero
 function loadNet(answers) {
   let asked = [], c = vm.createContext({ BylineAcquire: A, URL, Uint8Array, Map, Promise, Error, Object, JSON, Ci: { nsIRequest: { LOAD_ANONYMOUS: 1 } }, Services: { io: { offline: false } }, Zotero: { logError() {}, Promise: { delay: async () => {} }, HTTP: { TimeoutException: class extends Error {}, BrowserOfflineException: class extends Error {}, request: async (m, u, o) => { asked.push({ u, o }); let a = answers[u]; if (!a) throw new Error('refused'); return { status: a.status || 200, getResponseHeader: h => (a.headers || {})[h] || null, response: new TextEncoder().encode(a.text || '').buffer }; } } } });
@@ -74,3 +81,11 @@ test('redirects are checked one by one', async () => {
   await assert.rejects(net.get('https://a.example.org/3'), /too many redirects/); assert.equal((await net.get('https://a.example.org/4')).text, 'ok'); await assert.rejects(net.get('https://a.example.org/none'), e => e.retry === true);
 });
 test('request headers carry no personal details', () => { let src = ['net', 'lookup', 'wayback'].map(f => readFileSync(new URL(`../addon/content/${f}.js`, import.meta.url), 'utf8')).join(); assert.ok(!/mailto|@gmail|User-Agent/i.test(src)); });
+
+// ---- release files: users' Zotero reads both, and a mismatch means "not compatible"
+test('the update file describes the current plugin', () => {
+  const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), m = read('addon/manifest.json'), app = m.applications.zotero, u = read('update.json').addons[app.id].updates[0];
+  assert.equal(u.version, m.version); assert.equal(u.applications.zotero.strict_min_version, app.strict_min_version); assert.equal(u.applications.zotero.strict_max_version, app.strict_max_version);
+  assert.match(u.update_link, new RegExp(`/v${m.version}/byline-finder-${m.version}\\.xpi$`));
+  assert.equal(u.update_hash, 'sha256:' + readFileSync(new URL(`../build/byline-finder-${m.version}.xpi.sha256`, import.meta.url), 'utf8').split(' ')[0]);
+});

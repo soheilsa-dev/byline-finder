@@ -3,10 +3,10 @@
     "byline-finder@zotero-plugins": {
       "updates": [
         {
-          "version": "2.0.0",
-          "update_link": "https://github.com/soheilsa-dev/byline-finder/releases/download/v2.0.0/byline-finder-2.0.0.xpi",
-          "update_hash": "sha256:585f7fe62f343587363f6558f8a2ab915bd3ec607381255def0251ebbc28dea8",
-          "applications": { "zotero": { "strict_min_version": "7.999", "strict_max_version": "10.*" } }
+          "version": "2.0.1",
+          "update_link": "https://github.com/soheilsa-dev/byline-finder/releases/download/v2.0.1/byline-finder-2.0.1.xpi",
+          "update_hash": "sha256:43c44df648a243f0e032b0f71412441be6689479a7b73a915cdcf0e3ded24934",
+          "applications": { "zotero": { "strict_min_version": "7.999", "strict_max_version": "11.*" } }
         }
       ]
     }

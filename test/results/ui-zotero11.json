@@ -1,0 +1,41 @@
+{
+ "zotero": "11.0",
+ "results": [
+  {
+   "name": "menu shows all four entries (97 ms after opening)",
+   "ok": true
+  },
+  {
+   "name": "clicking \"Find Missing Author and Date\" fills the item",
+   "ok": true
+  },
+  {
+   "name": "item pane refreshes by itself and has its heading",
+   "ok": true
+  },
+  {
+   "name": "clicking \"Undo Byline Finder Changes\" restores the item",
+   "ok": true
+  },
+  {
+   "name": "a second library tab opens",
+   "ok": true
+  },
+  {
+   "name": "menu works in the second library tab",
+   "ok": true
+  },
+  {
+   "name": "a second window opens",
+   "ok": true
+  },
+  {
+   "name": "menu works in the second window",
+   "ok": true
+  },
+  {
+   "name": "no errors from the plugin",
+   "ok": true
+  }
+ ]
+}

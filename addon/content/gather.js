@@ -54,7 +54,7 @@ var BylineGather = (function () {
       if (m.reviewers && m.reviewers.length) notes.push(`${stage}: reviewer/editor not used as author: ${m.reviewers.join(', ')}`);
     };
     let strong = () => ['author', 'date', 'websiteTitle'].every(f => { let p = !need[f] || settle(f, found[f]).pick; return p === true || (p && p.score >= (f === 'websiteTitle' ? 60 : STRONG)); });
-    return { found, stages, notes, reasons, classes, take, strong, fail: (stage, reason, retry) => { stages.push({ stage, ok: false, reason, retry: !!retry }); notes.push(`${stage} not used: ${reason}`); } };
+    return { found, stages, notes, reasons, classes, take, strong, fail: (stage, reason, retry) => { stages.push({ stage, ok: false, reason, retry: !!retry, candidates: [] }); notes.push(`${stage} not used: ${reason}`); } };
   }
 
   async function livePage(c, { url, title, corporateFallback }, io) {

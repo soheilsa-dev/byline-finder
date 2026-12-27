@@ -9,30 +9,37 @@ var BylinePane = {
       onItemChange: ({ item, setEnabled }) => setEnabled(!!item && !!this.rec(item)),
       onRender: ({ body, item, setSectionSummary }) => this.renderPane(body, item, setSectionSummary)
     });
-    let entry = (id, run) => ({ menuType: 'menuitem', l10nID: `bylinefinder-menu-${id}`, onCommand: run });
+    let entry = (id, run) => ({ menuType: 'menuitem', l10nID: `bylinefinder-menu-${id}`, onCommand: (ev, context) => run(this.menuTarget(ev, context)) });
     if (Zotero.MenuManager) {
       this.keys.menu = Zotero.MenuManager.registerMenu({
         menuID: 'byline-finder-item', pluginID: this.id, target: 'main/library/item',
         menus: [{ menuType: 'submenu', l10nID: 'bylinefinder-menu', menus: [
-          entry('run', () => this.runOnSelected()), entry('deep', () => this.runOnSelected({ deep: true })),
-          entry('undo', () => this.undoSelected()), entry('report', () => this.exportReports())
+          entry('run', t => this.runOnSelected(t.items)), entry('deep', t => this.runOnSelected(t.items, { deep: true })),
+          entry('undo', t => this.undoSelected(t).catch(Zotero.logError)), entry('report', t => this.exportReports(t).catch(Zotero.logError))
         ] }]
       });
     }
     Zotero.PreferencePanes.register({ pluginID: this.id, src: this.rootURI + 'content/prefs.xhtml', label: 'Byline Finder', image: icon });
   },
 
+  /** The items and window of the menu that was used: Zotero 11 can have several windows and library tabs. */
+  menuTarget(ev, context) {
+    return { items: context?.items || Zotero.getActiveZoteroPane()?.getSelectedItems() || [], win: ev?.target?.ownerDocument?.defaultView || Zotero.getMainWindow() };
+  },
+
   refreshPane() {
-    try {
-      let pane = Zotero.getMainWindow()?.ZoteroPane, sel = pane && pane.getSelectedItems();
-      if (sel && sel.length === 1) pane.itemPane?.render?.();
-    } catch (e) { /* window closed */ }
+    for (let win of Zotero.getMainWindows()) {
+      try {
+        let pane = win.ZoteroPane, views = pane?.libraryViews || (pane ? [pane] : []);
+        for (let view of views) if (view.itemsView?.getSelectedItems()?.length === 1) view.itemPane?.render?.();
+      } catch (e) { Zotero.debug(`[Byline Finder] item pane not refreshed: ${e}`); }
+    }
   },
 
   fieldLabel(f) { try { return Zotero.ItemFields.getLocalizedString(f) || f; } catch (e) { return f; } },
 
-  async exportReports() {
-    let win = Zotero.getMainWindow(), reports = Zotero.getActiveZoteroPane().getSelectedItems().map(i => this.diag[this.recKey(i)]).filter(Boolean);
+  async exportReports({ items, win }) {
+    let reports = items.map(i => this.diag[this.recKey(i)]).filter(Boolean);
     if (!reports.length) { win.alert('Byline Finder: no report yet for the selected items. Run "Find Missing Author and Date" first.'); return; }
     let { FilePicker } = ChromeUtils.importESModule('chrome://zotero/content/modules/filePicker.mjs'), fp = new FilePicker();
     fp.init(win, 'Save Byline Finder report', fp.modeSave);

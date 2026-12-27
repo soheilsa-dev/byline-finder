@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Byline Finder",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Fills missing authors and publication dates for saved webpages and PDFs, with sources and undo.",
   "author": "Byline Finder contributors",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
@@ -10,7 +10,7 @@
       "id": "byline-finder@zotero-plugins",
       "update_url": "https://raw.githubusercontent.com/soheilsa-dev/byline-finder/main/update.json",
       "strict_min_version": "7.999",
-      "strict_max_version": "10.*"
+      "strict_max_version": "11.*"
     }
   }
 }

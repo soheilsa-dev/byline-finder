@@ -7,7 +7,8 @@ function uninstall() {}
 async function startup({ id, version, rootURI }) {
   await Zotero.initializationPromise;
   for (let f of ['dates', 'page', 'structured', 'visible', 'resolve', 'recover', 'acquire', 'wayback', 'lookup', 'gather', 'diagnostics', 'pdffront', 'pdfmeta', 'ocr', 'net', 'pdfread', 'pane', 'engine']) {
-    Services.scriptloader.loadSubScript(rootURI + `content/${f}.js`);
+    // Zotero 11 refuses scripts from inside an XPI unless this is stated
+    Services.scriptloader.loadSubScriptWithOptions(rootURI + `content/${f}.js`, { target: globalThis, allowUnsafeURL: true });
   }
   await BylineEngine.startup({ id, version, rootURI });
   for (let win of Zotero.getMainWindows()) onMainWindowLoad({ window: win });

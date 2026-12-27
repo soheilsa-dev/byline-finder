@@ -461,16 +461,16 @@ var BylineEngine = {
     return a.length === b.length && a.every((c, i) => n(c) === n(b[i]));
   },
 
-  runOnSelected(opts = {}) {
-    for (let it of Zotero.getActiveZoteroPane().getSelectedItems()) {
+  runOnSelected(items, opts = {}) {
+    for (let it of items) {
       if (it.isRegularItem() || (it.isPDFAttachment() && it.isTopLevelItem())) this.enqueue(it.id, 0, { ...opts, manual: true });
     }
   },
 
-  async undoSelected() {
+  async undoSelected({ items, win }) {
     let n = 0;
-    for (let it of Zotero.getActiveZoteroPane().getSelectedItems()) n += await this.undo(it);
-    Zotero.getMainWindow().alert(`Byline Finder: ${n} change(s) undone.`);
+    for (let it of items) n += await this.undo(it);
+    win.alert(`Byline Finder: ${n} change(s) undone.`);
   }
 };
 Object.assign(BylineEngine, BylinePane);

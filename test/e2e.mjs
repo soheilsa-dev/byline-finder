@@ -162,7 +162,7 @@ async function run() {
     await Zotero.Promise.delay(12000);
     let untouched = it.numCreators() === 0;
     await Zotero.getMainWindow().ZoteroPane.selectItem(it.id);
-    await Zotero.BylineFinder.runOnSelected();
+    await Zotero.BylineFinder.runOnSelected(Zotero.getActiveZoteroPane().getSelectedItems());
     return { key: it.key, untouched };`);
   let r11 = await waitFor({ key: oldKey.key }, r => r[0].state && r[0].state.status !== 'pending', 90000);
   check('10. Old item is not auto-processed, but "Find Missing Author and Date" on the selection fills it',

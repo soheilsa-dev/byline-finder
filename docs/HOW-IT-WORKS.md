@@ -144,7 +144,7 @@ Example (tested): GOV.UK's *From Plate to Guide* report PDF (no DOI) gets one **
 - Right before saving, the plugin **re-reads the item** and writes only fields that are **still empty**. If you, or Zotero's translator, filled a field in the meantime, it is left alone.
 - Repeated notifications, syncs and restarts never add authors twice or create a second parent. Each item's progress is remembered in a small local file (`<Zotero data directory>/byline-finder/state.json`).
 - The save itself is never delayed or blocked: all lookups happen afterwards in the background, and network failures just mean "try again later".
-- External lookups happen only for **public** URLs. Private, intranet, signed-download (`X-Amz-Signature`, `token=`), proxy, login and cloud-document links stay on your computer.
+- External lookups happen only for **public** URLs. Private, intranet, signed-download (`X-Amz-Signature`, `token=`), proxy, login, AI-chat and cloud-document links, and sites on your own skip list, stay on your computer.
 
 ### 7. Seeing where a value came from, and undoing it
 

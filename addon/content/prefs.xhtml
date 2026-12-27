@@ -13,4 +13,9 @@
     <checkbox label="Internet Archive (receives the page address)" preference="extensions.bylinefinder.useWayback" native="true"/>
     <checkbox label="Search public registries for unidentified PDFs (Crossref, OpenAlex and DataCite receive the title; Crossref also up to two surnames)" preference="extensions.bylinefinder.searchPDFs" native="true"/>
   </groupbox>
+  <groupbox>
+    <label><html:h2>Sites to skip</html:h2></label>
+    <html:label for="bylinefinder-ignored-sites">Never look up pages from these sites, not even in the Internet Archive. Separate them with commas. AI chats (ChatGPT, Claude, Gemini, Copilot and others) are always skipped.</html:label>
+    <html:input id="bylinefinder-ignored-sites" type="text" placeholder="example.org, example.com/private" preference="extensions.bylinefinder.ignoredSites" style="margin-top: 6px"/>
+  </groupbox>
 </vbox>

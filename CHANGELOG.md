@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2 — 27 December 2026
+
+- **AI chats are no longer looked up.** Pages from ChatGPT, Claude, Gemini, Copilot and similar assistants are skipped, also in the Internet Archive ([#1](https://github.com/soheilsa-dev/byline-finder/issues/1)).
+- **New setting: Sites to skip.** List sites, or parts of a site, that should never be looked up.
+- The item pane no longer shows old archive notes for a skipped address.
+
 ## 2.0.1 — 27 December 2026
 
 - **Installs and runs on Zotero 11.** Version 2.0.0 was refused by Zotero 11, because it was marked for Zotero 10 at most.

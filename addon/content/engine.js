@@ -31,6 +31,7 @@ var BylineEngine = {
     this.id = id; this.version = version; this.rootURI = rootURI;
     this.storePath = PathUtils.join(Zotero.DataDirectory.dir, 'byline-finder', 'state.json');
     this.diagPath = PathUtils.join(Zotero.DataDirectory.dir, 'byline-finder', 'reports.json');
+    BylineAcquire.ignoredSites = () => this.pref('ignoredSites');
     await this.loadStore();
 
     this.keys.observer = Zotero.Notifier.registerObserver(this, ['item', 'sync'], 'bylineFinder', 90);
@@ -272,7 +273,7 @@ var BylineEngine = {
       status, attempts, note: null, nextTry: wait ? new Date(Date.now() + wait * 60000).toISOString() : null,
       changes: [...(prev.changes || []), ...changes], found: this.summary(g.record) || prev.found || null,
       differs: opts.deep ? this.differences(after, g, changes) : [], reasons: still.any ? [...new Set(g.reasons)].slice(0, 8) : [],
-      notes: [...new Set([...local.notes, ...g.notes, ...this.typeHint(after, g)])].slice(0, 8), knownExistedBy: g.knownExistedBy || prev.knownExistedBy || null
+      notes: [...new Set([...local.notes, ...g.notes, ...this.typeHint(after, g)])].slice(0, 8), knownExistedBy: g.private ? null : g.knownExistedBy || prev.knownExistedBy || null
     });
     this.setDiag(item, BylineDiagnostics.build(g, { url, itemType: Zotero.ItemTypes.getName(after.itemTypeID), need: want, written: changes, version: this.version, ms: Date.now() - t0 }));
     this.log(`item ${item.key}: ${status}, ${changes.length} field(s) written in ${Date.now() - t0} ms`);

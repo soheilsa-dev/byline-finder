@@ -96,8 +96,11 @@ var BylinePane = {
     box.append(el('div', `Status: ${label}${r.updated ? ' · ' + new Date(r.updated).toLocaleString() : ''}`));
     if (r.found) box.append(this.renderFound(r.found, el, link));
     for (let c of r.changes || []) box.append(this.renderChange(c, el, link, doc));
-    if (r.knownExistedBy) box.append(el('div', `Page known to exist by ${r.knownExistedBy} (earliest matching Wayback capture; not used as publication date).`));
-    for (let s of [...(r.differs || []), ...(r.reasons || []), ...(r.notes || [])]) box.append(el('div', `• ${s}`, 'opacity:0.8'));
+    // Notes from an earlier lookup say nothing useful about an address that is skipped now
+    let url = item.isRegularItem() && item.getField('url'), skipped = url && BylineAcquire.refuseReason(url);
+    if (skipped) box.append(el('div', `This address is not looked up (${skipped}).`));
+    else if (r.knownExistedBy) box.append(el('div', `Page known to exist by ${r.knownExistedBy} (earliest matching Wayback capture; not used as publication date).`));
+    for (let s of skipped ? [] : [...(r.differs || []), ...(r.reasons || []), ...(r.notes || [])]) box.append(el('div', `• ${s}`, 'opacity:0.8'));
     if (r.note) box.append(el('div', r.note));
     let button = (text, run, off) => { let b = el('button', text); b.disabled = !!off; b.addEventListener('click', run); return b; };
     let buttons = el('div', '', 'display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;');

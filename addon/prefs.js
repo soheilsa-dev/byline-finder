@@ -6,3 +6,4 @@ pref("extensions.bylinefinder.ocr", true);
 pref("extensions.bylinefinder.corporateFallback", true);
 pref("extensions.bylinefinder.fillSiteName", true);
 pref("extensions.bylinefinder.searchPDFs", true);
+pref("extensions.bylinefinder.ignoredSites", "");

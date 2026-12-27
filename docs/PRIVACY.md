@@ -35,6 +35,8 @@ Like any web request, the sites above can see your IP address. Byline Finder add
 Before any outside request, and again at every redirect, the URL is checked. Byline Finder makes **no** request for links that could be private or reveal who you are:
 
 - private and local networks: `localhost`, intranet names, `10.x`, `192.168.x`, `172.16–31.x`, IPv6 local addresses
+- chats with AI assistants, private or shared: ChatGPT, Claude, Gemini, Copilot, Perplexity searches, Grok, DeepSeek and others
+- every site you list under **Zotero Settings → Byline Finder → Sites to skip**
 - university or library proxy and login links (EZproxy, OpenAthens, Shibboleth, SSO, login or account portals), and learning platforms such as Moodle, Blackboard and Canvas
 - cloud documents and personal storage: Google Docs and Drive, OneDrive, Dropbox, SharePoint, Teams, webmail
 - signed or personal links containing tokens, signatures, session IDs, API keys or passwords (`token=`, `X-Amz-Signature=`, `sessionid=`, …)

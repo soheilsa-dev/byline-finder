@@ -89,3 +89,19 @@ test('the update file describes the current plugin', () => {
   assert.match(u.update_link, new RegExp(`/v${m.version}/byline-finder-${m.version}\\.xpi$`));
   assert.equal(u.update_hash, 'sha256:' + readFileSync(new URL(`../build/byline-finder-${m.version}.xpi.sha256`, import.meta.url), 'utf8').split(' ')[0]);
 });
+
+test('AI chats are never looked up; public pages of the same companies are', () => {
+  for (let u of ['https://chatgpt.com/c/68a1', 'https://chatgpt.com/share/68a1', 'https://chat.openai.com/c/1', 'https://claude.ai/chat/1', 'https://claude.ai/share/1', 'https://gemini.google.com/app/1', 'https://g.co/gemini/share/1', 'https://copilot.microsoft.com/chats/1', 'https://www.perplexity.ai/search/abc', 'https://grok.com/chat/1', 'https://x.com/i/grok?conversation=1', 'https://chat.deepseek.com/a/chat/s/1']) assert.equal(A.refuseReason(u), 'AI chat address', u);
+  for (let u of ['https://openai.com/index/gpt-4/', 'https://www.anthropic.com/news/claude', 'https://www.perplexity.ai/hub/blog/x', 'https://blog.google/products/gemini/x', 'https://x.com/someone/status/1', 'https://g.co/other', 'https://notclaude.ai/x', 'https://x.com/i/grokking']) assert.equal(A.refuseReason(u), null, u);
+});
+test('sites on the user\'s list are not looked up', () => {
+  A.ignoredSites = () => ' https://www.News.example.org/ , *.wiki.example.net;example.edu/private\ncom , ,';
+  try {
+    for (let u of ['https://news.example.org/a', 'https://m.news.example.org/a', 'http://a.wiki.example.net/', 'https://example.edu/private', 'https://www.example.edu/private/x?y=1']) assert.equal(A.refuseReason(u), 'on your list of sites to skip', u);
+    for (let u of ['https://example.org/a', 'https://oldnews.example.org.uk/a', 'https://example.edu/privateer', 'https://example.edu/', 'https://bbc.com/news']) assert.equal(A.refuseReason(u), null, u);
+  } finally { A.ignoredSites = () => ''; }
+});
+test('a skipped address asks nobody, not even the archive', async () => {
+  let asked = 0, no = async () => { asked++; throw new Error('asked'); }, g = await G.gather({ url: 'https://chatgpt.com/share/1', title: 'My chat', need, deep: true }, { get: no, getText: no, getJSON: no, parse: h => parseHTML(h).document, now: NOW });
+  assert.equal(asked, 0); assert.equal(g.knownExistedBy, null); assert.ok(!g.stages.some(x => x.stage === 'Wayback Machine')); assert.match(g.notes.join(), /AI chat address/);
+});

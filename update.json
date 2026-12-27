@@ -3,9 +3,9 @@
     "byline-finder@zotero-plugins": {
       "updates": [
         {
-          "version": "2.0.1",
-          "update_link": "https://github.com/soheilsa-dev/byline-finder/releases/download/v2.0.1/byline-finder-2.0.1.xpi",
-          "update_hash": "sha256:37d0e022766d787120dfca185e6078b4af3a80b196be69bb8258df3e9f154bcd",
+          "version": "2.0.2",
+          "update_link": "https://github.com/soheilsa-dev/byline-finder/releases/download/v2.0.2/byline-finder-2.0.2.xpi",
+          "update_hash": "sha256:867ea1410728d7a393733c96694b34c24b9ae4e8a3ebbc809407bbfd94c65799",
           "applications": { "zotero": { "strict_min_version": "7.999", "strict_max_version": "11.*" } }
         }
       ]

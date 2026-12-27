@@ -4,7 +4,7 @@ A Zotero 8–11 plugin that fills in the **author** and **publication date** Zot
 
 [![Zotero Chinese · Listed](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
-[Download v2.0.1](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Benchmark](docs/BENCHMARK-V2.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
+[Download v2.0.2](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Benchmark](docs/BENCHMARK-V2.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
 
 ![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
@@ -36,7 +36,7 @@ The screenshots show a test library of public webpages and government reports. T
 
 ## Install
 
-1. Download `byline-finder-2.0.1.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
+1. Download `byline-finder-2.0.2.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
 2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…**
 3. Choose the downloaded XPI. Restart Zotero if asked.
 4. Right-click any item. You should see a **Byline Finder** menu.
@@ -58,7 +58,7 @@ Settings are in **Zotero Settings → Byline Finder**. Everything is on by defau
 
 - **Your data stays with you.** Byline Finder runs only inside Zotero desktop. It has no server, account, analytics or telemetry. It never uploads your library, notes, annotations, PDFs or files.
 - **Only public lookups.** It sends a saved webpage's public URL to that website and to the Internet Archive, and a DOI, or an unidentified PDF's title with up to two author surnames, to Crossref, DataCite or OpenAlex. No cookies are sent. You can switch each one off.
-- **Private links are never looked up.** It makes no outside request for intranet or local addresses, library proxy and login links, learning platforms, cloud documents (Google Drive, OneDrive, Dropbox, SharePoint), or links containing tokens, signatures or session IDs.
+- **Private links are never looked up.** It makes no outside request for intranet or local addresses, library proxy and login links, learning platforms, cloud documents (Google Drive, OneDrive, Dropbox, SharePoint), chats with AI assistants, sites you list in the settings, or links containing tokens, signatures or session IDs.
 - **Local processing.** PDF reading and OCR happen on your computer. Webpages are parsed without running their scripts. No AI or cloud service is used.
 - **Safe changes.** It fills only empty fields, never overwrites your edits, never deletes data, and every change can be undone. What it changed and why is kept in a local file that is not synced.
 - **Verifiable download.** Each release lists the XPI's SHA-256 checksum, and the build is reproducible. The source is open (MIT).

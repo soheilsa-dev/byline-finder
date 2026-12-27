@@ -8,6 +8,18 @@ var BylineAcquire = (function () {
   const PERSONAL_STORAGE = /(^|\.)(docs|drive)\.google\.com$|(^|\.)(onedrive\.live\.com|dropbox\.com|1drv\.ms|teams\.microsoft\.com|notion\.so|icloud\.com)$/;
   const SECRET_PARAM = /^(x-amz-.*|x-goog-.*|signature|sig|token|.*_token|auth|authkey|key|api_?key|session|session_?id|sid|jsessionid|phpsessid|jwt|expires|policy|key-pair-id|code|ticket|otp|password|pwd|pass|secret|hash_key|se|sv|sr|email|user|username)$/i;
 
+  // Chats with an AI assistant: personal, and not in the archive. Same notation as the user's own list.
+  const AI_CHATS = siteList('chatgpt.com chat.openai.com claude.ai gemini.google.com g.co/gemini bard.google.com aistudio.google.com notebooklm.google.com copilot.microsoft.com m365.cloud.microsoft ' +
+    'perplexity.ai/search grok.com x.com/i/grok chat.deepseek.com chat.mistral.ai chat.qwen.ai poe.com character.ai pi.ai meta.ai kimi.com doubao.com huggingface.co/chat');
+
+  /** "example.org, https://www.example.com/private/" → sites with an optional path. Entries without a dot are ignored. */
+  function siteList(text) {
+    return String(text || '').toLowerCase().split(/[\s,;]+/).map(e => e.replace(/^[a-z]+:\/\//, '').replace(/^(\*\.|www\.)/, '').replace(/[?#].*$/, '').replace(/\/+$/, ''))
+      .map(e => ({ host: e.split('/')[0], path: e.includes('/') ? e.slice(e.indexOf('/')) : '' })).filter(e => /^[^.]+\..*[^.]$/.test(e.host));
+  }
+  /** The site itself or a subdomain, and the path itself or something below it. */
+  const onList = (list, host, path) => list.some(e => (host === e.host || host.endsWith('.' + e.host)) && (!e.path || path === e.path || path.startsWith(e.path + '/')));
+
   /** Private, loopback, link-local, carrier-grade, multicast and reserved IPv4 blocks. */
   function privateIPv4(h) {
     let m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
@@ -29,6 +41,9 @@ var BylineAcquire = (function () {
     if (/^(0x[0-9a-f]+|\d+)(\.(0x[0-9a-f]+|\d+)){0,3}$/i.test(h) && (!/^\d{1,3}(\.\d{1,3}){3}$/.test(h) || /(^|\.)0\d/.test(h) || privateIPv4(h))) return 'local network address';
     if (LOGIN_HOST.test(h + '.')) return 'sign-in or library proxy address';
     if (PERSONAL_STORAGE.test(h)) return 'personal storage address';
+    let path = x.pathname.toLowerCase();
+    if (onList(AI_CHATS, h, path)) return 'AI chat address';
+    if (onList(siteList(API.ignoredSites()), h, path)) return 'on your list of sites to skip';
     if (x.port && !/^(80|443|8080|8443)$/.test(x.port)) return 'unusual port';
     for (let k of x.searchParams.keys()) if (SECRET_PARAM.test(k)) return 'address contains an access key';
     return null;
@@ -73,6 +88,8 @@ var BylineAcquire = (function () {
     try { return new TextDecoder(named).decode(u8); } catch (e) { return new TextDecoder('utf-8').decode(u8); }
   }
 
-  return { refuseReason, isPublicUrl, safeUrl, checkResponse, decode, SECRET_PARAM };
+  /** ignoredSites: the engine replaces this with the user's setting. */
+  const API = { refuseReason, isPublicUrl, safeUrl, checkResponse, decode, SECRET_PARAM, ignoredSites: () => '' };
+  return API;
 })();
 if (typeof module === 'object' && module.exports) module.exports = BylineAcquire;

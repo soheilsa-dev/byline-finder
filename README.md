@@ -43,7 +43,7 @@ The screenshots show a test library of public webpages and government reports. T
 
 On macOS with Safari, Control-click the download link and choose *Download Linked File*, so Safari keeps it as `.xpi`.
 
-**Supported:** Zotero 8 to 11 (manifest: 7.999–11.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** 2.0.1 on Zotero 11.0 and 2.0.0 on Zotero 10.0.11, both on Windows 11. macOS and Linux were checked at code level only.
+**Supported:** Zotero 8 to 11 (manifest: 7.999–11.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 11.0 and 10.0.11 on Windows 11. macOS and Linux were checked at code level only.
 
 ## Using it
 

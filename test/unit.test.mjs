@@ -263,3 +263,9 @@ test('Fluent strings used as item-pane header/sidenav are attributes, not values
     assert.ok(k >= 0 && /^\s+\.\w+ = /.test(lines[k + 1]), id);
   }
 });
+
+test('the working icon also shows activity when the system asks for less motion', async () => {
+  const { readFileSync } = await import('fs');
+  let svg = readFileSync(new URL('../addon/content/icon-working.svg', import.meta.url), 'utf8');
+  assert.match(svg, /prefers-reduced-motion:reduce\)\{\.in\{animation-name:fade/); assert.match(svg, /@keyframes fade\{/);
+});

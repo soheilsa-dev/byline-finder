@@ -1,4 +1,5 @@
 /* Byline Finder bootstrap (Zotero 7+ plugin lifecycle). */
+var sideIconClick = event => BylineEngine && BylineEngine.onSideIconClick(event);
 var BylineEngine, BylineDates, BylinePage, BylineStructured, BylineVisible, BylineResolve, BylineRecover, BylineAcquire, BylineWayback, BylineLookup, BylineGather, BylineDiagnostics, BylineFront, BylinePDF, BylineOCR, BylineNet, BylinePdfRead, BylinePane;
 
 function install() {}
@@ -24,7 +25,11 @@ function shutdown({ id }, reason) {
 // Menu labels and the item-pane header are Fluent strings: link the plugin's .ftl into each window
 function onMainWindowLoad({ window }) {
   window.MozXULElement.insertFTLIfNeeded('byline-finder.ftl');
+  window.document.addEventListener('click', sideIconClick, true);
+  // Loaded now, so the menu is not blank for a moment when it is opened for the first time
+  window.document.l10n.formatMessages(['menu', 'menu-run', 'menu-deep', 'menu-undo', 'menu-report'].map(k => `bylinefinder-${k}`)).catch(Zotero.logError);
 }
 function onMainWindowUnload({ window }) {
+  window.document.removeEventListener('click', sideIconClick, true);
   window.document.querySelector('[href="byline-finder.ftl"]')?.remove();
 }

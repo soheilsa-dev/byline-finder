@@ -1,7 +1,7 @@
 {
- "at": "2026-12-25T17:58:48.443Z",
+ "at": "2026-12-27T00:47:01.624Z",
  "zotero": [
-  "10.0.11",
+  "11.0",
   null,
   "x86_64-msvc",
   "10.0"
@@ -12,7 +12,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "TP5853IT",
+     "key": "MZG26V9L",
      "type": "webpage",
      "title": "The Eatwell Guide",
      "date": "2016",
@@ -26,7 +26,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "Q7L2MAW3",
+       "key": "6RWUCV2E",
        "type": "text/html",
        "file": "the-eatwell-guide.html"
       }
@@ -45,19 +45,19 @@
         ],
         "source": "saved snapshot: \"From:\" organisation on page (GOV.UK style)",
         "evidence": "From: Office for Health Improvement and Disparities",
-        "at": "2026-12-25T17:53:16.558Z"
+        "at": "2026-12-27T00:41:41.516Z"
        },
        {
         "field": "websiteTitle",
         "value": "GOV.UK",
         "source": "saved snapshot: og:site_name meta tag",
-        "at": "2026-12-25T17:53:16.558Z"
+        "at": "2026-12-27T00:41:41.516Z"
        },
        {
         "field": "language",
         "value": "en",
         "source": "saved snapshot: html lang attribute",
-        "at": "2026-12-25T17:53:16.558Z"
+        "at": "2026-12-27T00:41:41.516Z"
        }
       ],
       "status": "done",
@@ -69,7 +69,7 @@
       "reasons": [],
       "notes": [],
       "knownExistedBy": "2016-03-17",
-      "updated": "2026-12-25T17:53:16.633Z"
+      "updated": "2026-12-27T00:41:41.657Z"
      }
     }
    ]
@@ -79,7 +79,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "9TD549DE",
+     "key": "39WZT5B3",
      "type": "webpage",
      "title": "Asthma - NHS",
      "date": "2017-10-20",
@@ -93,7 +93,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "CY652HRL",
+       "key": "UVSDTLN8",
        "type": "text/html",
        "file": "asthma.html"
       }
@@ -112,26 +112,26 @@
         ],
         "source": "saved snapshot: JSON-LD author (organisation)",
         "evidence": "",
-        "at": "2026-12-25T17:53:31.732Z"
+        "at": "2026-12-27T00:41:56.424Z"
        },
        {
         "field": "date",
         "value": "2017-10-20",
         "source": "saved snapshot: article:published_time meta tag",
         "evidence": "20 Oct 2017, 10:33 a.m.",
-        "at": "2026-12-25T17:53:31.732Z"
+        "at": "2026-12-27T00:41:56.424Z"
        },
        {
         "field": "websiteTitle",
         "value": "NHS",
         "source": "saved snapshot: page title",
-        "at": "2026-12-25T17:53:31.732Z"
+        "at": "2026-12-27T00:41:56.424Z"
        },
        {
         "field": "language",
         "value": "en",
         "source": "saved snapshot: html lang attribute",
-        "at": "2026-12-25T17:53:31.732Z"
+        "at": "2026-12-27T00:41:56.424Z"
        }
       ],
       "status": "done",
@@ -146,7 +146,7 @@
        "No publication date in archived copies; the page is known to have existed by 2017-05-27 (earliest matching capture). Capture dates are not publication dates, so Date was left empty."
       ],
       "knownExistedBy": "2017-05-27",
-      "updated": "2026-12-25T17:53:31.790Z"
+      "updated": "2026-12-27T00:41:56.554Z"
      }
     }
    ]
@@ -156,7 +156,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "76LMPQDA",
+     "key": "BV6EWD3P",
      "type": "webpage",
      "title": "Artificial mouse 'embryos' created",
      "date": "2017-03-03",
@@ -184,7 +184,7 @@
         "source": "Wayback Machine: Wayback capture 2017-03-03: authorship statement",
         "evidence": "Analysis by Bazian. Edited by NHS Choices. Follow NHS Choices on Twitter. Join the Healthy Evidence forum.",
         "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-        "at": "2026-12-25T17:53:43.772Z"
+        "at": "2026-12-27T00:42:12.904Z"
        },
        {
         "field": "date",
@@ -192,14 +192,14 @@
         "source": "Wayback Machine: Wayback capture 2017-03-03: dc.date.issued meta tag",
         "evidence": "2017-03-03",
         "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-        "at": "2026-12-25T17:53:43.772Z"
+        "at": "2026-12-27T00:42:12.904Z"
        },
        {
         "field": "websiteTitle",
         "value": "NHS Choices",
         "source": "Wayback Machine: Wayback capture 2017-03-03: page title",
         "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-        "at": "2026-12-25T17:53:43.772Z"
+        "at": "2026-12-27T00:42:12.904Z"
        }
       ],
       "status": "done",
@@ -213,7 +213,7 @@
        "live page not used: page no longer exists (HTTP 410)"
       ],
       "knownExistedBy": "2017-03-03",
-      "updated": "2026-12-25T17:53:43.830Z"
+      "updated": "2026-12-27T00:42:12.993Z"
      }
     }
    ]
@@ -223,7 +223,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "EQE5RVSR",
+     "key": "6H3NG9AY",
      "type": "report",
      "title": "From Plate to Guide: What, why and how for the eatwell model",
      "date": "2016-11",
@@ -236,7 +236,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "Q5ZXTVSY",
+       "key": "9NAXQABT",
        "type": "application/pdf",
        "file": "eatwell_model_guide_report.pdf"
       }
@@ -249,41 +249,41 @@
       "changes": [
        {
         "field": "parentItem",
-        "value": "EQE5RVSR",
-        "attachmentKey": "Q5ZXTVSY",
+        "value": "6H3NG9AY",
+        "attachmentKey": "9NAXQABT",
         "collections": [
-         3
+         1
         ],
         "source": "created from PDF contents",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        },
        {
         "field": "title",
         "value": "From Plate to Guide: What, why and how for the eatwell model",
         "source": "title block on first page",
         "evidence": "From Plate to Guide: What, why and how for the eatwell model",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        },
        {
         "field": "reportNumber",
         "value": "2016451",
         "source": "report/publication reference printed in document",
         "evidence": "PHE publications gateway number: 2016451",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        },
        {
         "field": "date",
         "value": "2016-11",
         "source": "\"published\" date in document",
         "evidence": "Published November 2016",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        },
        {
         "field": "institution",
         "value": "Public Health England",
         "source": "issuing organisation named in document",
         "evidence": "About Public Health England",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        },
        {
         "field": "creators",
@@ -295,12 +295,12 @@
         ],
         "source": "issuing organisation named in document (no individual author credited)",
         "evidence": "About Public Health England",
-        "at": "2026-12-25T17:54:38.753Z"
+        "at": "2026-12-27T00:43:00.964Z"
        }
       ],
       "status": "done",
       "attempts": 1,
-      "nextTry": "2026-12-26T17:54:38.753Z",
+      "nextTry": "2026-12-28T00:43:00.965Z",
       "found": null,
       "reasons": [],
       "notes": [
@@ -312,8 +312,8 @@
        "Crossref record not used: title differs (\"How reliable is the Eatwell Guide, the official chart of what foods yo\")",
        "Crossref record not used: title differs (\"Why, What, and How\")"
       ],
-      "createdFrom": "Q5ZXTVSY",
-      "updated": "2026-12-25T17:54:38.753Z"
+      "createdFrom": "9NAXQABT",
+      "updated": "2026-12-27T00:43:00.965Z"
      }
     }
    ]
@@ -323,7 +323,7 @@
    "ok": true,
    "detail": [
     {
-     "key": "D3SDDZMM",
+     "key": "YPMVDRMI",
      "type": "webpage",
      "title": "NHS entitlements: migrant health guide",
      "date": "2014-07-31",
@@ -350,26 +350,26 @@
         ],
         "source": "live page: \"From:\" organisation on page (GOV.UK style)",
         "evidence": "From: Office for Health Improvement and Disparities",
-        "at": "2026-12-25T17:56:04.007Z"
+        "at": "2026-12-27T00:44:22.124Z"
        },
        {
         "field": "date",
         "value": "2014-07-31",
         "source": "live page: govuk:first-published-at meta tag",
         "evidence": "2014-07-31T00:00:00+01:00",
-        "at": "2026-12-25T17:56:04.007Z"
+        "at": "2026-12-27T00:44:22.124Z"
        },
        {
         "field": "websiteTitle",
         "value": "GOV.UK",
         "source": "live page: og:site_name meta tag",
-        "at": "2026-12-25T17:56:04.007Z"
+        "at": "2026-12-27T00:44:22.124Z"
        },
        {
         "field": "language",
         "value": "en",
         "source": "live page: html lang attribute",
-        "at": "2026-12-25T17:56:04.007Z"
+        "at": "2026-12-27T00:44:22.124Z"
        }
       ],
       "status": "done",
@@ -381,8 +381,8 @@
       "reasons": [],
       "notes": [],
       "knownExistedBy": "2016-08-28",
-      "updated": "2026-12-25T17:56:04.015Z",
-      "undoneAt": "2026-12-25T17:55:59.224Z"
+      "updated": "2026-12-27T00:44:22.155Z",
+      "undoneAt": "2026-12-27T00:44:13.199Z"
      }
     }
    ]

@@ -197,7 +197,8 @@ var BylineEngine = {
       let [{ id, opts }] = this.queue.splice(i, 1);
       this.queued.delete(id);
       this.active.add(id);
-      this.processID(id, opts).catch(e => Zotero.logError(e)).finally(() => { this.active.delete(id); this.pump(); });
+      this.refreshPane();
+      this.processID(id, opts).catch(e => Zotero.logError(e)).finally(() => { this.active.delete(id); this.refreshPane(); this.pump(); });
     }
   },
 

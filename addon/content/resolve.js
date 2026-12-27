@@ -74,7 +74,7 @@ var BylineResolve = (function () {
       win = { ...win, creators: fuller ? fuller.creators : spelled, confidence: Math.min(99, win.confidence + (agree.length ? 6 : 0) - (conflict.length && !win.visible && win.confidence < 95 ? 8 : 0)), agree: agree.map(c => c.source), conflict: conflict.map(c => `${c.creators.map(nameOf).join(', ')} (${c.source})`) };
     } else {
       let orgs = live(list, 'author').filter(c => c.corporate).sort((a, b) => b.confidence - a.confidence);
-      if (orgs[0] && (corporateFallback || orgs[0].confidence > 60)) win = orgs[0];
+      if (corporateFallback) win = orgs[0] || win;
       if (!win && corporateFallback && publisher && publisher.org && publisher.value && (hostFit(publisher.value, host) >= 0.4 || (site && key(site.value) === key(publisher.value)) || /statement|field/.test(publisher.source))) win = { creators: [{ creatorType: 'author', name: publisher.value }], source: 'publisher (no individual author credited)', evidence: publisher.value, confidence: 56, corporate: true };
     }
     let reason = null;

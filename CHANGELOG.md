@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1 — 27 December 2026
+
+- **Installs and runs on Zotero 11.** Version 2.0.0 was refused by Zotero 11, because it was marked for Zotero 10 at most.
+- **New side icon.** It is there for every item the plugin can look up. One click finds the author and date of an item that was not checked yet, and the icon moves while it is looking.
+- Works in every Zotero 11 window and library tab.
+- Fixed: no report was saved when the live page was gone.
+- Fixed: with "Use an organisation as author when no person is named" switched off, a named organisation could still be used.
+- Fixed: the item pane did not always refresh after a lookup.
+
 ## 2.0.0 — 25 December 2026
 
 - **PDFs are identified online.** Reads the PDF, finds its record in Crossref, DataCite or OpenAlex, and shows who published it, when, and the link in the item pane. New setting to turn the title search off.

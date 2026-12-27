@@ -49,3 +49,7 @@ test('public endpoints: only same-host links, and the entry must match the page'
 });
 test('evidence from endpoints takes part in the decision', () => { let m = run('<title>Ferry returns</title>', `<h1>Ferry returns</h1>${LONG}`, { extra: [{ field: 'date', role: 'published', value: '2024-03-02', source: 'WordPress public post data', confidence: 90 }] }); assert.equal(m.date.value, '2024-03-02'); assert.match(m.date.source, /WordPress/); });
 test('empty input never throws', () => { assert.ok(recoverPage(null, {}).authorReason); assert.equal(recoverPage(parseHTML('').document, {}).author, null); });
+test('with the organisation switch off, even a named organisation is not used as author', () => {
+  let body = `<h1>Guide</h1><dl><dt>From:</dt><dd><a href="/government/organisations/x">Office for Health Improvement and Disparities</a></dd></dl>${LONG}`, go = on => run('<title>Guide</title>', body, { url: 'https://www.gov.uk/guide', corporateFallback: on });
+  assert.deepEqual(names(go(true)), ['Office for Health Improvement and Disparities']); assert.equal(names(go(false)), null);
+});

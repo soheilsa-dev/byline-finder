@@ -1,7 +1,7 @@
 bylinefinder-section-header =
     .label = Byline Finder
 bylinefinder-section-sidenav =
-    .tooltiptext = Byline Finder: where values came from
+    .tooltiptext = Byline Finder
 bylinefinder-menu =
     .label = Byline Finder
 bylinefinder-menu-run =

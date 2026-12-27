@@ -11,7 +11,7 @@
   },
   {
    "name": "item pane shows who published it, when, and the link",
-   "ok": false
+   "ok": true
   },
   {
    "name": "undo removes the created parent and frees the PDF",

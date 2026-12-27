@@ -1,10 +1,10 @@
 # Byline Finder for Zotero
 
-A Zotero 8–10 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and works out what an unidentified PDF is and who published it. It reads the saved snapshot, the live page, the site's own public data and the Internet Archive. Every value shows where it came from and can be undone.
+A Zotero 8–11 plugin that fills in the **author** and **publication date** Zotero leaves blank when you save a webpage, and works out what an unidentified PDF is and who published it. It reads the saved snapshot, the live page, the site's own public data and the Internet Archive. Every value shows where it came from and can be undone.
 
 [![Zotero Chinese · Listed](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
-[Download v2.0.0](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Benchmark](docs/BENCHMARK-V2.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
+[Download v2.0.1](https://github.com/soheilsa-dev/byline-finder/releases/latest) · [How it works](docs/HOW-IT-WORKS.md) · [Privacy & security](docs/PRIVACY.md) · [Benchmark](docs/BENCHMARK-V2.md) · [Test report](docs/TEST-REPORT.md) · [Changelog](CHANGELOG.md) · [Website](https://soheilsa-dev.github.io/byline-finder/)
 
 ![An NHS news page that now returns "Gone": Byline Finder found the author and date in its 2017 archived copy](docs/images/webpage-archived.png)
 
@@ -36,14 +36,14 @@ The screenshots show a test library of public webpages and government reports. T
 
 ## Install
 
-1. Download `byline-finder-2.0.0.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
+1. Download `byline-finder-2.0.1.xpi` from [Releases](https://github.com/soheilsa-dev/byline-finder/releases/latest).
 2. In Zotero, open **Tools → Plugins → gear menu → Install Plugin From File…**
 3. Choose the downloaded XPI. Restart Zotero if asked.
 4. Right-click any item. You should see a **Byline Finder** menu.
 
 On macOS with Safari, Control-click the download link and choose *Download Linked File*, so Safari keeps it as `.xpi`.
 
-**Supported:** Zotero 8 to 10 (manifest: 7.999–10.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** Zotero 10.0.11 on Windows 11. macOS and Linux were checked at code level only.
+**Supported:** Zotero 8 to 11 (manifest: 7.999–11.*) on Windows, macOS and Linux (one XPI). **Runtime tested:** 2.0.1 on Zotero 11.0 and 2.0.0 on Zotero 10.0.11, both on Windows 11. macOS and Linux were checked at code level only.
 
 ## Using it
 

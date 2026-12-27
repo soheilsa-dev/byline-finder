@@ -2,7 +2,15 @@
  "zotero": "11.0",
  "results": [
   {
-   "name": "menu shows all four entries (97 ms after opening)",
+   "name": "side icon is there before anything was looked up",
+   "ok": true
+  },
+  {
+   "name": "side icon moves while looking, then rests",
+   "ok": true
+  },
+  {
+   "name": "menu shows all four entries (55 ms after opening)",
    "ok": true
   },
   {
@@ -23,6 +31,10 @@
   },
   {
    "name": "menu works in the second library tab",
+   "ok": true
+  },
+  {
+   "name": "item pane refreshes in the second library tab",
    "ok": true
   },
   {

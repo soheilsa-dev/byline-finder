@@ -1,0 +1,142 @@
+{
+ "zotero": "11.0",
+ "plugin": "2.0.1",
+ "results": [
+  {
+   "name": "1 icon is shown for an unchecked item, with name and picture",
+   "ok": true
+  },
+  {
+   "name": "2 one click on the icon finds author and date; the icon moves meanwhile",
+   "ok": true
+  },
+  {
+   "name": "3 clicking the icon of a checked item asks nothing again and shows the section",
+   "ok": true
+  },
+  {
+   "name": "4 icon also for a PDF without a parent; not for a note",
+   "ok": true
+  },
+  {
+   "name": "5 a newly saved page is filled without a click",
+   "ok": true
+  },
+  {
+   "name": "6 an old item is left alone",
+   "ok": true
+  },
+  {
+   "name": "7 a new PDF is read, found online and gets one parent",
+   "ok": true
+  },
+  {
+   "name": "8 a scanned PDF is read with OCR on this computer",
+   "ok": true
+  },
+  {
+   "name": "9 Find Missing Author and Date on several items at once",
+   "ok": true
+  },
+  {
+   "name": "10 Undo restores both items and says so",
+   "ok": true
+  },
+  {
+   "name": "11 Deep Webpage Recovery lists differences and changes nothing filled in",
+   "ok": true
+  },
+  {
+   "name": "12 Save Report writes a readable file",
+   "ok": true
+  },
+  {
+   "name": "13 Save Report without a report explains what to do",
+   "ok": true
+  },
+  {
+   "name": "14 Run again, Undo changes and Deep recovery buttons work",
+   "ok": true
+  },
+  {
+   "name": "15 the link of the found record opens the right address",
+   "ok": true
+  },
+  {
+   "name": "16 automatic work off",
+   "ok": true
+  },
+  {
+   "name": "17 reading PDFs off",
+   "ok": true
+  },
+  {
+   "name": "18 text recognition off",
+   "ok": true
+  },
+  {
+   "name": "19 organisation as author off",
+   "ok": true
+  },
+  {
+   "name": "20 website title off",
+   "ok": true
+  },
+  {
+   "name": "21 live page off: that site is not contacted",
+   "ok": true
+  },
+  {
+   "name": "22 archive off: it is not contacted",
+   "ok": true
+  },
+  {
+   "name": "23 PDF search off: no title is sent",
+   "ok": true
+  },
+  {
+   "name": "24 nothing the user typed is overwritten",
+   "ok": true
+  },
+  {
+   "name": "25 a private address is not contacted",
+   "ok": true
+  },
+  {
+   "name": "26 offline: no error, will try again",
+   "ok": true
+  },
+  {
+   "name": "27 a deleted page is recovered from the archive",
+   "ok": true
+  },
+  {
+   "name": "28 an address that does not exist ends cleanly with a report",
+   "ok": true
+  },
+  {
+   "name": "29 erasing an item erases its records",
+   "ok": true
+  },
+  {
+   "name": "30 the settings page shows eight working switches",
+   "ok": true
+  },
+  {
+   "name": "31 switching the plugin off removes icon and menu; on brings them back",
+   "ok": true
+  },
+  {
+   "name": "32 after switching on again everything still works",
+   "ok": true
+  },
+  {
+   "name": "33 installing the same version again keeps the records",
+   "ok": true
+  },
+  {
+   "name": "34 the plugin caused no error in all of this",
+   "ok": true
+  }
+ ]
+}

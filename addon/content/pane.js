@@ -6,7 +6,13 @@ var BylinePane = {
       paneID: 'byline-finder', pluginID: this.id,
       header: { l10nID: 'bylinefinder-section-header', icon },
       sidenav: { l10nID: 'bylinefinder-section-sidenav', icon },
-      onItemChange: ({ item, setEnabled }) => setEnabled(!!item && !!this.rec(item)),
+      onInit: ({ body, refresh }) => { this.sections.set(body, { refresh, item: null }); },
+      onDestroy: ({ body }) => { this.sections.delete(body); },
+      onItemChange: ({ body, item, setEnabled }) => {
+        let s = this.sections.get(body);
+        if (s) { s.item = item; this.setSideIcon(body, !!item && this.isWorking(item)); }
+        setEnabled(this.canCheck(item) || !!(item && this.rec(item)));
+      },
       onRender: ({ body, item, setSectionSummary }) => this.renderPane(body, item, setSectionSummary)
     });
     let entry = (id, run) => ({ menuType: 'menuitem', l10nID: `bylinefinder-menu-${id}`, onCommand: (ev, context) => run(this.menuTarget(ev, context)) });
@@ -22,31 +28,59 @@ var BylinePane = {
     Zotero.PreferencePanes.register({ pluginID: this.id, src: this.rootURI + 'content/prefs.xhtml', label: 'Byline Finder', image: icon });
   },
 
+  /** Items the plugin can look up: the side icon is shown for all of them, checked or not. */
+  canCheck(item) { return !!item && !item.isFeedItem && (item.isRegularItem() || (item.isPDFAttachment() && item.isTopLevelItem())); },
+
+  isWorking(item) { return this.active.has(item.id) || this.queued.has(item.id); },
+
+  /** The side icon moves while details for the shown item are being looked up. */
+  setSideIcon(body, working) {
+    let doc = body.ownerDocument, scope = body.closest('library-view') || doc;
+    for (let b of scope.querySelectorAll('item-pane-sidenav .btn[data-pane$="byline-finder"]')) {
+      for (let mode of ['light', 'dark']) b.style.setProperty(`--custom-sidenav-icon-${mode}`, `url('${this.rootURI}content/icon${working ? '-working' : ''}.svg')`);
+    }
+  },
+
+  /** One click on the side icon looks up an item that was not checked yet; Zotero itself then shows the section. */
+  onSideIconClick(event) {
+    let button = event.button === 0 && event.target.closest?.('item-pane-sidenav .btn[data-pane$="byline-finder"]');
+    let item = button && button.closest('item-pane-sidenav').container?.item;
+    if (this.canCheck(item) && !this.rec(item) && !this.isWorking(item)) this.enqueue(item.id, 0, { manual: true });
+  },
+
   /** The items and window of the menu that was used: Zotero 11 can have several windows and library tabs. */
   menuTarget(ev, context) {
     return { items: context?.items || Zotero.getActiveZoteroPane()?.getSelectedItems() || [], win: ev?.target?.ownerDocument?.defaultView || Zotero.getMainWindow() };
   },
 
+  /** Open sections: body -> { refresh, item }. Zotero itself redraws a section only when another item is shown. */
+  sections: new Map(),
+
   refreshPane() {
-    for (let win of Zotero.getMainWindows()) {
-      try {
-        let pane = win.ZoteroPane, views = pane?.libraryViews || (pane ? [pane] : []);
-        for (let view of views) if (view.itemsView?.getSelectedItems()?.length === 1) view.itemPane?.render?.();
-      } catch (e) { Zotero.debug(`[Byline Finder] item pane not refreshed: ${e}`); }
+    for (let [body, s] of this.sections) {
+      if (!body.isConnected) continue;
+      this.setSideIcon(body, !!s.item && this.isWorking(s.item));
+      Promise.resolve(s.refresh()).catch(Zotero.logError);
     }
   },
 
   fieldLabel(f) { try { return Zotero.ItemFields.getLocalizedString(f) || f; } catch (e) { return f; } },
 
-  async exportReports({ items, win }) {
-    let reports = items.map(i => this.diag[this.recKey(i)]).filter(Boolean);
-    if (!reports.length) { win.alert('Byline Finder: no report yet for the selected items. Run "Find Missing Author and Date" first.'); return; }
+  /** Asks where to save the report. @returns {Promise<string|null>} null when cancelled */
+  async askReportPath(win) {
     let { FilePicker } = ChromeUtils.importESModule('chrome://zotero/content/modules/filePicker.mjs'), fp = new FilePicker();
     fp.init(win, 'Save Byline Finder report', fp.modeSave);
     fp.appendFilter('JSON', '*.json');
     fp.defaultString = 'byline-finder-report.json';
     let rv = await fp.show();
-    if (rv === fp.returnOK || rv === fp.returnReplace) await IOUtils.writeUTF8(fp.file, JSON.stringify(reports, null, 2));
+    return rv === fp.returnOK || rv === fp.returnReplace ? fp.file : null;
+  },
+
+  async exportReports({ items, win }) {
+    let reports = items.map(i => this.diag[this.recKey(i)]).filter(Boolean);
+    if (!reports.length) { win.alert('Byline Finder: no report yet for the selected items. Run "Find Missing Author and Date" first.'); return; }
+    let path = await this.askReportPath(win);
+    if (path) await IOUtils.writeUTF8(path, JSON.stringify(reports, null, 2));
   },
 
   renderPane(body, item, setSummary) {
@@ -54,9 +88,9 @@ var BylinePane = {
     let el = (tag, text, css) => { let e = doc.createElementNS('http://www.w3.org/1999/xhtml', tag); if (text) e.textContent = text; if (css) e.style.cssText = css; return e; };
     let link = (text, url) => { let a = el('a', text); a.href = '#'; a.title = url; a.addEventListener('click', ev => { ev.preventDefault(); Zotero.launchURL(url); }); return a; };
     body.replaceChildren();
-    let r = this.rec(item);
-    if (!r) return;
-    let label = { done: 'Complete', partial: 'Partly found', retry: 'Will try again', 'gave-up': 'Nothing more found', undone: 'Undone', 'waiting-file': 'Waiting for PDF download', pending: 'Pending' }[r.status] || r.status;
+    let r = this.rec(item) || {}, working = this.isWorking(item);
+    this.setSideIcon(body, working);
+    let label = working ? 'Looking for details…' : !r.status ? 'Not checked yet' : { done: 'Complete', partial: 'Partly found', retry: 'Will try again', 'gave-up': 'Nothing more found', undone: 'Undone', 'waiting-file': 'Waiting for PDF download', pending: 'Pending' }[r.status] || r.status;
     setSummary(label);
     let box = el('div', '', 'display:flex;flex-direction:column;gap:6px;font-size:0.95em;padding:2px 0;');
     box.append(el('div', `Status: ${label}${r.updated ? ' · ' + new Date(r.updated).toLocaleString() : ''}`));
@@ -67,8 +101,8 @@ var BylinePane = {
     if (r.note) box.append(el('div', r.note));
     let button = (text, run, off) => { let b = el('button', text); b.disabled = !!off; b.addEventListener('click', run); return b; };
     let buttons = el('div', '', 'display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;');
-    buttons.append(button('Undo changes', () => this.undo(item).catch(Zotero.logError), !(r.changes || []).length), button('Run again', () => this.enqueue(item.id, 0, { manual: true })),
-      button('Deep recovery', () => this.enqueue(item.id, 0, { manual: true, deep: true })));
+    buttons.append(button('Undo changes', () => this.undo(item).catch(Zotero.logError), !(r.changes || []).length), button(r.status ? 'Run again' : 'Find author and date', () => this.enqueue(item.id, 0, { manual: true }), working),
+      button('Deep recovery', () => this.enqueue(item.id, 0, { manual: true, deep: true }), working));
     box.append(buttons);
     body.append(box);
   },

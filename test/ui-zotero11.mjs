@@ -4,7 +4,7 @@ import { zeval } from './zeval.mjs'; import { writeFileSync } from 'fs';
 const results = [], check = (n, ok, d) => { results.push({ name: n, ok: !!ok }); console.log(ok ? 'PASS ' : 'FAIL ', n, ok ? '' : String(JSON.stringify(d)).slice(0, 900)); };
 const OPEN = `async function open(w, key, menuID) { let d = w.document, view = w.ZoteroPane.libraryView, pop = view?.getElement ? view.getElement('zotero-itemmenu') || d.getElementById('zotero-itemmenu') : d.getElementById('zotero-itemmenu');
   await w.ZoteroPane.selectItem(Zotero.Items.getByLibraryAndKey(1, key).id); await Zotero.Promise.delay(1200); await w.ZoteroPane.onItemsContextMenuOpen(new w.MouseEvent('contextmenu', { screenX: 300, screenY: 300 }), 300, 300);
-  let sub = null; for (let i = 0; i < 40 && !sub; i++) { await Zotero.Promise.delay(50); sub = [...d.querySelectorAll('menu[data-l10n-id="bylinefinder-menu"]')].find(m => m.closest('menupopup')?.state === 'open'); }
+  let sub = null; for (let i = 0; i < 40 && !sub; i++) { await Zotero.Promise.delay(50); sub = [...d.querySelectorAll('menu[data-l10n-id="bylinefinder-menu"]')].find(m => m.closest('menupopup')?.state !== 'closed'); }
   if (!sub) return { labels: [], none: true }; pop = sub.closest('menupopup'); let top = sub.getAttribute('label'), t = Date.now(); sub.menupopup.openPopup(sub, 'end_before', 0, 0); let labels = [], all = () => [...sub.querySelectorAll('menuitem')].map(x => x.getAttribute('label'));
   while (Date.now() - t < 8000) { labels = all(); if (labels.length === 4 && labels.every(Boolean)) break; await Zotero.Promise.delay(20); } let ms = Date.now() - t;
   if (menuID) { sub.querySelector('[data-l10n-id="bylinefinder-menu-' + menuID + '"]').doCommand(); } pop.hidePopup(); return { top, labels, ms }; }`;
@@ -13,14 +13,20 @@ const web = () => zeval(`let it = new Zotero.Item('webpage'); it.setField('title
 const filled = key => zeval(`let B = Zotero.BylineFinder, it = Zotero.Items.getByLibraryAndKey(1, '${key}'), t = Date.now(); while (Date.now() - t < 60000 && (!B.rec(it) || B.active.size || B.queue.length)) await Zotero.Promise.delay(500); return { date: it.getField('date'), author: it.getCreatorsJSON().length, status: B.rec(it)?.status };`);
 const errors0 = await zeval('return Zotero.getErrors(true).length');
 
+const SIDE = `let w = Zotero.getMainWindow(), v = w.ZoteroPane.libraryView || w.document, b = v.querySelector('item-pane-sidenav .btn[data-pane$="byline-finder"]'), s = v.querySelector('collapsible-section[data-pane*="byline-finder"]'); let side = () => ({ shown: !!b && b.getClientRects().length > 0, icon: /icon(-working)?\\.svg/.exec(b?.getAttribute('style') || '')?.[0], tip: b?.getAttribute('tooltiptext'), status: /Status: ([^·]*)/.exec(s?.textContent || '')?.[1] });`;
+const n0 = await web(), fresh = await zeval(`await Zotero.getMainWindow().ZoteroPane.selectItem(Zotero.Items.getByLibraryAndKey(1, '${n0}').id); await Zotero.Promise.delay(1500); ${SIDE} return side();`);
+check('side icon is there before anything was looked up', fresh.shown && fresh.icon === 'icon.svg' && fresh.tip === 'Byline Finder' && /Not checked yet/.test(fresh.status), fresh);
+const run = await zeval(`${SIDE} [...s.querySelectorAll('button')].find(x => x.textContent === 'Find author and date').click(); await Zotero.Promise.delay(150); let during = side(), t = Date.now(); while (Date.now() - t < 60000 && (Zotero.BylineFinder.active.size || Zotero.BylineFinder.queue.length)) await Zotero.Promise.delay(200); await Zotero.Promise.delay(500); return { during, after: side() };`);
+check('side icon moves while looking, then rests', run.during.icon === 'icon-working.svg' && /Looking/.test(run.during.status) && run.after.icon === 'icon.svg' && !/Looking|Not checked/.test(run.after.status), run);
+
 const a = await web(), first = await zeval(`${OPEN} return open(Zotero.getMainWindow(), '${a}', 'run');`);
 check(`menu shows all four entries (${first.ms} ms after opening)`, JSON.stringify(first.labels) === JSON.stringify(NAMES) && first.top === 'Byline Finder' && first.ms < 1000, first);
 const fa = await filled(a); check('clicking "Find Missing Author and Date" fills the item', fa.date && fa.author, fa);
 const pane = await zeval(`await Zotero.Promise.delay(800); let w = Zotero.getMainWindow(), s = (w.ZoteroPane.libraryView || w.document).querySelector('collapsible-section[data-pane*="byline-finder"]'); return { label: s?.label || s?.getAttribute('label') || s?.querySelector('.title')?.textContent, text: s?.textContent.slice(0, 200), hidden: s?.hidden };`);
 check('item pane refreshes by itself and has its heading', pane.label === 'Byline Finder' && !pane.hidden && /Status:/.test(pane.text), pane);
-await zeval(`${OPEN} let w = Zotero.getMainWindow(); w.alert = m => { Zotero.__bf = m; }; return open(w, '${a}', 'undo');`);
+const mu = await zeval(`${OPEN} let w = Zotero.getMainWindow(); w.alert = m => { Zotero.__bf = m; }; return open(w, '${a}', 'undo');`);
 const un = await zeval(`await Zotero.Promise.delay(2500); let it = Zotero.Items.getByLibraryAndKey(1, '${a}'); delete Zotero.getMainWindow().alert; return { date: it.getField('date'), n: it.getCreators().length, msg: Zotero.__bf };`);
-check('clicking "Undo Byline Finder Changes" restores the item', !un.date && !un.n && /undone/.test(un.msg || ''), un);
+check('clicking "Undo Byline Finder Changes" restores the item', !un.date && !un.n && /undone/.test(un.msg || ''), { un, mu });
 
 const multi = await zeval('return typeof Zotero.getMainWindow().ZoteroPane.libraryViews !== "undefined"');
 if (multi) {

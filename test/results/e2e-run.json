@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T00:45:14.851Z",
+ "at": "2026-12-27T11:23:47.265Z",
  "zotero": [
   "11.0",
   null,
@@ -11,7 +11,7 @@
    "name": "1. GOV.UK page missing author gains corporate author; existing date untouched",
    "ok": true,
    "detail": {
-    "key": "MZG26V9L",
+    "key": "QIYYVG7B",
     "type": "webpage",
     "title": "The Eatwell Guide",
     "date": "2016",
@@ -25,7 +25,7 @@
     "synced": false,
     "attachments": [
      {
-      "key": "6RWUCV2E",
+      "key": "T93ARBHQ",
       "type": "text/html",
       "file": "the-eatwell-guide.html"
      }
@@ -44,19 +44,19 @@
        ],
        "source": "saved snapshot: \"From:\" organisation on page (GOV.UK style)",
        "evidence": "From: Office for Health Improvement and Disparities",
-       "at": "2026-12-27T00:41:41.516Z"
+       "at": "2026-12-27T11:19:03.543Z"
       },
       {
        "field": "websiteTitle",
        "value": "GOV.UK",
        "source": "saved snapshot: og:site_name meta tag",
-       "at": "2026-12-27T00:41:41.516Z"
+       "at": "2026-12-27T11:19:03.543Z"
       },
       {
        "field": "language",
        "value": "en",
        "source": "saved snapshot: html lang attribute",
-       "at": "2026-12-27T00:41:41.516Z"
+       "at": "2026-12-27T11:19:03.543Z"
       }
      ],
      "status": "done",
@@ -68,7 +68,7 @@
      "reasons": [],
      "notes": [],
      "knownExistedBy": "2016-03-17",
-     "updated": "2026-12-27T00:41:41.657Z"
+     "updated": "2026-12-27T11:19:03.651Z"
     }
    }
   },
@@ -76,7 +76,7 @@
    "name": "2. NHS page with later review/modified dates gets the original publication date",
    "ok": true,
    "detail": {
-    "key": "39WZT5B3",
+    "key": "P9NNN3H6",
     "type": "webpage",
     "title": "Asthma - NHS",
     "date": "2017-10-20",
@@ -90,7 +90,7 @@
     "synced": false,
     "attachments": [
      {
-      "key": "UVSDTLN8",
+      "key": "8KE5RJYK",
       "type": "text/html",
       "file": "asthma.html"
      }
@@ -109,26 +109,26 @@
        ],
        "source": "saved snapshot: JSON-LD author (organisation)",
        "evidence": "",
-       "at": "2026-12-27T00:41:56.424Z"
+       "at": "2026-12-27T11:19:15.676Z"
       },
       {
        "field": "date",
        "value": "2017-10-20",
        "source": "saved snapshot: article:published_time meta tag",
        "evidence": "20 Oct 2017, 10:33 a.m.",
-       "at": "2026-12-27T00:41:56.424Z"
+       "at": "2026-12-27T11:19:15.676Z"
       },
       {
        "field": "websiteTitle",
        "value": "NHS",
        "source": "saved snapshot: page title",
-       "at": "2026-12-27T00:41:56.424Z"
+       "at": "2026-12-27T11:19:15.676Z"
       },
       {
        "field": "language",
        "value": "en",
        "source": "saved snapshot: html lang attribute",
-       "at": "2026-12-27T00:41:56.424Z"
+       "at": "2026-12-27T11:19:15.676Z"
       }
      ],
      "status": "done",
@@ -143,7 +143,7 @@
       "No publication date in archived copies; the page is known to have existed by 2017-05-27 (earliest matching capture). Capture dates are not publication dates, so Date was left empty."
      ],
      "knownExistedBy": "2017-05-27",
-     "updated": "2026-12-27T00:41:56.554Z"
+     "updated": "2026-12-27T11:19:15.806Z"
     }
    }
   },
@@ -151,7 +151,7 @@
    "name": "3a. Wayback copy of a removed page supplies byline and explicit date",
    "ok": true,
    "detail": {
-    "key": "BV6EWD3P",
+    "key": "KU7SDIKB",
     "type": "webpage",
     "title": "Artificial mouse 'embryos' created",
     "date": "2017-03-03",
@@ -179,7 +179,7 @@
        "source": "Wayback Machine: Wayback capture 2017-03-03: authorship statement",
        "evidence": "Analysis by Bazian. Edited by NHS Choices. Follow NHS Choices on Twitter. Join the Healthy Evidence forum.",
        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-       "at": "2026-12-27T00:42:12.904Z"
+       "at": "2026-12-27T11:19:30.255Z"
       },
       {
        "field": "date",
@@ -187,14 +187,14 @@
        "source": "Wayback Machine: Wayback capture 2017-03-03: dc.date.issued meta tag",
        "evidence": "2017-03-03",
        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-       "at": "2026-12-27T00:42:12.904Z"
+       "at": "2026-12-27T11:19:30.255Z"
       },
       {
        "field": "websiteTitle",
        "value": "NHS Choices",
        "source": "Wayback Machine: Wayback capture 2017-03-03: page title",
        "capture": "https://web.archive.org/web/20170303183016id_/http://www.nhs.uk/news/2017/03March/Pages/Artificial-mouse-embryos-created.aspx",
-       "at": "2026-12-27T00:42:12.904Z"
+       "at": "2026-12-27T11:19:30.255Z"
       }
      ],
      "status": "done",
@@ -208,7 +208,7 @@
       "live page not used: page no longer exists (HTTP 410)"
      ],
      "knownExistedBy": "2017-03-03",
-     "updated": "2026-12-27T00:42:12.993Z"
+     "updated": "2026-12-27T11:19:30.357Z"
     }
    }
   },
@@ -216,7 +216,7 @@
    "name": "3b. Capture timestamp alone leaves Date empty and records known existence",
    "ok": true,
    "detail": {
-    "key": "TVDY9DMA",
+    "key": "4NT2Q7CC",
     "type": "webpage",
     "title": "Asthma - NHS Choices",
     "date": "",
@@ -244,20 +244,20 @@
        "source": "Wayback Machine: Wayback capture 2009-04-10: dc.creator meta tag",
        "evidence": "NHS Choices",
        "capture": "https://web.archive.org/web/20090410065535id_/http://www.nhs.uk/conditions/asthma/Pages/Introduction.aspx",
-       "at": "2026-12-27T00:42:27.403Z"
+       "at": "2026-12-27T11:19:56.400Z"
       },
       {
        "field": "websiteTitle",
        "value": "NHS Choices",
        "source": "Wayback Machine: Wayback capture 2009-04-10: link to the home page",
        "capture": "https://web.archive.org/web/20090410065535id_/http://www.nhs.uk/conditions/asthma/Pages/Introduction.aspx",
-       "at": "2026-12-27T00:42:27.403Z"
+       "at": "2026-12-27T11:19:56.400Z"
       }
      ],
      "status": "partial",
      "attempts": 1,
      "note": null,
-     "nextTry": "2026-12-28T00:42:27.999Z",
+     "nextTry": "2026-12-28T11:19:56.474Z",
      "found": null,
      "differs": [],
      "reasons": [],
@@ -266,7 +266,7 @@
       "No publication date in archived copies; the page is known to have existed by 2009-04-10 (earliest matching capture). Capture dates are not publication dates, so Date was left empty."
      ],
      "knownExistedBy": "2009-04-10",
-     "updated": "2026-12-27T00:42:28.000Z"
+     "updated": "2026-12-27T11:19:56.474Z"
     }
    }
   },
@@ -275,7 +275,7 @@
    "ok": true,
    "detail": {
     "attachment": {
-     "key": "9NAXQABT",
+     "key": "E8XZYJFN",
      "type": "attachment",
      "title": "eatwell_model_guide_report",
      "date": "",
@@ -283,17 +283,11 @@
      "synced": false,
      "attachments": [],
      "collections": [],
-     "parentKey": "6H3NG9AY",
-     "state": {
-      "changes": [],
-      "status": "done",
-      "note": "Parent item 6H3NG9AY created",
-      "found": null,
-      "updated": "2026-12-27T00:43:01.028Z"
-     }
+     "parentKey": "AAW7V9LX",
+     "state": null
     },
     "parent": {
-     "key": "6H3NG9AY",
+     "key": "AAW7V9LX",
      "type": "report",
      "title": "From Plate to Guide: What, why and how for the eatwell model",
      "date": "2016-11",
@@ -306,7 +300,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "9NAXQABT",
+       "key": "E8XZYJFN",
        "type": "application/pdf",
        "file": "eatwell_model_guide_report.pdf"
       }
@@ -319,41 +313,41 @@
       "changes": [
        {
         "field": "parentItem",
-        "value": "6H3NG9AY",
-        "attachmentKey": "9NAXQABT",
+        "value": "AAW7V9LX",
+        "attachmentKey": "E8XZYJFN",
         "collections": [
-         1
+         2
         ],
         "source": "created from PDF contents",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        },
        {
         "field": "title",
         "value": "From Plate to Guide: What, why and how for the eatwell model",
         "source": "title block on first page",
         "evidence": "From Plate to Guide: What, why and how for the eatwell model",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        },
        {
         "field": "reportNumber",
         "value": "2016451",
         "source": "report/publication reference printed in document",
         "evidence": "PHE publications gateway number: 2016451",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        },
        {
         "field": "date",
         "value": "2016-11",
         "source": "\"published\" date in document",
         "evidence": "Published November 2016",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        },
        {
         "field": "institution",
         "value": "Public Health England",
         "source": "issuing organisation named in document",
         "evidence": "About Public Health England",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        },
        {
         "field": "creators",
@@ -365,25 +359,23 @@
         ],
         "source": "issuing organisation named in document (no individual author credited)",
         "evidence": "About Public Health England",
-        "at": "2026-12-27T00:43:00.964Z"
+        "at": "2026-12-27T11:20:42.985Z"
        }
       ],
       "status": "done",
       "attempts": 1,
-      "nextTry": "2026-12-28T00:43:00.965Z",
+      "nextTry": "2026-12-28T11:20:42.985Z",
       "found": null,
       "reasons": [],
       "notes": [
        "Ignored document-properties author \"Karen Watts\" (not found in document text)",
        "File CreationDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
        "File ModDate 20161220 ignored: file timestamps record when the PDF was made or scanned, not publication",
-       "OpenAlex: HTTP 429",
-       "OpenAlex: HTTP 429",
        "Crossref record not used: title differs (\"How reliable is the Eatwell Guide, the official chart of what foods yo\")",
        "Crossref record not used: title differs (\"Why, What, and How\")"
       ],
-      "createdFrom": "9NAXQABT",
-      "updated": "2026-12-27T00:43:00.965Z"
+      "createdFrom": "E8XZYJFN",
+      "updated": "2026-12-27T11:20:42.985Z"
      }
     }
    }
@@ -393,7 +385,7 @@
    "ok": true,
    "detail": {
     "attachment": {
-     "key": "2ZNYT8HE",
+     "key": "P8QLY2FX",
      "type": "attachment",
      "title": "government_dietary_recommendations",
      "date": "",
@@ -404,9 +396,9 @@
      "parentKey": null,
      "state": {
       "changes": [],
-      "status": "retry",
+      "status": "gave-up",
       "attempts": 1,
-      "nextTry": "2026-12-27T00:58:28.323Z",
+      "nextTry": null,
       "found": null,
       "reasons": [
        "Not enough reliable information to create a parent item",
@@ -416,12 +408,10 @@
        "Ignored document-properties author \"Philip Hemmings\" (not found in document text)",
        "File CreationDate 20170602 ignored: file timestamps record when the PDF was made or scanned, not publication",
        "File ModDate 20170602 ignored: file timestamps record when the PDF was made or scanned, not publication",
-       "OpenAlex: HTTP 429",
-       "OpenAlex: HTTP 429",
        "Crossref record not used: title differs (\"Self-Reported Awareness and Adherence to Recommendations for Dietary F\")",
        "Crossref record not used: title differs (\"The Minimum Methionine Requirement for Adults Aged ≥60 Years Is the Sa\")"
       ],
-      "updated": "2026-12-27T00:43:28.323Z"
+      "updated": "2026-12-27T11:21:21.458Z"
      }
     },
     "parent": null
@@ -431,7 +421,7 @@
    "name": "5. Item arriving via sync is enriched and marked for upload (synced=false)",
    "ok": true,
    "detail": {
-    "key": "YPMVDRMI",
+    "key": "CJW4LTXE",
     "type": "webpage",
     "title": "NHS entitlements: migrant health guide",
     "date": "2014-07-31",
@@ -458,26 +448,26 @@
        ],
        "source": "live page: \"From:\" organisation on page (GOV.UK style)",
        "evidence": "From: Office for Health Improvement and Disparities",
-       "at": "2026-12-27T00:43:39.667Z"
+       "at": "2026-12-27T11:21:37.512Z"
       },
       {
        "field": "date",
        "value": "2014-07-31",
        "source": "live page: govuk:first-published-at meta tag",
        "evidence": "2014-07-31T00:00:00+01:00",
-       "at": "2026-12-27T00:43:39.667Z"
+       "at": "2026-12-27T11:21:37.512Z"
       },
       {
        "field": "websiteTitle",
        "value": "GOV.UK",
        "source": "live page: og:site_name meta tag",
-       "at": "2026-12-27T00:43:39.667Z"
+       "at": "2026-12-27T11:21:37.512Z"
       },
       {
        "field": "language",
        "value": "en",
        "source": "live page: html lang attribute",
-       "at": "2026-12-27T00:43:39.667Z"
+       "at": "2026-12-27T11:21:37.512Z"
       }
      ],
      "status": "done",
@@ -489,7 +479,7 @@
      "reasons": [],
      "notes": [],
      "knownExistedBy": "2016-08-28",
-     "updated": "2026-12-27T00:43:39.694Z"
+     "updated": "2026-12-27T11:21:37.539Z"
     }
    }
   },
@@ -507,7 +497,7 @@
    "name": "7. A date typed by the user right after saving is preserved (author still filled)",
    "ok": true,
    "detail": {
-    "key": "AK2HCKIH",
+    "key": "MFVM3URQ",
     "type": "webpage",
     "title": "We are living fewer years in good health",
     "date": "2026-07-01",
@@ -538,19 +528,19 @@
        ],
        "source": "live page: byline under headline",
        "evidence": "By Eleanor Lawrie",
-       "at": "2026-12-27T00:44:11.740Z"
+       "at": "2026-12-27T11:22:09.686Z"
       },
       {
        "field": "websiteTitle",
        "value": "BBC News",
        "source": "live page: og:site_name meta tag",
-       "at": "2026-12-27T00:44:11.740Z"
+       "at": "2026-12-27T11:22:09.686Z"
       },
       {
        "field": "language",
        "value": "en-GB",
        "source": "live page: html lang attribute",
-       "at": "2026-12-27T00:44:11.740Z"
+       "at": "2026-12-27T11:22:09.686Z"
       }
      ],
      "status": "done",
@@ -564,7 +554,7 @@
       "This looks like: Newspaper Article. The item type was not changed."
      ],
      "knownExistedBy": null,
-     "updated": "2026-12-27T00:44:11.828Z"
+     "updated": "2026-12-27T11:22:09.763Z"
     }
    }
   },
@@ -582,7 +572,7 @@
    "ok": true,
    "detail": {
     "attachment": {
-     "key": "LPQCHJPU",
+     "key": "UCLUYTSY",
      "type": "attachment",
      "title": "scanned_community_gardens",
      "date": "",
@@ -590,17 +580,17 @@
      "synced": false,
      "attachments": [],
      "collections": [],
-     "parentKey": "DEWCNDQQ",
+     "parentKey": "2QBNXTPA",
      "state": {
       "changes": [],
       "status": "done",
-      "note": "Parent item DEWCNDQQ created",
+      "note": "Parent item 2QBNXTPA created",
       "found": null,
-      "updated": "2026-12-27T00:44:58.153Z"
+      "updated": "2026-12-27T11:23:28.423Z"
      }
     },
     "parent": {
-     "key": "DEWCNDQQ",
+     "key": "2QBNXTPA",
      "type": "report",
      "title": "Annual Survey of Community Gardens",
      "date": "2019-04",
@@ -619,7 +609,7 @@
      "synced": false,
      "attachments": [
       {
-       "key": "LPQCHJPU",
+       "key": "UCLUYTSY",
        "type": "application/pdf",
        "file": "scanned_community_gardens.pdf"
       }
@@ -630,32 +620,32 @@
       "changes": [
        {
         "field": "parentItem",
-        "value": "DEWCNDQQ",
-        "attachmentKey": "LPQCHJPU",
+        "value": "2QBNXTPA",
+        "attachmentKey": "UCLUYTSY",
         "collections": [],
         "source": "created from PDF contents",
-        "at": "2026-12-27T00:44:58.112Z"
+        "at": "2026-12-27T11:23:28.420Z"
        },
        {
         "field": "title",
         "value": "Annual Survey of Community Gardens",
         "source": "title block on first page",
         "evidence": "Annual Survey of Community Gardens",
-        "at": "2026-12-27T00:44:58.112Z"
+        "at": "2026-12-27T11:23:28.420Z"
        },
        {
         "field": "date",
         "value": "2019-04",
         "source": "\"published\" date in document",
         "evidence": "Published: April 2019",
-        "at": "2026-12-27T00:44:58.112Z"
+        "at": "2026-12-27T11:23:28.420Z"
        },
        {
         "field": "institution",
         "value": "April",
         "source": "issuing organisation named in document",
         "evidence": "Published: April 2019",
-        "at": "2026-12-27T00:44:58.112Z"
+        "at": "2026-12-27T11:23:28.420Z"
        },
        {
         "field": "creators",
@@ -673,25 +663,23 @@
         ],
         "source": "authorship statement in document",
         "evidence": "Prepared by: Fiona Gallagher and Tomasz Nowak",
-        "at": "2026-12-27T00:44:58.112Z"
+        "at": "2026-12-27T11:23:28.420Z"
        }
       ],
       "status": "done",
       "attempts": 1,
-      "nextTry": "2026-12-28T00:44:58.113Z",
+      "nextTry": "2026-12-28T11:23:28.420Z",
       "found": null,
       "reasons": [],
       "notes": [
        "File CreationDate 20261225 ignored: file timestamps record when the PDF was made or scanned, not publication",
        "File ModDate 20261225 ignored: file timestamps record when the PDF was made or scanned, not publication",
        "Text read with local OCR (no text layer in the PDF)",
-       "OpenAlex: HTTP 429",
-       "OpenAlex: HTTP 429",
        "Crossref record not used: title differs (\"Beyond community gardens\")",
        "Crossref record not used: title differs (\"Moral Distress in Community Pharmacists Survey\")"
       ],
-      "createdFrom": "LPQCHJPU",
-      "updated": "2026-12-27T00:44:58.113Z"
+      "createdFrom": "UCLUYTSY",
+      "updated": "2026-12-27T11:23:28.420Z"
      }
     }
    }
@@ -700,7 +688,7 @@
    "name": "10. Old item is not auto-processed, but \"Find Missing Author and Date\" on the selection fills it",
    "ok": true,
    "detail": {
-    "key": "TUKZBSUH",
+    "key": "7XL28WM2",
     "type": "webpage",
     "title": "Why moving about is key for children's health - and happiness",
     "date": "2026-05-25",
@@ -729,32 +717,32 @@
        ],
        "source": "live page: byline on page",
        "evidence": "By Melissa Hogenboom 25th May 2026",
-       "at": "2026-12-27T00:45:12.224Z"
+       "at": "2026-12-27T11:23:44.234Z"
       },
       {
        "field": "date",
        "value": "2026-05-25",
        "source": "live page: JSON-LD datePublished",
        "evidence": "2026-05-25T10:00:00Z",
-       "at": "2026-12-27T00:45:12.224Z"
+       "at": "2026-12-27T11:23:44.234Z"
       },
       {
        "field": "websiteTitle",
        "value": "BBC",
        "source": "live page: JSON-LD publisher",
-       "at": "2026-12-27T00:45:12.224Z"
+       "at": "2026-12-27T11:23:44.234Z"
       },
       {
        "field": "DOI",
        "value": "10.21037/tp-2025-89",
        "source": "live page: DOI link on page",
-       "at": "2026-12-27T00:45:12.224Z"
+       "at": "2026-12-27T11:23:44.234Z"
       },
       {
        "field": "language",
        "value": "en",
        "source": "live page: html lang attribute",
-       "at": "2026-12-27T00:45:12.224Z"
+       "at": "2026-12-27T11:23:44.234Z"
       }
      ],
      "status": "done",
@@ -768,7 +756,7 @@
       "This looks like: Newspaper Article. The item type was not changed."
      ],
      "knownExistedBy": null,
-     "updated": "2026-12-27T00:45:12.295Z"
+     "updated": "2026-12-27T11:23:44.411Z"
     }
    }
   }

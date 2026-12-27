@@ -47,7 +47,7 @@ On macOS with Safari, Control-click the download link and choose *Download Linke
 
 ## Using it
 
-- New items are processed automatically. Older items: select them, right-click → **Byline Finder → Find Missing Author and Date**.
+- New items are processed automatically. Older items: select one and click the Byline Finder icon on the right (this starts a lookup online), or select several, right-click → **Byline Finder → Find Missing Author and Date**.
 - **Undo Byline Finder Changes** (right-click menu or the item-pane button) puts the empty fields back. A parent item created from a PDF goes to the Bin, and the PDF returns to its collections.
 - **Deep Webpage Recovery** checks every source for the selected items.
 - **Save Report…** exports the evidence for the selected items.

@@ -153,6 +153,7 @@ Example (tested): GOV.UK's *From Plate to Guide* report PDF (no DOI) gets one **
 - **Run again** re-processes the item.
 - **Deep recovery** (*Deep Webpage Recovery* in the menu) reads every source even if the item is complete, and lists where they differ from what the item says. It fills empty fields only and changes nothing else.
 - **Save Report…** saves the full trace for the selected items as a local file.
+- One click on the Byline Finder icon in the side bar looks up an item that was not checked yet. The icon moves while the lookup is running.
 - Right-click several items → *Byline Finder* → *Find Missing Author and Date* or *Undo Byline Finder Changes*.
 
 ## Mobile, tablet and web saves

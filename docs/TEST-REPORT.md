@@ -1,4 +1,15 @@
-# Byline Finder 2.0.0: test report
+# Byline Finder 2.0.1: test report
+
+Date: 27 December 2026. XPI tested: `build/byline-finder-2.0.1.xpi` (SHA-256 in `build/byline-finder-2.0.1.xpi.sha256`). Zotero 11.0 on Windows 11, in a separate test profile. Zotero 8, 9 and 10, macOS and Linux were not run with this version.
+
+| Test | Result |
+| --- | --- |
+| Installation with Zotero's own installer (`test/install-check.mjs`): 2.0.0 is refused by Zotero 11, 2.0.1 installs and runs without a restart | Passed |
+| Full scenario (`test/full-scenario.mjs`): side icon, automatic work, every menu entry, every button, each of the eight switches, safety, switching the plugin off and on, reinstalling | 34 of 34 |
+| Zotero 11 windows and library tabs (`test/ui-zotero11.mjs`) | 12 of 12 |
+| Module tests (`node --test test/*.test.mjs`) | 73 of 73 |
+
+## Version 2.0.0
 
 Date: 25 December 2026. XPI tested: `build/byline-finder-2.0.0.xpi` (SHA-256 in `build/byline-finder-2.0.0.xpi.sha256`; two builds gave the same file). Zotero 10.0.11 on Windows 11, in a separate test profile. Zotero 8, Zotero 9, macOS and Linux were not run.
 
